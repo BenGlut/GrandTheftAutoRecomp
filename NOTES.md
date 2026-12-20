@@ -42,12 +42,18 @@ Both headers say "Sony Computer Entertainment Inc. for Europe area"; gp = 0, sta
 GTA.EXE ends at 0x8012B000, below the loader (0x80180000): the two images do not overlap, so
 the loader can read GTA.EXE straight to its final address.
 
-Consequence for psxrecomp: the scaffold recompiles only the boot EXE (`SLES_000.32`). GTA.EXE is
-"overlay" code from the runtime's point of view and needs:
-- an AOT profile (`aot/overlays.json`, method `psx_exe`, `static_output`) so it is compiled
-  ahead of time, like Micro Machines V3's chained EXEs;
-- `overlay_region_floor = "0x10000"` in `[runtime]` if the default floor (boot EXE text end)
-  keeps 0x80010000 out of the overlay region (same case as Gran Turismo's secondary EXEs).
+How the loader starts the game (disassembly of SLES_000.32): `0x801C287C(path="\\GTA.EXE;1",
+exec*)` finds the file (CdSearchFile), reads its 2 KB PS-X header, copies the 0x3C-byte exec
+block from header offset 0x10, CdReads the image to t_addr; then `EnterCriticalSection`
+(syscall 1) and `0x801C3834` = BIOS A0h:43h `Exec(exec, 1, 0)` with stack 0x801FFFF0.
+
+Consequence for psxrecomp: the scaffold recompiles only the boot EXE (`SLES_000.32`, 2,543
+functions). GTA.EXE is "overlay" code from the runtime's point of view, so:
+- `aot/overlays.json` (method `psx_exe`, one record, `static_output`) compiles it ahead of time:
+  41,928 audited static variants in 3 files (one is 160 MB of C); `title.toml [build]
+  static_overlays = true` links them;
+- `[runtime] overlay_region_floor = "0x10000"` (the default floor is the boot EXE text end,
+  0x801CB000; same case as Gran Turismo's secondary EXEs).
 
 ### VSR resource containers
 
@@ -77,12 +83,46 @@ Not yet checked: whether any VSR carries executable code (no PS-X EXE magic in t
 - Work folder outside the repo: `~/Documents/GTARecomp` (logs/, tools/, analysis/ with extracted
   disc files — never committed).
 
+## Build (macOS arm64)
+
+`python3 psxrecomp/tools/title.py build --project-root . --mode quick --cmake-arg=-DCMAKE_BUILD_TYPE=Release --jobs 3 --disc <cue>`
+(dev mode with optimized code: keeps the TCP debug server). Generate + AOT + build: about 5 min,
+peak 4.7 GB (clang on the 160 MB AOT shard). `--mode release` drops the debug server.
+OpenBIOS only; the SCPH1001 backend is skipped (no retail BIOS image), which is fine.
+
+## Testing with the debug server
+
+Port **4371** (`--debug-port 4371`): Micro Machines V3 sessions on this Mac use 4370.
+Work-folder tools (`~/Documents/GTARecomp/tools`): `run_game.sh`, `dbg.py`, `press.sh`,
+`burst.py`, `pshot.sh`, `vram_dump.py` + `vram_png.py`, `png_stats.py`.
+
+- In the 512-pixel-wide front end (language select, menu), the debug `screenshot` command
+  returns only the clear colour (0x0421) under OpenGL while the window shows the screen
+  correctly. Use `present_shot` (the composed present surface) there. In 320-wide gameplay
+  `screenshot` works. The software renderer (`--renderer software`) shows both correctly.
+  To report upstream (debug tooling, not a game problem).
+- Pad words (active low): Cross 0xBFFF, Square 0x7FFF, Triangle 0xEFFF, Circle 0xDFFF,
+  Start 0xFFF7, Up 0xFFEF, Down 0xFFBF, Left 0xFF7F, Right 0xFFDF.
+
+## Boot path (verified 2026-12-20)
+
+1. OpenBIOS -> SLES_000.32 -> Exec GTA.EXE (frame ~91).
+2. DMA Design / BMG intro movie (FULL.STR, MDEC), skippable with Start.
+3. Language select (flags; 512x256 PAL, double buffer at (256,0) / (128,256)).
+4. Main menu: New Game, Options, Controls, Load Game, View Credits. Idle -> attract demos.
+5. New Game -> player select (Travis) -> USA map -> Liberty City "1: Gangsta Bang" ->
+   loading screen -> gameplay (320x256, buffers (256,0) / (576,0)).
+6. In game: Cross walks, Triangle enters a car, Square moves the car; traffic, pedestrians,
+   district banner ("Southwest Park"), "BUSTED!" in a demo.
+7. Audio: CD-DA radio (`cd_in` tap audible) and SPU output audible, 0 underruns.
+8. Speed: ~50 frames/s (PAL), VSync wait is ~37% of guest time in gameplay.
+
 ## Log
 
-- 2026-12-20: disc inventoried; project scaffolded with `title.py add`.
+- 2026-12-20: disc inventoried; project scaffolded with `title.py add`; AOT profile for GTA.EXE;
+  boots to gameplay in Liberty City (OpenGL), walking and driving tested.
 
 ## Open questions
 
-- How exactly does SLES_000.32 start GTA.EXE (BIOS `Exec`/`LoadExec`, or its own CdRead + jump)?
-  Decides whether the runtime sees a fresh EXE load or plain RAM writes.
-- Language selection: menu in GTA.EXE, or chosen by the loader?
+- Exact PS1 control layout per config (Square vs Cross in a car): check the game's Controls menu.
+- Vice City / San Andreas, later missions, memory-card saves: not tested.
