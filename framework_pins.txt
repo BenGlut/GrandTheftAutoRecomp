@@ -1,0 +1,4 @@
+psxrecomp=76458d96 (76458d969881cbfa5ca11c48be95687dfda04289) RetroPortingToolKit/psxrecomp master (2026-12-20)
+recomp-ui=e27061e (e27061e40c3ca64a8eef174adc7e179534e87633) RetroPortingToolKit/recomp-ui master (2026-12-20)
+recomp-net=c28e239 (c28e2391e2f2cb639c08b2ff24bb030248b8cd4f)
+retcomm-rbengine=28a2a47 (28a2a472986a7d692d0378a22e756b0936413507)

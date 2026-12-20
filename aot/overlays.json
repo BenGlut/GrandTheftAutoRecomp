@@ -1,0 +1,24 @@
+{
+ "schema": "psxrecomp AOT methods v1",
+ "game_id": "SLES-00032",
+ "_comment": [
+  "Grand Theft Auto PAL (SLES-00032). SLES_000.32 (boot EXE, 0x80180000) is a loader: it reads",
+  "the PS-X header of \\GTA.EXE;1 with libcd, CdReads the image to the header's t_addr and starts",
+  "it with BIOS Exec (A0h:43h). GTA.EXE is the whole game: t_addr 0x80010000, t_size 0x11B000,",
+  "entry 0x80118CDC. It lies below the boot EXE, so it is overlay-region code for the runtime",
+  "(game.toml [runtime] overlay_region_floor = 0x10000) and is compiled here ahead of time."
+ ],
+ "disc_hashes": {
+  "sha256": "5c0476dd2a55f19f8fdc4868bfe79152c682d320920d79c6a8b720bbf7d59a0a"
+ },
+ "images": [
+  {
+   "method": "psx_exe",
+   "files": [
+    "GTA.EXE"
+   ]
+  }
+ ],
+ "expected_records": 1,
+ "static_output": "build/generated/game/overlays_static.c"
+}

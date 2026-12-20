@@ -1,0 +1,51 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Grand Theft Auto"
+id = "SLES-00032"
+players = 1
+exe = "disc/SLES_000.32"
+disc = "disc/game.cue"  # placeholder; the launcher stores the player's own disc in user settings
+load_address = "0x80180000"
+entry_pc = "0x801C29FC"
+text_size = "0x0004B000"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Grand Theft Auto (Europe) (En,Fr,De,It) (EDC) (Track 01).bin"
+cue_name = "Grand Theft Auto (Europe) (En,Fr,De,It) (EDC).cue"
+boot_exe = "SLES_000.32"
+known_sizes = [93873024]
+known_md5 = [
+  "497b4a4ab1488456804ba6fdca91828e",
+]
+known_sha1 = [
+  "1ed30c16b3278af68a0ebcc76abbafbf0b5b3761",
+]
+known_crc32 = [
+  "4bd3d587",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "build/generated/game"
+strict = true
+
+[runtime]
+window_title = "Grand Theft Auto Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+# GTA.EXE (the game) is loaded by the boot EXE at 0x80010000, below the boot EXE's
+# text (0x80180000). Lower the overlay region so its code is overlay-cache and AOT
+# eligible (same case as Gran Turismo's secondary EXEs, see docs/config_schema.md).
+overlay_region_floor = "0x10000"
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
