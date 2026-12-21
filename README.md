@@ -5,6 +5,10 @@
   Liberty City, Vice City and San Andreas from above, at a steady 50 Hz. Built from <i>your own</i> disc.
 </p>
 
+<p align="center">
+  <img src="docs/screenshots/gameplay.gif" alt="An attract-mode demo in Liberty City, recompiled: a car chase, then a shoot-out on a busy street" width="640">
+</p>
+
 > [!IMPORTANT]
 > **You need your own copy of the game.** This project contains no game code or data. The game
 > is recompiled on your computer from your own disc image.
@@ -18,6 +22,7 @@
 
 - [What you need](#what-you-need)
 - [Build and play](#build-and-play)
+- [Screenshots](#screenshots)
 - [Controls](#controls)
 - [Troubleshooting](#troubleshooting)
 - [Status](#status) and [roadmap](ROADMAP.md)
@@ -90,6 +95,16 @@ Apple Silicon Mac. On a machine with 8 GB of memory, add `--jobs 2`.
 The launcher opens: press **Play**. Settings (resolution, window, controller mapping) are in the
 launcher and in the in-game menu.
 
+## Screenshots
+
+| | |
+|:---:|:---:|
+| <img src="docs/screenshots/front-end.jpg" alt="The main menu"> | <img src="docs/screenshots/player-select.jpg" alt="Player select with mission scores"> |
+| <img src="docs/screenshots/usa-map.jpg" alt="The map of the USA with Liberty City selected"> | <img src="docs/screenshots/liberty-city.jpg" alt="Driving through Liberty City"> |
+| <img src="docs/screenshots/demo-explosion.jpg" alt="A car explodes at a road junction"> | <img src="docs/screenshots/demo-shootout.jpg" alt="A shoot-out on a busy street"> |
+
+<p align="center"><sub>Captured from the recompiled game: 1080p internal resolution, 4:3. The bottom row comes from the game's attract-mode demo.</sub></p>
+
 ## Controls
 
 The game keeps the original PlayStation controls. With a keyboard, the launcher's default
@@ -98,8 +113,8 @@ mapping applies (see its Controls page); any controller SDL knows works too.
 | PlayStation | On foot | In a vehicle |
 |---|---|---|
 | D-pad left/right | Turn | Steer |
-| Cross | Walk forward | (see the game's Controls menu) |
-| Square | | Accelerate / move |
+| Cross | Walk forward | Accelerate |
+| Square | | Brake / reverse |
 | Triangle | Enter a vehicle | Leave the vehicle |
 | Start | Pause | Pause |
 

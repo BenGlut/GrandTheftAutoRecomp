@@ -112,8 +112,8 @@ Work-folder tools (`~/Documents/GTARecomp/tools`): `run_game.sh`, `dbg.py`, `pre
 4. Main menu: New Game, Options, Controls, Load Game, View Credits. Idle -> attract demos.
 5. New Game -> player select (Travis) -> USA map -> Liberty City "1: Gangsta Bang" ->
    loading screen -> gameplay (320x256, buffers (256,0) / (576,0)).
-6. In game: Cross walks, Triangle enters a car, Square moves the car; traffic, pedestrians,
-   district banner ("Southwest Park"), "BUSTED!" in a demo.
+6. In game: Cross walks, Triangle enters a car; in a car Cross accelerates and Square brakes
+   or reverses (checked 2026-12-21); traffic, pedestrians, district banner ("Southwest Park"), "BUSTED!" in a demo.
 7. Audio: CD-DA radio (`cd_in` tap audible) and SPU output audible, 0 underruns.
 8. Speed: ~50 frames/s (PAL), VSync wait is ~37% of guest time in gameplay.
 
@@ -121,8 +121,11 @@ Work-folder tools (`~/Documents/GTARecomp/tools`): `run_game.sh`, `dbg.py`, `pre
 
 - 2026-12-20: disc inventoried; project scaffolded with `title.py add`; AOT profile for GTA.EXE;
   boots to gameplay in Liberty City (OpenGL), walking and driving tested.
+- 2026-12-21: README GIF and screenshots captured at 1080p internal resolution (present_shot
+  burst; the debug server no longer has pause/step, so captures are resampled by guest frame).
 
 ## Open questions
 
-- Exact PS1 control layout per config (Square vs Cross in a car): check the game's Controls menu.
+- Full control layout per configuration: check the game's Controls menu (in the default one,
+  Cross accelerates and Square brakes).
 - Vice City / San Andreas, later missions, memory-card saves: not tested.
