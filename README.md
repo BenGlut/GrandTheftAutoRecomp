@@ -6,6 +6,11 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/BenGlut/GrandTheftAutoRecomp/releases/latest"><img src="https://img.shields.io/github/v/release/BenGlut/GrandTheftAutoRecomp?label=download&style=for-the-badge&color=2f6fd6" alt="Download the latest release"></a>
+  <a href="https://github.com/BenGlut/GrandTheftAutoRecomp/releases"><img src="https://img.shields.io/github/downloads/BenGlut/GrandTheftAutoRecomp/total?style=for-the-badge&color=555" alt="Downloads"></a>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/gameplay.gif" alt="One of the game's own demos, recompiled: on foot, a car blows up at a junction, then a street full of burning cars" width="640">
 </p>
 
@@ -15,40 +20,49 @@
 
 > [!NOTE]
 > **Early version (0.1).** The game boots, menus work and the first mission is playable (on foot
-> and driving). There is no ready-made download yet: build it from source (below). See
-> [status](#status) for what is tested.
+> and driving). See [status](#status) for what is tested.
 
 ## Contents
 
-- [What you need](#what-you-need)
-- [Build and play](#build-and-play)
+- [Play in four steps](#play-in-four-steps)
 - [Screenshots](#screenshots)
 - [Controls](#controls)
 - [Troubleshooting](#troubleshooting)
 - [Status](#status) and [roadmap](ROADMAP.md)
-- For developers: [how it works](#how-it-works), [framework](#framework),
-  [repository layout](#repository-layout)
+- For developers: [building from source](#building-from-source), [how it works](#how-it-works),
+  [framework](#framework), [repository layout](#repository-layout)
 - [Credits](#credits), [license](#license) and [legal](#legal)
 
-## What you need
+## Play in four steps
 
-| | |
+### 1. Download the game for your system
+
+| <img src="https://img.shields.io/badge/-macOS-000000?style=flat-square&logo=apple&logoColor=white" alt="macOS"> | <img src="https://img.shields.io/badge/-Windows-0078D6?style=flat-square&logo=windows&logoColor=white" alt="Windows"> | <img src="https://img.shields.io/badge/-Linux-FCC624?style=flat-square&logo=linux&logoColor=black" alt="Linux"> |
+|:---:|:---:|:---:|
+| Apple Silicon (M1 or newer), macOS 13+ | Windows 10 / 11, 64-bit | x64 |
+| `…-macos-arm64.zip` | `…-windows-x64.zip` | `…-linux-x64.zip` |
+| **Tested** | Built and checked automatically, not yet played | Built and checked automatically, not yet played |
+
+All three are on the **[latest release page](https://github.com/BenGlut/GrandTheftAutoRecomp/releases/latest)**
+(about 50 to 55 MB). Unzip it into a folder of its own, for example `Documents/Grand Theft Auto`.
+
+### 2. Have your disc image ready
+
+You need the **European (PAL) disc, SLES-00032** (En, Fr, De, It), as a **CUE + BIN** image: one
+`.cue` and its eleven `.bin` tracks (track 1 is data, tracks 2-11 are the radio stations). Keep
+them all side by side. To make one from your own disc, use
+[redumper](https://github.com/superg/redumper) with a CD drive. Other releases of the game
+(North America, Japan, re-releases) are not supported yet.
+
+### 3. Install the build tools (once)
+
+The game is compiled on your computer, so it needs a C compiler and a few tools.
+
+| System | What to do |
 |---|---|
-| **The game** | *Grand Theft Auto* for PlayStation, **European release** (En, Fr, De, It), serial **SLES-00032**, as a BIN/CUE image of your own disc: one `.cue` and its eleven `.bin` tracks (track 1 is data, tracks 2-11 are the radio stations as CD audio). Keep all tracks next to the `.cue`. |
-| **A computer** | macOS on Apple Silicon (tested). Linux and Windows should work as for other psxrecomp games but are not tested with this game yet. |
-| **Build tools** | Git, Python 3.11 or newer, CMake, Ninja and a C/C++ compiler (Apple clang on macOS). |
-| **Disk and memory** | About 3 GB of free disk space. The build peaks at about 5 GB of memory. |
-
-Other releases of the game (North America, Japan, re-releases) have different files and are not
-supported yet: the tools refuse a disc whose data track does not match.
-
-No PlayStation BIOS is needed: the game runs on the bundled open-source OpenBIOS.
-
-## Build and play
-
-### 1. Install the build tools (once)
-
-**macOS** — in Terminal (the second line needs [Homebrew](https://brew.sh)):
+| **macOS** | Open **Terminal** and run the two lines below. The first one opens an Apple installer: click *Install*. The second needs [Homebrew](https://brew.sh). |
+| **Windows** | Nothing: on the first start, the setup offers to download a portable toolchain (CMake, Clang, Python) for you. |
+| **Linux** | Install `cmake`, `ninja`, `python3` (3.11 or newer) and `gcc`/`g++` (or `clang`) from your package manager. |
 
 ```bash
 xcode-select --install
@@ -58,42 +72,27 @@ xcode-select --install
 brew install cmake ninja python
 ```
 
-**Linux** — install `git`, `cmake`, `ninja`, `python3` and `gcc`/`g++` (or `clang`) from your
-package manager.
+### 4. Start the game and let it build itself
 
-### 2. Get the source
+1. In the folder you unzipped, open **`Grand_Theft_Auto`** (`Grand_Theft_Auto.exe` on Windows).
+2. The **First-run setup** opens:
+   - **PlayStation BIOS**: leave it as it is. The free OpenBIOS is included; no BIOS file needed.
+   - **Disc image**: click **Browse Disc** and choose your `.cue` file.
+   - Click **Generate & rebuild…**
+3. Wait while the game is built: about **5 to 10 minutes** on an Apple Silicon Mac, with
+   up to about 5 GB of memory in use, so close heavy programs first. The launcher then restarts by itself.
+4. Click **▶ PLAY**.
 
-```bash
-git clone --recursive https://github.com/BenGlut/GrandTheftAutoRecomp.git
-```
+Your saves live in the `saves` folder next to the game. For a new version, unzip it into a new
+folder, copy your `saves` folder over, and run the setup again with your disc.
 
-```bash
-cd GrandTheftAutoRecomp
-```
-
-`--recursive` matters: the framework pulls its shared cores as nested submodules. If you cloned
-without it, run `git submodule update --init --recursive`.
-
-### 3. Build the game from your disc
-
-Replace the path with your own `.cue` file (keep the quotes):
-
-```bash
-python3 psxrecomp/tools/title.py build --project-root . --mode release --disc "/path/to/Grand Theft Auto (Europe) (En,Fr,De,It) (EDC).cue"
-```
-
-This checks your disc, recompiles the boot program and the game (`GTA.EXE`) to C, compiles
-everything natively and writes the game to `build/release/`. It takes about 5 to 10 minutes on an
-Apple Silicon Mac. On a machine with 8 GB of memory, add `--jobs 2`.
-
-### 4. Play
-
-```bash
-./build/release/Grand_Theft_Auto --disc "/path/to/Grand Theft Auto (Europe) (En,Fr,De,It) (EDC).cue"
-```
-
-The launcher opens: press **Play**. Settings (resolution, window, controller mapping) are in the
-launcher and in the in-game menu.
+> [!TIP]
+> **macOS says the app "cannot be opened" or "is damaged"?** The download is not signed by
+> Apple. In Terminal, run this once on the folder you unzipped (adjust the path), then open
+> the game again:
+> ```bash
+> xattr -dr com.apple.quarantine ~/Documents/"Grand Theft Auto"
+> ```
 
 ## Screenshots
 
@@ -137,14 +136,15 @@ all eleven tracks; a single-track image, a CHD or a modified image will not matc
 <details>
 <summary><b>CMake or Ninja is not found</b></summary>
 
-Step 1 is not done yet, or the tools are not on your `PATH`. Check that `cmake --version`,
-`ninja --version` and `python3 --version` work in the same terminal.
+Step 3 is not done yet, or the tools are not on your `PATH`. Check that `cmake --version`,
+`ninja --version` and `python3 --version` work in the same terminal. Python must be 3.11 or newer:
+the one that ships with macOS is too old, hence `python` in the `brew install` line.
 </details>
 
 <details>
 <summary><b>"mips-recomp-core" or another submodule is missing</b></summary>
 
-The clone was made without `--recursive`. Run `git submodule update --init --recursive` and
+When building from source: the clone was made without `--recursive`. Run `git submodule update --init --recursive` and
 build again.
 </details>
 
@@ -176,9 +176,60 @@ Tested on macOS 26 (Apple Silicon), OpenGL renderer:
 | Speed | Full speed (50 Hz PAL); the whole game is compiled ahead of time |
 | Vice City, San Andreas, later missions, saving to a memory card | Not tested yet |
 | Windows, Linux | Not tested yet |
-| Ready-made downloads | None yet |
+| Downloads | Self-compile kits for macOS, Windows and Linux (no game code inside) |
 
-Next steps (widescreen, mods, packaging) are in the [roadmap](ROADMAP.md).
+Next steps (more testing, widescreen, mods) are in the [roadmap](ROADMAP.md).
+
+## Building from source
+
+Install Git, Python 3.11 or newer, CMake, Ninja and a C/C++ compiler:
+
+**macOS** — in Terminal (the second line needs [Homebrew](https://brew.sh)):
+
+```bash
+xcode-select --install
+```
+
+```bash
+brew install cmake ninja python
+```
+
+**Linux** — install `git`, `cmake`, `ninja`, `python3` and `gcc`/`g++` (or `clang`) from your
+package manager.
+
+Get the source:
+
+```bash
+git clone --recursive https://github.com/BenGlut/GrandTheftAutoRecomp.git
+```
+
+```bash
+cd GrandTheftAutoRecomp
+```
+
+`--recursive` matters: the framework pulls its shared cores as nested submodules. If you cloned
+without it, run `git submodule update --init --recursive`.
+
+Build the game from your disc (about 3 GB of disk space, 5 GB of memory at the peak).
+
+Replace the path with your own `.cue` file (keep the quotes):
+
+```bash
+python3 psxrecomp/tools/title.py build --project-root . --mode release --disc "/path/to/Grand Theft Auto (Europe) (En,Fr,De,It) (EDC).cue"
+```
+
+This checks your disc, recompiles the boot program and the game (`GTA.EXE`) to C, compiles
+everything natively and writes the game to `build/release/`. It takes about 5 to 10 minutes on an
+Apple Silicon Mac. On a machine with 8 GB of memory, add `--jobs 2`.
+
+Play:
+
+```bash
+./build/release/Grand_Theft_Auto --disc "/path/to/Grand Theft Auto (Europe) (En,Fr,De,It) (EDC).cue"
+```
+
+The launcher opens: press **Play**. Settings (resolution, window, controller mapping) are in the
+launcher and in the in-game menu.
 
 ## How it works
 
@@ -205,7 +256,14 @@ runtime treats `GTA.EXE` as loaded code.
 | [psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp) | upstream `master` (see [framework_pins.txt](framework_pins.txt)) |
 | [recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui) | upstream `master` |
 
-This game needs no framework changes so far: it runs on plain upstream psxrecomp.
+This game needs no framework changes so far: `main` runs on plain upstream psxrecomp.
+
+**Release kits** are built from the [`release`](https://github.com/BenGlut/GrandTheftAutoRecomp/tree/release) branch,
+whose submodule points to
+[BenGlut/psxrecomp, branch `micro-machines-v3-kit`](https://github.com/BenGlut/psxrecomp/tree/micro-machines-v3-kit).
+Upstream psxrecomp retired self-compile kits on 2026-12-05 (players now get a compiled game,
+which would ship game code), so the kits use the last framework that still builds them, shared
+with [Micro Machines V3 Recompiled](https://github.com/BenGlut/MicroMachinesV3Recomp).
 
 ## Repository layout
 
