@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/gameplay.gif" alt="An attract-mode demo in Liberty City, recompiled: a car chase, then a shoot-out on a busy street" width="640">
+  <img src="docs/screenshots/gameplay.gif" alt="One of the game's own demos, recompiled: on foot, a car blows up at a junction, then a street full of burning cars" width="640">
 </p>
 
 > [!IMPORTANT]
@@ -101,24 +101,29 @@ launcher and in the in-game menu.
 |:---:|:---:|
 | <img src="docs/screenshots/front-end.jpg" alt="The main menu"> | <img src="docs/screenshots/player-select.jpg" alt="Player select with mission scores"> |
 | <img src="docs/screenshots/usa-map.jpg" alt="The map of the USA with Liberty City selected"> | <img src="docs/screenshots/liberty-city.jpg" alt="Driving through Liberty City"> |
-| <img src="docs/screenshots/demo-explosion.jpg" alt="A car explodes at a road junction"> | <img src="docs/screenshots/demo-shootout.jpg" alt="A shoot-out on a busy street"> |
+| <img src="docs/screenshots/demo-explosion.jpg" alt="A car explodes at a road junction"> | <img src="docs/screenshots/demo-shootout.jpg" alt="Cars burning on a street"> |
 
-<p align="center"><sub>Captured from the recompiled game: 1080p internal resolution, 4:3. The bottom row comes from the game's attract-mode demo.</sub></p>
+<p align="center"><sub>Captured from the recompiled game: 1080p internal resolution, 4:3. The bottom row and the animation at the top come from the game's attract-mode demos.</sub></p>
 
 ## Controls
 
 The game keeps the original PlayStation controls. With a keyboard, the launcher's default
 mapping applies (see its Controls page); any controller SDL knows works too.
 
-| PlayStation | On foot | In a vehicle |
-|---|---|---|
-| D-pad left/right | Turn | Steer |
-| Cross | Walk forward | Accelerate |
-| Square | | Brake / reverse |
-| Triangle | Enter a vehicle | Leave the vehicle |
-| Start | Pause | Pause |
+| PlayStation | Action (layout One, the default) |
+|---|---|
+| D-pad left / right | Turn left / right |
+| Cross | Forwards: walk, accelerate |
+| Triangle | Backwards: step back, reverse |
+| Square | Enter / leave a vehicle |
+| Circle | Attack / fire |
+| R1 | Brake |
+| R2 | Special |
+| L1 / L2 | Next / previous weapon |
+| Select | Repeat the last message |
+| Start | Pause |
 
-The game's own **Controls** menu lists the full layout and lets you choose another one.
+The game's own **Controls** menu shows this layout and lets you choose among five.
 
 ## Troubleshooting
 

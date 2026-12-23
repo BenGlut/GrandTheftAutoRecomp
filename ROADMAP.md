@@ -32,8 +32,8 @@ are in [NOTES.md](NOTES.md).
 1. **Coverage**: play through all three cities and a few missions each; save and load a memory
    card; check every language; long-session test. Fix what breaks in config, mods or the
    framework (with an upstream PR), never in generated code.
-2. **Upstream**: list the project in psxrecomp's README games table; report the debug
-   `screenshot` issue.
+2. **Upstream**: report the debug `screenshot` issue. (Listed in psxrecomp's README games table
+   since [#1152](https://github.com/RetroPortingToolKit/psxrecomp/pull/1152).)
 3. **Widescreen**: GTA is a top-down 2D/3D hybrid. Find where the game sets its view width and
    culling (map blocks drawn around the camera) and widen both, as a mod package
    (`gta.widescreen`), following Micro Machines V3's approach (`mmv3.widescreen`).
