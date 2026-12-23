@@ -129,4 +129,8 @@ Work-folder tools (`~/Documents/GTARecomp/tools`): `run_game.sh`, `dbg.py`, `pre
 
 ## Open questions
 
-- Vice City / San Andreas, later missions, memory-card saves: not tested.
+- Tested 2026-12-24: Vice City / San Andreas (first levels), memory-card saves, the four languages.
+  Later missions: not tested. Renaming the player `TURF` opens every level (built-in code), handy
+  for tests.
+- Kits started through the launcher keep cards in `build-release/saves`; `--no-launcher` without a
+  `settings.toml` uses `saves/` at the project root.
