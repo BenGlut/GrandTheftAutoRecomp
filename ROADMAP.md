@@ -40,8 +40,8 @@ are in [NOTES.md](NOTES.md).
 4. **Quality of life mods**: camera zoom options, faster loading, controller layouts (analog
    stick for driving), as C plugins with function overrides under `mods/plugins/` and packages
    under `mods/preloaded/packages/`.
-5. **Packaging**: upstream psxrecomp now ships player packages with compiled game code, which
-   this project must not distribute. Decide how players get the game without building from
-   source (a self-compile kit like Micro Machines V3's `release` branch, or source-only).
+5. **Packaging**: done in v0.1.0. Self-compile kits (no game code) for macOS, Windows and Linux
+   are built by CI from the `release` branch when a `vX.Y.Z` tag is pushed. The macOS kit was
+   installed from the disc and played; the Windows and Linux kits still need a player's test.
 6. **Other releases**: The North American and Japanese releases would need their own disc
    identities and AOT profiles.
