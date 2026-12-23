@@ -10,16 +10,19 @@ are in [NOTES.md](NOTES.md).
 - Boot, intro movie (MDEC), language selection, main menu, player select, USA map, loading
   screens, attract-mode demos.
 - Liberty City, mission 1: walking, entering a car, driving, traffic and pedestrians.
+- Vice City and San Andreas, first level of each: walking, taking a car, driving (2026-12-24).
+- Memory card: save from the map, quit, restart, Load Game; name and scores come back.
+- English, French, German and Italian menus and first mission text.
+- 30 minutes of random play in Liberty City at 50 Hz with stable memory (330-420 MB).
+- The released macOS kit installed through its setup window, up to the running game.
 - Radio (CD audio tracks 2-11) and sound effects; full speed (50 Hz PAL), no audio underruns.
 - Plain upstream psxrecomp and recomp-ui: no framework fork or patch needed.
 
 ## Not tested yet
 
-- Vice City and San Andreas, later missions, cut-scenes (`CUT0..5.STR`) and credits.
-- Memory-card saves (Load Game, saving at a phone).
-- French, German and Italian.
-- Long sessions (stability over an hour of play).
-- Windows and Linux builds.
+- Completing missions, the second level of each city, cut-scenes (`CUT0..5.STR`) and credits.
+- Sessions longer than 30 minutes.
+- Playing on Windows and Linux (the kits are built and checked by CI only).
 
 ## Known issues
 
@@ -27,10 +30,13 @@ are in [NOTES.md](NOTES.md).
   returns the clear colour under OpenGL although the window is correct. `present_shot` works.
   To report upstream.
 
+- On the Load / Save Game screens, "No Memory Card present" shows for a moment while the cards are
+  read (about 15 seconds), then both cards appear and work. Not known if the console does the same.
+
 ## Next steps
 
-1. **Coverage**: play through all three cities and a few missions each; save and load a memory
-   card; check every language; long-session test. Fix what breaks in config, mods or the
+1. **Coverage**: complete a few missions in each city, reach the second levels, cut-scenes and
+   credits. Fix what breaks in config, mods or the
    framework (with an upstream PR), never in generated code.
 2. **Upstream**: report the debug `screenshot` issue. (Listed in psxrecomp's README games table
    since [#1152](https://github.com/RetroPortingToolKit/psxrecomp/pull/1152).)

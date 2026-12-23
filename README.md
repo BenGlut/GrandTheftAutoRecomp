@@ -81,10 +81,13 @@ brew install cmake ninja python
    - Click **Generate & rebuild…**
 3. Wait while the game is built: about **5 to 10 minutes** on an Apple Silicon Mac, with
    up to about 5 GB of memory in use, so close heavy programs first. The launcher then restarts by itself.
-4. Click **▶ PLAY**.
+4. Click **Confirm BIOS and Disc**, then **▶ PLAY**. From then on, opening `Grand_Theft_Auto`
+   goes straight to the launcher.
 
-Your saves live in the `saves` folder next to the game. For a new version, unzip it into a new
-folder, copy your `saves` folder over, and run the setup again with your disc.
+Your saves are the memory cards in **`build-release/saves`** (`card1.mcd`, `card2.mcd`), inside the
+folder you unzipped. For a new version, unzip it into a new folder, run the setup again with your
+disc, then copy your old `build-release/saves` folder into the new `build-release` folder. Keep
+the old folder until you have seen your saves in the new launcher.
 
 > [!TIP]
 > **macOS says the app "cannot be opened" or "is damaged"?** The download is not signed by
@@ -174,7 +177,11 @@ Tested on macOS 26 (Apple Silicon), OpenGL renderer:
 | Liberty City, mission 1: walking, entering a car, driving, traffic, pedestrians | Works |
 | Radio (CD audio) and sound effects | Work, no audio underruns |
 | Speed | Full speed (50 Hz PAL); the whole game is compiled ahead of time |
-| Vice City, San Andreas, later missions, saving to a memory card | Not tested yet |
+| Vice City and San Andreas, first level of each: walking, taking a car, driving | Works |
+| Memory card: save, quit, restart, load (name and scores come back) | Works |
+| English, French, German, Italian: menus and first mission text | Work |
+| Stability | 30 minutes of random play in Liberty City: 50 Hz throughout, memory stable |
+| Later missions, cut-scenes, credits | Not tested yet |
 | Windows, Linux | Not tested yet |
 | Downloads | Self-compile kits for macOS, Windows and Linux (no game code inside) |
 
