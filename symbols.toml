@@ -1,0 +1,8 @@
+# Grand Theft Auto: symbol map (psxrecomp/docs/SYMBOLS.md).
+
+[[func]]
+pc = 0x801C29FC
+name = "BootEntry"
+emit = false
+status = "guessed"
+note = "SYSTEM.CNF / EXE entry PC (probe seed)"

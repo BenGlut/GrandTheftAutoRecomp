@@ -1,11 +1,8 @@
-Grand Theft Auto @VERSION@
+Grand Theft Auto Recompiled @VERSION@
 
-Launch Grand_Theft_Auto on Windows, or the AppImage on Linux, and choose your
-legally owned Grand Theft Auto disc when prompted. No game disc or retail BIOS
-image is included. OpenBIOS is bundled.
+Open Grand_Theft_Auto (Grand_Theft_Auto.exe on Windows) and choose your legally
+owned Grand Theft Auto disc (Europe, SLES-00032, CUE/BIN with its eleven tracks)
+when prompted, then click Generate & rebuild. No game disc or retail BIOS image
+is included. OpenBIOS is bundled.
 
-Use the launcher to configure controls and mods. Internal Resolution starts
-at 4x on a fresh profile; its 1x through 32x choices remain subject to your
-GPU's texture and memory limits. Existing saved choices remain yours.
-
-Keep your native memory cards and settings when updating the application.
+Keep the saves folder when updating.

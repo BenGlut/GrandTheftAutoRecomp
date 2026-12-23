@@ -1,0 +1,46 @@
+{
+  "format_version": 1,
+  "game": {
+    "name": "Grand Theft Auto",
+    "id": "SLES-00032",
+    "boot_exe": "SLES_000.32"
+  },
+  "marketing": {
+    "description": "DMA Design's 1997 top-down crime game, recompiled natively.",
+    "publisher": "BMG Interactive",
+    "year": "1997",
+    "region": "Europe",
+    "players": 1
+  },
+  "rom_identity": {
+    "cue_name": "Grand Theft Auto (Europe) (En,Fr,De,It) (EDC).cue",
+    "bin_name": "Grand Theft Auto (Europe) (En,Fr,De,It) (EDC) (Track 01).bin",
+    "track_counts": [
+      11
+    ],
+    "require_cue": true,
+    "data_track": {
+      "size": 93873024,
+      "md5": "497b4a4ab1488456804ba6fdca91828e",
+      "sha1": "1ed30c16b3278af68a0ebcc76abbafbf0b5b3761",
+      "crc32": "4bd3d587"
+    },
+    "disc_fp": "d4260c8638d0cc5262f3aae563d8527b24d8d19a7cebcf30b563e141d80d5522"
+  },
+  "exe": {
+    "load_address": "0x80180000",
+    "entry_pc": "0x801C29FC",
+    "text_size": "0x0004B000",
+    "stack_base": "0x801FFFF0"
+  },
+  "seeds": {
+    "count": 127,
+    "source": "boot_exe_jal"
+  },
+  "warnings": [],
+  "notes": [
+    "entry_pc/load_address/text_size/stack_base taken from PS-X EXE header.",
+    "seeds are first-pass boot-EXE JAL targets (+ entry); expect to grow as overlays / runtime paths are discovered.",
+    "required_disc_fp is psxrecomp-toc-v1 (matches runtime DiscIdentity)."
+  ]
+}

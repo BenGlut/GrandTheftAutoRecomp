@@ -20,5 +20,5 @@
   }
  ],
  "expected_records": 1,
- "static_output": "build/generated/game/overlays_static.c"
+ "static_output": "generated/overlays_static.c"
 }
