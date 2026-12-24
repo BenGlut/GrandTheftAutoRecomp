@@ -18,6 +18,9 @@ are in [NOTES.md](NOTES.md).
 - Radio (CD audio tracks 2-11) and sound effects; full speed (50 Hz PAL), no audio underruns.
 - Plain upstream psxrecomp and recomp-ui: no framework fork or patch needed.
 
+- Widescreen mod `gta.widescreen` (16:9 or fit to window, off by default): the three cities, on foot
+  and driving, up to the highest camera; pause, menus and loading screens (2026-12-24).
+
 ## Not tested yet
 
 - Completing missions, the second level of each city, cut-scenes (`CUT0..5.STR`) and credits.
@@ -40,9 +43,8 @@ are in [NOTES.md](NOTES.md).
    framework (with an upstream PR), never in generated code.
 2. **Upstream**: report the debug `screenshot` issue. (Listed in psxrecomp's README games table
    since [#1152](https://github.com/RetroPortingToolKit/psxrecomp/pull/1152).)
-3. **Widescreen**: GTA is a top-down 2D/3D hybrid. Find where the game sets its view width and
-   culling (map blocks drawn around the camera) and widen both, as a mod package
-   (`gta.widescreen`), following Micro Machines V3's approach (`mmv3.widescreen`).
+3. **Widescreen**: done as the mod `gta.widescreen` (see NOTES). Left: move the score to the wide
+   screen's edge, and ship it in the next release.
 4. **Quality of life mods**: camera zoom options, faster loading, controller layouts (analog
    stick for driving), as C plugins with function overrides under `mods/plugins/` and packages
    under `mods/preloaded/packages/`.

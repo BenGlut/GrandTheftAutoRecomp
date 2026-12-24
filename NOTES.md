@@ -117,12 +117,45 @@ Work-folder tools (`~/Documents/GTARecomp/tools`): `run_game.sh`, `dbg.py`, `pre
 7. Audio: CD-DA radio (`cd_in` tap audible) and SPU output audible, 0 underruns.
 8. Speed: ~50 frames/s (PAL), VSync wait is ~37% of guest time in gameplay.
 
+## Camera, view and widescreen (GTA.EXE)
+
+The city is projected in software (a divide per vertex): the game never uses the GTE.
+
+- **View record** at 0x8002B558, written by `0x80081B5C(width, height)`: +0 / +4 screen centre
+  (160, height / 2), +8 / +12 width and height (320, 256), +16 / +20 the same in 16.16,
+  +24 / +28 / +32 camera X / Y / Z, +36 scaled focal, +40 focal. `0x800D4234(x, y, z, focal)` writes
+  the camera part each frame (from the camera update 0x800D4F60). World unit: 64 per block; the
+  camera rises and the focal drops as the player speeds up.
+- **Game frame** 0x800EE6BC: background quad, city draw 0x80079850, camera update, then
+  0x80079DC8 computes the blocks for the next frame. Its records (renderer 0x80026A34 + 36,
+  40 bytes per height level, 7 levels) hold the screen-centre blocks, block size, screen origin
+  and block counts. The projected vertex grid holds 64 x 64 blocks.
+- **Visible world rectangle** `0x800D4138`: x0 / x1 / y0 / y1 at 0x8002B544..0x8002B550, half width at
+  0x8002B554. Traffic and pedestrian spawning and object activity use it with margins of
+  64 to 640 units.
+- **Face rejects**: 0x800E73AC, 0x800E7564, 0x800E771C, 0x800E7960 drop a face whose corners are all
+  left of 0 or right of 320.
+- **Primitive buffers**: two objects through the pointer at 0x80018F34 ({index, object, object});
+  each has base / used / capacity (29400 bytes) / count at +376, set once per level by
+  `0x8010C110(context, buffer, bytes)`. A full buffer makes the allocator 0x8010B59C return 0; callers do
+  not check, and faces go missing.
+- **Object list**: pointers in the scratchpad (256 at most, no check): at most 100 seen in 16:9
+  with the camera forced to its highest point over Liberty City.
+- **Camera limits**: `0x800D4C20` clamps height to 16..716 and focal to 60..500. To force a zoom in tests,
+  write the height offset at 0x8002B4AC (negative = higher) and the focal offset at 0x8002B4A8.
+
+`gta.widescreen` (`mods/plugins/gta_widescreen.c`, sites in `game.toml`) widens the block range, the
+world rectangle and the face rejects by the framework's native-wide reveal. In 16:9 the highest
+camera fills 96% of a stock packet buffer in San Andreas and needs twice its size in Liberty City,
+so the mod moves both buffers to 256 KiB each at 0x80200000 (it asks for the framework's 8 MB RAM).
+
 ## Log
 
 - 2026-12-20: disc inventoried; project scaffolded with `title.py add`; AOT profile for GTA.EXE;
   boots to gameplay in Liberty City (OpenGL), walking and driving tested.
 - 2026-12-21: README GIF and screenshots captured at 1080p internal resolution (present_shot
   burst; the debug server no longer has pause/step, so captures are resampled by guest frame).
+- 2026-12-24: widescreen mod written and tested in the first level of the three cities.
 - 2026-12-23: control table corrected from the game's Controls menu (layouts One to Five) and
   tested in game: Square enters and leaves a car, R1 brakes (Cross + R1 holds the car nearly
   still, Cross + R2 does not). Earlier notes said otherwise.
