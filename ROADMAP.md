@@ -20,6 +20,9 @@ are in [NOTES.md](NOTES.md).
 
 - Widescreen mod `gta.widescreen` (16:9 or fit to window, off by default): the three cities, on foot
   and driving, up to the highest camera; pause, menus and loading screens (2026-12-24).
+- Comfort mods, off by default, tested in the first level of Liberty City (2026-12-24):
+  `gta.analog` (left stick, by direction or proportional), `gta.camera` (125 to 200% distance),
+  `gta.fast-loading` (first level in about 5 s instead of 17).
 
 ## Not tested yet
 
@@ -45,9 +48,8 @@ are in [NOTES.md](NOTES.md).
    since [#1152](https://github.com/RetroPortingToolKit/psxrecomp/pull/1152).)
 3. **Widescreen**: done as the mod `gta.widescreen` (see NOTES). Shipped in v0.2.0. Left: move
    the score to the wide screen's edge.
-4. **Quality of life mods**: camera zoom options, faster loading, controller layouts (analog
-   stick for driving), as C plugins with function overrides under `mods/plugins/` and packages
-   under `mods/preloaded/packages/`.
+4. **Quality of life mods**: camera distance, fast loading and analog stick are done (v0.3.0). Left:
+   test them in Vice City, San Andreas and later missions, and with more real controllers.
 5. **Packaging**: done since v0.1.0. Self-compile kits (no game code) for macOS, Windows and Linux
    are built by CI from the `release` branch when a `vX.Y.Z` tag is pushed. The macOS kit was
    installed from the disc and played; the Windows and Linux kits still need a player's test.

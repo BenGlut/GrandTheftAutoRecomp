@@ -35,8 +35,9 @@ out_dir = "build/generated/game"
 strict = true
 # gta.widescreen instruction hooks (mods/plugins/gta_widescreen.c): the city draw
 # function, the return of the function that stores the visible world area, and
-# the packet buffer setup.
-mod_instruction_sites = ["0x800EE7C8", "0x800D4294", "0x8010C110"]
+# the packet buffer setup (also gta.camera). In the camera update: the record of
+# the followed character or car (gta.analog) and the final position (gta.camera).
+mod_instruction_sites = ["0x800EE7C8", "0x800D4294", "0x8010C110", "0x800D4354", "0x800D4FC4"]
 
 [runtime]
 window_title = "Grand Theft Auto Recompiled"

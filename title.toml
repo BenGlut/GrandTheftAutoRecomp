@@ -9,4 +9,9 @@ static_overlays = true
 # OpenBIOS only: the game boots and plays on it, so no retail BIOS image is
 # needed to build (release mode otherwise also requires SCPH1001).
 bios_stems = ["OpenBIOS"]
-hook_sources = ["mods/plugins/gta_widescreen.c"]
+hook_sources = [
+  "mods/plugins/gta_widescreen.c",
+  "mods/plugins/gta_fast_loading.c",
+  "mods/plugins/gta_camera.c",
+  "mods/plugins/gta_analog.c",
+]

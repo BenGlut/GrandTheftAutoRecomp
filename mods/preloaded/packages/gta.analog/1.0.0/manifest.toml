@@ -1,0 +1,53 @@
+format_version = 11
+id = "gta.analog"
+version = "1.0.0"
+name = "Grand Theft Auto Analog Stick"
+author = "GrandTheftAutoRecomp"
+description = "Left stick control for Grand Theft Auto (Europe, SLES-00032): go where the stick points, or steer in proportion. The buttons do not change."
+license = "PolyForm-Noncommercial-1.0.0"
+resolver = "declarative"
+
+[[target]]
+game_id = "SLES-00032"
+
+[[feature]]
+id = "analog"
+name = "Analog stick"
+description = "Walk and steer with the left stick."
+group = "Controls"
+channel = "experimental"
+default_enabled = false
+
+[[option]]
+feature = "analog"
+id = "foot"
+label = "On foot"
+type = "choice"
+default = "direction"
+
+[[option.choice]]
+value = "direction"
+label = "Walk where the stick points"
+
+[[option.choice]]
+value = "steer"
+label = "Left and right turn, up walks"
+
+[[option]]
+feature = "analog"
+id = "vehicle"
+label = "In a vehicle"
+type = "choice"
+default = "direction"
+
+[[option.choice]]
+value = "direction"
+label = "Turn to where the stick points"
+
+[[option.choice]]
+value = "steer"
+label = "Left and right steer"
+
+[[plugin]]
+feature = "analog"
+id = "gta.analog"

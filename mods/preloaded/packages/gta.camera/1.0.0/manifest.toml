@@ -1,0 +1,42 @@
+format_version = 11
+id = "gta.camera"
+version = "1.0.0"
+name = "Grand Theft Auto Camera Distance"
+author = "GrandTheftAutoRecomp"
+description = "Moves the camera of Grand Theft Auto (Europe, SLES-00032) further from the street, to see more of the city around you. The camera still rises with speed."
+license = "PolyForm-Noncommercial-1.0.0"
+resolver = "declarative"
+
+[[target]]
+game_id = "SLES-00032"
+
+[[feature]]
+id = "camera"
+name = "Camera distance"
+description = "Shows more of the city around you."
+group = "Visual"
+channel = "experimental"
+default_enabled = false
+
+[[option]]
+feature = "camera"
+id = "distance"
+label = "Distance"
+type = "choice"
+default = "150"
+
+[[option.choice]]
+value = "125"
+label = "Far (125%)"
+
+[[option.choice]]
+value = "150"
+label = "Farther (150%)"
+
+[[option.choice]]
+value = "200"
+label = "Farthest (200%)"
+
+[[plugin]]
+feature = "camera"
+id = "gta.camera"
