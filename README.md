@@ -27,6 +27,7 @@
 - [Play in four steps](#play-in-four-steps)
 - [Screenshots](#screenshots)
 - [Controls](#controls)
+- [Widescreen](#widescreen)
 - [Troubleshooting](#troubleshooting)
 - [Status](#status) and [roadmap](ROADMAP.md)
 - For developers: [building from source](#building-from-source), [how it works](#how-it-works),
@@ -105,7 +106,11 @@ the old folder until you have seen your saves in the new launcher.
 | <img src="docs/screenshots/usa-map.jpg" alt="The map of the USA with Liberty City selected"> | <img src="docs/screenshots/liberty-city.jpg" alt="Driving through Liberty City"> |
 | <img src="docs/screenshots/demo-explosion.jpg" alt="A car explodes at a road junction"> | <img src="docs/screenshots/demo-shootout.jpg" alt="Cars burning on a street"> |
 
-<p align="center"><sub>Captured from the recompiled game: 1080p internal resolution, 4:3. The bottom row and the animation at the top come from the game's attract-mode demos.</sub></p>
+<p align="center">
+  <img src="docs/screenshots/widescreen-vice-city.jpg" alt="Vice City in 16:9 with the widescreen mod: more street on both sides, nothing stretched" width="860">
+</p>
+
+<p align="center"><sub>Captured from the recompiled game: 1080p internal resolution, 4:3; the wide picture has the widescreen mod on. The bottom row and the animation at the top come from the game's attract-mode demos.</sub></p>
 
 ## Controls
 
@@ -126,6 +131,20 @@ mapping applies (see its Controls page); any controller SDL knows works too.
 | Start | Pause |
 
 The game's own **Controls** menu shows this layout and lets you choose among five.
+
+## Widescreen
+
+The mod **Grand Theft Auto Widescreen** (off by default) shows more of the city on both sides; nothing
+is stretched. Turn it on in the launcher's **Mods** page, then start the game.
+
+- Aspect ratio: `16:9`, or `Fit to window`.
+- Cars and pedestrians appear and leave outside the wider view, so the active part of the city
+  is a little larger than on the console.
+- Score, messages and the pause menu stay in the centre 4:3 area. Menus, the map, loading screens
+  and movies stay 4:3.
+
+It is newer than the v0.1.0 download: until the next release, [build from source](#building-from-source)
+to use it.
 
 ## Troubleshooting
 
@@ -182,10 +201,11 @@ Tested on macOS 26 (Apple Silicon), OpenGL renderer:
 | English, French, German, Italian: menus and first mission text | Work |
 | Stability | 30 minutes of random play in Liberty City: 50 Hz throughout, memory stable |
 | Later missions, cut-scenes, credits | Not tested yet |
+| Widescreen mod (16:9), first level of the three cities | Works, off by default |
 | Windows, Linux | Not tested yet |
 | Downloads | Self-compile kits for macOS, Windows and Linux (no game code inside) |
 
-Next steps (more testing, widescreen, mods) are in the [roadmap](ROADMAP.md).
+Next steps (more testing, comfort mods) are in the [roadmap](ROADMAP.md).
 
 ## Building from source
 
@@ -281,6 +301,7 @@ with [Micro Machines V3 Recompiled](https://github.com/BenGlut/MicroMachinesV3Re
 | `aot/overlays.json` | Ahead-of-time profile: compiles `GTA.EXE` from the disc |
 | `seeds/ghidra_funcs.txt` | Function seeds for the boot executable |
 | `mods/preloaded/` | Mod packages shown in the launcher |
+| `mods/plugins/` | Code of this repository's own mods (widescreen) |
 | `packaging/` | Release recipe for psxrecomp's shared packager |
 | `NOTES.md` | Disc inventory and technical notes |
 | `ROADMAP.md` | What works, what is next |

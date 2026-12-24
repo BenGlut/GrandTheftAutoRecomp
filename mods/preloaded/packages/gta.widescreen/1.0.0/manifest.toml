@@ -1,0 +1,38 @@
+format_version = 11
+id = "gta.widescreen"
+version = "1.0.0"
+name = "Grand Theft Auto Widescreen"
+author = "GrandTheftAutoRecomp"
+description = "Wider picture for Grand Theft Auto (Europe, SLES-00032): the city is drawn further out at the sides, nothing is stretched. Traffic and pedestrians appear outside the wider view, so the active area of the city grows with it."
+license = "PolyForm-Noncommercial-1.0.0"
+resolver = "declarative"
+
+[[target]]
+game_id = "SLES-00032"
+
+[[feature]]
+id = "widescreen"
+name = "Widescreen"
+description = "Shows more of the city at the sides. Experimental."
+group = "Visual"
+channel = "experimental"
+default_enabled = false
+
+[[option]]
+feature = "widescreen"
+id = "aspect"
+label = "Aspect ratio"
+type = "choice"
+default = "16:9"
+
+[[option.choice]]
+value = "16:9"
+label = "16:9"
+
+[[option.choice]]
+value = "fit"
+label = "Fit to window"
+
+[[plugin]]
+feature = "widescreen"
+id = "gta.widescreen"

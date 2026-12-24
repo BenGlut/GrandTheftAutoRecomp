@@ -33,6 +33,10 @@ known_crc32 = [
 seeds = "seeds/ghidra_funcs.txt"
 out_dir = "generated"
 strict = true
+# gta.widescreen instruction hooks (mods/plugins/gta_widescreen.c): the city draw
+# function, the return of the function that stores the visible world area, and
+# the packet buffer setup.
+mod_instruction_sites = ["0x800EE7C8", "0x800D4294", "0x8010C110"]
 
 [runtime]
 window_title = "Grand Theft Auto Recompiled"
@@ -46,6 +50,28 @@ overlay_region_floor = "0x10000"
 [video]
 renderer = "opengl"
 aspect_ratio = "4:3"
+
+# Only read while the gta.widescreen mod selects a wider aspect; 4:3 is stock.
+# The game never uses the GTE: the plugin marks city frames as world scenes.
+[widescreen]
+gte_game_mode = false
+
+# Face rejects of the four block-face functions (0x800E73AC and 0x800E7564
+# sides, 0x800E771C lids, 0x800E7960 triangles): all corners at x >= 320
+# (slti) or all at x < 0 (bgez/bltz chains).
+[widescreen.cull]
+slti_sites = [
+  "0x800E73EC", "0x800E7400", "0x800E75D0", "0x800E760C", "0x800E7620", "0x800E7634",
+  "0x800E7648", "0x800E7790", "0x800E77A4", "0x800E77B8", "0x800E77CC", "0x800E79B8",
+  "0x800E79CC", "0x800E79E0",
+]
+bgez_sites = [
+  "0x800E73D4", "0x800E75CC", "0x800E75DC", "0x800E75EC", "0x800E7750", "0x800E7760",
+  "0x800E7770", "0x800E7988", "0x800E7998",
+]
+bltz_sites = [
+  "0x800E73E4", "0x800E75FC", "0x800E7780", "0x800E79A8",
+]
 
 [controller]
 default_mode = "digital"
