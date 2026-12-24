@@ -173,6 +173,29 @@ state. It is active only while a target is followed, so menus and pause keep the
 To test it without a controller, use `set_input` with `"layer":"host"`: in the release build type this
 works only with `--headless`.
 
+## Textures and the HD pack
+
+- **.VSR archives** (`3RSV`; entry count at +0x18, 40-byte entries from +0x38: offset, size, name, index, type, ...,
+  width, height, bits). The data starts 8 bytes after the offset. Type 25 is a texture page (256 wide, 4 or 8 bits
+  per texel), 27 a palette page (256 colours per row), 26 an index of 12-byte records: w, h, u, v (0 = 256), page
+  entry, palette entry, first colour, flags; page 65535 is an empty glyph. Names are in the `TRTS` block.
+  AUDIO, DEMO, FNT_8X8, MISSION and PALETTES have no index; GTAMOG has another layout.
+- Pages are uploaded to VRAM whole and unchanged, so the CRC-32 of the page on the disc is the hash the framework's
+  HD texture loader looks for: `<name>-texture-replacements/HHHHHHHH-index.png` next to a `Hashes.ini`.
+  Index images (red = palette index) follow every palette, so car and clothing colours keep working.
+- `tools/gta_hdpack.py` writes such a pack from the player's disc: each rectangle of the index alone, 4 times
+  larger, with a Mitchell filter in colour space that goes back to the palette. Tiles are first undithered
+  (average with neighbours of nearly the same colour); sprites and letters get one Scale2x pass first.
+  Scale2x alone turned the dithered road markings into rows of diamonds.
+- Lone transparent texels in solid tiles are filled: once the rest is smooth, grass showed black dots.
+- Known flaw, in the framework: a sprite whose rectangle starts at row 0 of its page (some cars) can show a thin line on
+  that side. `hd_texel` in gpu_gl_renderer.c averages several points per pixel; one just above row 0 wraps
+  to row 255, then is clamped to the last row of the sprite. To report upstream.
+- Measured on 2026-12-24, OpenGL at 4x, first level of the three cities: 66 pages, 99.9% of textured draws replaced,
+  about 50 frames/s, 264 MiB decoded (the loader preloads up to 512 MiB), 320 to 470 MB of process memory.
+- In tests, turning `hd_textures replacements` off and on again forgets the uploads already tracked: take
+  the HD picture first.
+
 ## Log
 
 - 2026-12-20: disc inventoried; project scaffolded with `title.py add`; AOT profile for GTA.EXE;

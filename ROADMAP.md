@@ -24,6 +24,9 @@ are in [NOTES.md](NOTES.md).
   San Andreas together with widescreen (2026-12-24):
   `gta.analog` (left stick, by direction or proportional), `gta.camera` (125 to 200% distance),
   `gta.fast-loading` (first level in about 5 s instead of 17).
+- HD textures: `tools/gta_hdpack.py` makes a pack 4 times larger from the player's disc, shown by the
+  framework's HD Texture Packs mod (OpenGL). Menus, map, loading and the first level of the three cities, on foot
+  (2026-12-24).
 
 ## Not tested yet
 
