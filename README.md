@@ -237,7 +237,7 @@ Tested on macOS 26 (Apple Silicon), OpenGL renderer:
 | Stability | 30 minutes of random play in Liberty City: 50 Hz throughout, memory stable |
 | Later missions, cut-scenes, credits | Not tested yet |
 | Widescreen mod (16:9), first level of the three cities | Works, off by default |
-| Camera distance, analog stick and fast loading mods, first level of Liberty City | Work, off by default |
+| Camera distance, analog stick and fast loading mods: played in Liberty City, first level of the two other cities opened with all four mods on | Work, off by default. The stick was tested with a simulated controller |
 | Windows, Linux | Not tested yet |
 | Downloads | Self-compile kits for macOS, Windows and Linux (no game code inside) |
 
