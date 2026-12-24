@@ -43,12 +43,12 @@ are in [NOTES.md](NOTES.md).
    framework (with an upstream PR), never in generated code.
 2. **Upstream**: report the debug `screenshot` issue. (Listed in psxrecomp's README games table
    since [#1152](https://github.com/RetroPortingToolKit/psxrecomp/pull/1152).)
-3. **Widescreen**: done as the mod `gta.widescreen` (see NOTES). Left: move the score to the wide
-   screen's edge, and ship it in the next release.
+3. **Widescreen**: done as the mod `gta.widescreen` (see NOTES). Shipped in v0.2.0. Left: move
+   the score to the wide screen's edge.
 4. **Quality of life mods**: camera zoom options, faster loading, controller layouts (analog
    stick for driving), as C plugins with function overrides under `mods/plugins/` and packages
    under `mods/preloaded/packages/`.
-5. **Packaging**: done in v0.1.0. Self-compile kits (no game code) for macOS, Windows and Linux
+5. **Packaging**: done since v0.1.0. Self-compile kits (no game code) for macOS, Windows and Linux
    are built by CI from the `release` branch when a `vX.Y.Z` tag is pushed. The macOS kit was
    installed from the disc and played; the Windows and Linux kits still need a player's test.
 6. **Other releases**: The North American and Japanese releases would need their own disc

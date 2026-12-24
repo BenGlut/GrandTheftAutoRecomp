@@ -19,7 +19,7 @@
 > is recompiled on your computer from your own disc image.
 
 > [!NOTE]
-> **Early version (0.1).** The game boots, menus work and the first mission is playable (on foot
+> **Early version (0.2).** The game boots, menus work and the first mission is playable (on foot
 > and driving). See [status](#status) for what is tested.
 
 ## Contents
@@ -143,8 +143,8 @@ is stretched. Turn it on in the launcher's **Mods** page, then start the game.
 - Score, messages and the pause menu stay in the centre 4:3 area. Menus, the map, loading screens
   and movies stay 4:3.
 
-It is newer than the v0.1.0 download: until the next release, [build from source](#building-from-source)
-to use it.
+It is included in the download since v0.2.0. It is marked experimental: ultra-wide windows, later
+missions and cut-scenes are not tested with it yet.
 
 ## Troubleshooting
 
