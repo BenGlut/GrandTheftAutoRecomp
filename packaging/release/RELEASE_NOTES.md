@@ -2,16 +2,19 @@ Grand Theft Auto Recompiled: a self-compile kit for macOS (Apple Silicon), Windo
 
 **No game code, no disc.** On first start, choose your own Grand Theft Auto PAL disc (SLES-00032, CUE/BIN with its eleven tracks). The kit generates the game C from it and builds the game on your machine, then later starts go straight to the game.
 
-## New in 0.2.0
+## New in 0.3.0
 
-- **Widescreen**: the new mod *Grand Theft Auto Widescreen* shows more of the city on both sides, and nothing is stretched. It is off by default: turn it on in the launcher's **Mods** page, then choose `16:9` or `Fit to window`. Score, messages and the pause menu stay in the centre; menus, the map and loading screens stay 4:3.
-- The README in the kit now gives the right place for your saves: `build-release/saves`.
+Three new mods, off by default. Turn on the ones you want in the launcher's **Mods** page; they work together and with the widescreen mod.
 
-The widescreen mod is experimental. It was played in 16:9 in the first level of Liberty City, Vice City and San Andreas on macOS. Ultra-wide windows, later missions and cut-scenes are not tested with it.
+- **Analog Stick**: the left stick gets its own control. Walk and turn your car towards the point the stick aims at, or keep left / right steering that follows how far you push. You choose separately for walking and driving. The buttons and the D-pad do not change.
+- **Camera Distance**: see more of the city around you, at 125%, 150% or 200% of the original distance.
+- **Fast Loading**: the first level loads in about 5 seconds instead of 17. The game, its movies and its music keep their normal speed.
 
-## Coming from 0.1.0
+The mods are experimental. The three new ones were tested on macOS in the first level of Liberty City; the stick was tested with a simulated controller. Later missions and cut-scenes are not tested with them.
 
-Unzip 0.2.0 into a new folder and do the first start again with your disc. Then copy your old `build-release/saves` folder into the new `build-release` folder. Keep the old folder until you have seen your saves in the new launcher.
+## Coming from an older version
+
+Unzip 0.3.0 into a new folder and do the first start again with your disc. Then copy your old `build-release/saves` folder into the new `build-release` folder. Keep the old folder until you have seen your saves in the new launcher.
 
 ## What you need
 

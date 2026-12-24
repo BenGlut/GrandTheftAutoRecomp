@@ -1,0 +1,42 @@
+format_version = 11
+id = "gta.fast-loading"
+version = "1.0.0"
+name = "Grand Theft Auto Fast Loading"
+author = "GrandTheftAutoRecomp"
+description = "Shorter level loads for Grand Theft Auto (Europe, SLES-00032): a faster emulated CD drive. The game, its movies and its music keep their normal speed."
+license = "PolyForm-Noncommercial-1.0.0"
+resolver = "declarative"
+
+[[target]]
+game_id = "SLES-00032"
+
+[[feature]]
+id = "fast-loading"
+name = "Fast loading"
+description = "Loads levels faster. The game itself keeps its normal speed."
+group = "Quality of Life"
+channel = "experimental"
+default_enabled = false
+
+[[option]]
+feature = "fast-loading"
+id = "speed"
+label = "CD drive speed"
+type = "choice"
+default = "16"
+
+[[option.choice]]
+value = "4"
+label = "4x"
+
+[[option.choice]]
+value = "8"
+label = "8x"
+
+[[option.choice]]
+value = "16"
+label = "16x"
+
+[[plugin]]
+feature = "fast-loading"
+id = "gta.fast-loading"

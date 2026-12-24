@@ -149,12 +149,37 @@ world rectangle and the face rejects by the framework's native-wide reveal. In 1
 camera fills 96% of a stock packet buffer in San Andreas and needs twice its size in Liberty City,
 so the mod moves both buffers to 256 KiB each at 0x80200000 (it asks for the framework's 8 MB RAM).
 
+`gta.camera` changes only the height passed to `0x800D4234` (hook at 0x800D4FC4, height at sp+24), so the
+game's own zoom logic keeps its stock numbers; it uses the same larger packet buffers.
+The opening zoom of a level starts at focal 80, where a high camera would show more blocks than the 64 x 64 grid
+holds, so the mod caps the raised height by the focal (56 blocks across, plus the game's margin).
+
+## Player, controls and loading (GTA.EXE)
+
+- **Followed target**: type at 0x8002B5B0 (0 vehicle, 1 and 2 on foot), index at 0x8002B5B4. `0x800808D0` returns
+  its record (character 0x800409E8, car 0x800403F0): X +0, Y +4 (16.16), Z +8, speed +16 (never negative, even
+  in reverse), heading +18 (0..1023). Heading a moves along (sin a, cos a), y down the screen; left increases it.
+- **Buttons**: each pad button has a fixed key code (table around 0x8003BEF0: pad mask, code, 10 bytes per entry).
+  The chosen layout is copied to 0x80044770: 11 codes (left, right, forward, backward, ...). The five
+  layouts are at 0x8002648C, 56 bytes apart. Key events go through a queue at 0x80034840.
+- **Turning is digital**: only the sign counts. On foot a new press turns by 16, then a held button by 16 per
+  vblank. The game reads the buttons once per game frame (about 3 vblanks); a press shorter than that
+  can be lost.
+- **Loading** is bound by the CD drive: first level 865 frames stock, 338 at 4x, 241 at 16x. Instant
+  delays gain nothing more and made the game run too fast for a moment, so the mod stops at 16x.
+
+`gta.analog` turns the stick into button presses (the framework's pad transform); it never writes the game's
+state. It is active only while a target is followed, so menus and pause keep the stock stick handling.
+To test it without a controller, use `set_input` with `"layer":"host"`: in the release build type this
+works only with `--headless`.
+
 ## Log
 
 - 2026-12-20: disc inventoried; project scaffolded with `title.py add`; AOT profile for GTA.EXE;
   boots to gameplay in Liberty City (OpenGL), walking and driving tested.
 - 2026-12-21: README GIF and screenshots captured at 1080p internal resolution (present_shot
   burst; the debug server no longer has pause/step, so captures are resampled by guest frame).
+- 2026-12-24: analog stick, camera distance and fast loading mods written and tested in Liberty City.
 - 2026-12-24: widescreen mod written and tested in the first level of the three cities.
 - 2026-12-23: control table corrected from the game's Controls menu (layouts One to Five) and
   tested in game: Square enters and leaves a car, R1 brakes (Cross + R1 holds the car nearly

@@ -19,7 +19,7 @@
 > is recompiled on your computer from your own disc image.
 
 > [!NOTE]
-> **Early version (0.2).** The game boots, menus work and the first mission is playable (on foot
+> **Early version (0.3).** The game boots, menus work and the first mission is playable (on foot
 > and driving). See [status](#status) for what is tested.
 
 ## Contents
@@ -27,7 +27,7 @@
 - [Play in four steps](#play-in-four-steps)
 - [Screenshots](#screenshots)
 - [Controls](#controls)
-- [Widescreen](#widescreen)
+- [Mods](#mods): widescreen, camera distance, analog stick, fast loading
 - [Troubleshooting](#troubleshooting)
 - [Status](#status) and [roadmap](ROADMAP.md)
 - For developers: [building from source](#building-from-source), [how it works](#how-it-works),
@@ -132,19 +132,54 @@ mapping applies (see its Controls page); any controller SDL knows works too.
 
 The game's own **Controls** menu shows this layout and lets you choose among five.
 
-## Widescreen
+With a controller, the left stick works as a D-pad. For real analog control, turn on the
+[analog stick mod](#analog-stick).
 
-The mod **Grand Theft Auto Widescreen** (off by default) shows more of the city on both sides; nothing
-is stretched. Turn it on in the launcher's **Mods** page, then start the game.
+## Mods
+
+Four mods made for this game are in the launcher's **Mods** page. All are off by default: without them the
+game plays as on the console. Turn on the ones you want, then start the game. They work together.
+They are marked experimental: later missions and cut-scenes are not tested with them yet.
+
+| Mod | What it does | Included since |
+|---|---|---|
+| [Widescreen](#widescreen) | More of the city on both sides | v0.2.0 |
+| [Camera distance](#camera-distance) | The camera looks from higher up | v0.3.0 |
+| [Analog stick](#analog-stick) | Go where the left stick points, or steer in proportion | v0.3.0 |
+| [Fast loading](#fast-loading) | Levels load in about 5 seconds instead of 17 | v0.3.0 |
+
+### Widescreen
+
+**Grand Theft Auto Widescreen** shows more of the city on both sides; nothing is stretched.
 
 - Aspect ratio: `16:9`, or `Fit to window`.
 - Cars and pedestrians appear and leave outside the wider view, so the active part of the city
   is a little larger than on the console.
 - Score, messages and the pause menu stay in the centre 4:3 area. Menus, the map, loading screens
   and movies stay 4:3.
+- Ultra-wide windows are not tested yet.
 
-It is included in the download since v0.2.0. It is marked experimental: ultra-wide windows, later
-missions and cut-scenes are not tested with it yet.
+### Camera distance
+
+**Grand Theft Auto Camera Distance** moves the camera further from the street: `125%`, `150%` (the
+default) or `200%`. The camera still rises when you drive fast, up to the game's own highest point.
+
+### Analog stick
+
+**Grand Theft Auto Analog Stick** gives the left stick its own control. Choose one for walking and one for driving:
+
+- **Where the stick points** (the default): push the stick towards a point of the screen. On foot you
+  turn and walk there. In a vehicle the front turns there, in reverse too; accelerating and braking stay
+  on their buttons.
+- **Left and right**: as on the console, but the further you push, the faster you turn. On foot, up
+  walks and down steps back.
+
+The buttons and the D-pad do not change, the game's five control layouts all work, and the menus work as before.
+
+### Fast loading
+
+**Grand Theft Auto Fast Loading** speeds up the emulated CD drive: `4x`, `8x` or `16x` (the default). The
+game itself, its movies and its music keep their normal speed.
 
 ## Troubleshooting
 
@@ -202,10 +237,11 @@ Tested on macOS 26 (Apple Silicon), OpenGL renderer:
 | Stability | 30 minutes of random play in Liberty City: 50 Hz throughout, memory stable |
 | Later missions, cut-scenes, credits | Not tested yet |
 | Widescreen mod (16:9), first level of the three cities | Works, off by default |
+| Camera distance, analog stick and fast loading mods, first level of Liberty City | Work, off by default |
 | Windows, Linux | Not tested yet |
 | Downloads | Self-compile kits for macOS, Windows and Linux (no game code inside) |
 
-Next steps (more testing, comfort mods) are in the [roadmap](ROADMAP.md).
+Next steps (more testing, other releases) are in the [roadmap](ROADMAP.md).
 
 ## Building from source
 
@@ -301,7 +337,7 @@ with [Micro Machines V3 Recompiled](https://github.com/BenGlut/MicroMachinesV3Re
 | `aot/overlays.json` | Ahead-of-time profile: compiles `GTA.EXE` from the disc |
 | `seeds/ghidra_funcs.txt` | Function seeds for the boot executable |
 | `mods/preloaded/` | Mod packages shown in the launcher |
-| `mods/plugins/` | Code of this repository's own mods (widescreen) |
+| `mods/plugins/` | Code of this repository's own mods (widescreen, camera, analog stick, fast loading) |
 | `packaging/` | Release recipe for psxrecomp's shared packager |
 | `NOTES.md` | Disc inventory and technical notes |
 | `ROADMAP.md` | What works, what is next |

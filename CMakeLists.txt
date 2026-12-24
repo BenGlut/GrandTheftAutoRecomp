@@ -29,7 +29,12 @@ psxrecomp_add_game_runtime(psx-runtime
 )
 
 # This repository's own mods, active only through their packages in mods/preloaded.
-target_sources(psx-runtime PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/gta_widescreen.c")
+target_sources(psx-runtime PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/gta_widescreen.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/gta_fast_loading.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/gta_camera.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/gta_analog.c"
+)
 
 foreach(_cfg game.toml game_options.toml)
     add_custom_command(TARGET psx-runtime POST_BUILD
