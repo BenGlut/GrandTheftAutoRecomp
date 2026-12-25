@@ -6,12 +6,34 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/BenGlut/GrandTheftAutoRecomp/releases/latest"><img src="https://img.shields.io/github/v/release/BenGlut/GrandTheftAutoRecomp?label=download&style=for-the-badge&color=2f6fd6" alt="Download the latest release"></a>
-  <a href="https://github.com/BenGlut/GrandTheftAutoRecomp/releases"><img src="https://img.shields.io/github/downloads/BenGlut/GrandTheftAutoRecomp/total?style=for-the-badge&color=555" alt="Downloads"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/gta/install/macos/"><img src="docs/readme/macos.svg" height="44" alt="Install on macOS"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/gta/install/windows/"><img src="docs/readme/windows.svg" height="44" alt="Install on Windows"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/gta/install/linux/"><img src="docs/readme/linux.svg" height="44" alt="Install on Linux"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/gta/"><img src="docs/readme/guide.svg" height="44" alt="The step-by-step guide"></a>
+  <a href="https://discord.gg/Ad9BwSzctP"><img src="docs/readme/discord.svg" height="44" alt="Join the Discord"></a>
 </p>
 
 <p align="center">
-  <b>First time?</b> The step-by-step guide:
+  <a href="https://github.com/BenGlut/GrandTheftAutoRecomp/releases/latest"><img src="https://img.shields.io/github/v/release/BenGlut/GrandTheftAutoRecomp?label=version&color=c49a10" alt="Latest version"></a>
+  <a href="https://github.com/BenGlut/GrandTheftAutoRecomp/releases"><img src="https://img.shields.io/github/downloads/BenGlut/GrandTheftAutoRecomp/total?color=555" alt="Downloads"></a>
+</p>
+
+<p align="center">
+  <img src="docs/readme/hero.webp" alt="A drive through Liberty City. A line moves across the picture: original textures on its left, HD textures on its right" width="880">
+</p>
+
+<p align="center"><sub>Recorded from this port, widescreen mod on. Left of the line: the original textures. Right: the HD textures, made from your own disc.</sub></p>
+
+<div align="center">
+
+| <img src="docs/readme/widescreen.svg" width="36" height="36" alt=""> | <img src="docs/readme/camera.svg" width="36" height="36" alt=""> | <img src="docs/readme/controls.svg" width="36" height="36" alt=""> | <img src="docs/readme/loading.svg" width="36" height="36" alt=""> | <img src="docs/readme/hd.svg" width="36" height="36" alt=""> |
+|:---:|:---:|:---:|:---:|:---:|
+| **16:9** | **Higher camera** | **Analog stick** | **Fast loading** | **HD textures** |
+
+</div>
+
+<p align="center">
+  The guide in your language:
   <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/gta/">English</a> ·
   <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/fr/games/gta/">Français</a> ·
   <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/de/games/gta/">Deutsch</a> ·
@@ -22,10 +44,6 @@
   <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ru/games/gta/">Русский</a> ·
   <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/zh/games/gta/">中文</a> ·
   <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ja/games/gta/">日本語</a>
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/gameplay.gif" alt="One of the game's own demos, recompiled: on foot, a car blows up at a junction, then a street full of burning cars" width="520">
 </p>
 
 > [!IMPORTANT]
@@ -155,12 +173,12 @@ Four mods made for this game are in the launcher's **Mods** page. All are off by
 game plays as on the console. Turn on the ones you want, then start the game. They work together.
 They are marked experimental: later missions and cut-scenes are not tested with them yet.
 
-| Mod | What it does | Included since |
-|---|---|---|
-| [Widescreen](#widescreen) | More of the city on both sides | v0.2.0 |
-| [Camera distance](#camera-distance) | The camera looks from higher up | v0.3.0 |
-| [Analog stick](#analog-stick) | Go where the left stick points, or steer in proportion | v0.3.0 |
-| [Fast loading](#fast-loading) | Levels load in about 5 seconds instead of 17 | v0.3.0 |
+| | Mod | What it does | Included since |
+|---|---|---|---|
+| <img src="docs/readme/i-widescreen.svg" width="24" height="24" alt=""> | [Widescreen](#widescreen) | More of the city on both sides | v0.2.0 |
+| <img src="docs/readme/i-camera.svg" width="24" height="24" alt=""> | [Camera distance](#camera-distance) | The camera looks from higher up | v0.3.0 |
+| <img src="docs/readme/i-controls.svg" width="24" height="24" alt=""> | [Analog stick](#analog-stick) | Go where the left stick points, or steer in proportion | v0.3.0 |
+| <img src="docs/readme/i-loading.svg" width="24" height="24" alt=""> | [Fast loading](#fast-loading) | Levels load in about 5 seconds instead of 17 | v0.3.0 |
 
 The framework's own **HD Texture Packs** mod is there too; it needs a pack you make from your disc: see
 [HD textures](#hd-textures) (since v0.4.0).
