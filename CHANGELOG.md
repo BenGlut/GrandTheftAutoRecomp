@@ -2,6 +2,12 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.6.0 - 2026-12-26
+
+### Added
+
+- 50 pictures a second in the city: a mod, off by default. The game draws two more pictures between its steps; its speed does not change.
+
 ## 0.5.0 - 2026-12-25
 
 ### Added

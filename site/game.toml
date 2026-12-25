@@ -62,6 +62,10 @@ id = "loading"
 text = "Levels that load in about 5 seconds instead of 17"
 
 [[adds]]
+id = "smooth"
+text = "50 new pictures a second in the city instead of about 17"
+
+[[adds]]
 id = "hd"
 text = "HD textures made from your own disc"
 
@@ -98,6 +102,15 @@ name = "Fast Loading"
 text = "Speeds up the disc drive 4, 8 or 16 times; movies and music keep their speed"
 since = "0.3.0"
 tested = "Liberty City; the two other cities opened"
+experimental = true
+offline_only = false
+
+[[mods]]
+id = "gta.smooth"
+name = "50 Pictures a Second"
+text = "Smoother movement in the city, at the same game speed; turn VSync off if the game slows down"
+since = "0.6.0"
+tested = "First level of the three cities, on macOS"
 experimental = true
 offline_only = false
 
@@ -167,7 +180,7 @@ state = "Works"
 
 [[status]]
 area = "Speed, during 30 minutes in Liberty City"
-state = "Full speed (50 Hz PAL); the city draws about 17 new pictures a second, as on the PlayStation"
+state = "Full speed (50 Hz PAL); the city draws about 17 new pictures a second, as on the PlayStation, or 50 with the mod"
 
 [[status]]
 area = "Memory card: save and load"

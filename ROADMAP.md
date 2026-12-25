@@ -30,6 +30,9 @@ are in [NOTES.md](NOTES.md).
   Since v0.5.0 a switch in the launcher runs it. Menus, map, loading and the first level of the three cities, on foot
   (2026-12-24).
 
+- 50 pictures a second (`gta.smooth`, off by default, in the v0.6.0 kits): 50 new pictures a second in the city; with
+  the mod off, the same pictures and sound as v0.5.0 on a recorded drive (2026-12-26). Not on `main` yet.
+
 ## Not tested yet
 
 - Completing missions, the second level of each city, cut-scenes (`CUT0..5.STR`) and credits.

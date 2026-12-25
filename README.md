@@ -62,7 +62,7 @@
 - [Play in four steps](#play-in-four-steps)
 - [Screenshots](#screenshots)
 - [Controls](#controls)
-- [Mods](#mods): widescreen, camera distance, analog stick, fast loading, HD textures
+- [Mods](#mods): widescreen, camera distance, analog stick, fast loading, 50 pictures a second, HD textures
 - [Troubleshooting](#troubleshooting)
 - [Status](#status) and [roadmap](ROADMAP.md)
 - For developers: [building from source](#building-from-source), [how it works](#how-it-works),
@@ -173,9 +173,9 @@ With a controller, the left stick works as a D-pad. For real analog control, tur
 
 ## Mods
 
-Five mods made for this game are in the launcher's **Mods** page. All are off by default: without them the
+Six mods made for this game are in the launcher's **Mods** page. All are off by default: without them the
 game plays as on the console. Turn on the ones you want, then start the game. They work together.
-Four of them are marked experimental: later missions and cut-scenes are not tested with them yet.
+Five of them are marked experimental: later missions and cut-scenes are not tested with them yet.
 
 | | Mod | What it does | Included since |
 |---|---|---|---|
@@ -184,6 +184,7 @@ Four of them are marked experimental: later missions and cut-scenes are not test
 | <img src="docs/readme/i-controls.svg" width="24" height="24" alt=""> | [Analog stick](#analog-stick) | Go where the left stick points, or steer in proportion | v0.3.0 |
 | <img src="docs/readme/i-loading.svg" width="24" height="24" alt=""> | [Fast loading](#fast-loading) | Levels load in about 5 seconds instead of 17 | v0.3.0 |
 | <img src="docs/readme/hd.svg" width="24" height="24" alt=""> | [HD textures](#hd-textures) | Textures four times larger, made from your disc | v0.4.0, one switch since v0.5.0 |
+| | [50 pictures a second](#50-pictures-a-second) | Smoother movement in the city | v0.6.0 |
 
 ### Widescreen
 
@@ -218,6 +219,17 @@ The buttons and the D-pad do not change, the game's five control layouts all wor
 
 **Grand Theft Auto Fast Loading** speeds up the emulated CD drive: `4x`, `8x` or `16x` (the default). The
 game itself, its movies and its music keep their normal speed.
+
+### 50 pictures a second
+
+On the PlayStation the city shows only about 17 new pictures a second. **Grand Theft Auto 50 Pictures a Second** draws
+two more between them, with the game's own drawing code: the camera, cars and people move in smaller steps. The game
+keeps its speed.
+
+- It works in the city, on foot and in vehicles. Menus, the map and the movies do not change.
+- It needs a faster computer: about half as much processor again as without it (measured on an Apple M1).
+- If the game slows down, turn **VSync** off in the launcher's video settings: a 60 Hz screen can hold the pictures back.
+- It is in the kits you download; a build from the source on `main` does not have it yet.
 
 ### HD textures
 
@@ -303,7 +315,7 @@ Tested on macOS 26 (Apple Silicon), OpenGL renderer:
 | Attract-mode demos | Work |
 | Liberty City, mission 1: walking, entering a car, driving, traffic, pedestrians | Works |
 | Radio (CD audio) and sound effects | Work, no audio underruns |
-| Speed | Full speed (50 Hz PAL); the city draws about 17 new pictures a second, as on the PlayStation. The whole game is compiled ahead of time |
+| Speed | Full speed (50 Hz PAL); the city draws about 17 new pictures a second, as on the PlayStation, or 50 with the [50 pictures a second](#50-pictures-a-second) mod. The whole game is compiled ahead of time |
 | Vice City and San Andreas, first level of each: walking, taking a car, driving | Works |
 | Memory card: save, quit, restart, load (name and scores come back) | Works |
 | English, French, German, Italian: menus and first mission text | Work |
