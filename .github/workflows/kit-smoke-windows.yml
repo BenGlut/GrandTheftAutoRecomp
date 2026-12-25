@@ -28,6 +28,11 @@ jobs:
       run:
         shell: pwsh
     steps:
+      - name: Get the tests of this repository
+        uses: actions/checkout@v4
+        with:
+          path: repo
+
       - name: Download and unpack the kit
         env:
           GH_TOKEN: ${{ github.token }}
@@ -101,6 +106,12 @@ jobs:
           if (-not (Test-Path tools\gta_hdpack.py)) { "no HD texture tool in this kit"; exit 0 }
           python tools\gta_hdpack.py --help
           if ($LASTEXITCODE -ne 0) { throw "HD texture tool failed ($LASTEXITCODE)" }
+          # As the launcher runs it: stdin held open, then a cancel (kits since 0.5.0). The test is not in the kit: it comes from this repository.
+          if (-not (Select-String -Path tools\gta_hdpack.py -Pattern "--launcher" -SimpleMatch -Quiet)) { "this kit has no launcher mode"; exit 0 }
+          New-Item -ItemType Directory -Force tools\assets | Out-Null
+          Copy-Item ..\repo\tools\assets\selftest_launcher.py tools\assets\ -ErrorAction Stop
+          python tools\assets\selftest_launcher.py
+          if ($LASTEXITCODE -ne 0) { throw "HD texture tool, launcher mode, failed ($LASTEXITCODE)" }
 
       - name: Portable toolchain installs
         working-directory: kit
