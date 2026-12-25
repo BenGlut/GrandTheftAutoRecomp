@@ -2,7 +2,7 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
-## 0.6.0 - not released yet
+## 0.6.0 - 2026-12-26
 
 ### Added
 
