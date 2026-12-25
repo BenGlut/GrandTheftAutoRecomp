@@ -4,7 +4,8 @@
   python3 tools/gta_hdpack.py [disc .cue or .bin] [--out PACK FOLDER] [--jobs N] [--only ARCHIVE,...] [--replace]
 
 Run from a set-up kit it needs no argument: it reads the disc in disc/ and writes the pack where the launcher looks for
-it, build-release/mods/texture-packs/SLES-00032. Then turn on "HD Texture Packs" in the launcher's Mods page (OpenGL).
+it, build-release/mods/texture-packs/SLES-00032. The launcher runs it for you when you turn on "HD textures (from your
+disc)" in its Mods page (OpenGL); this is the command line version.
 Python 3.9 or newer, standard library only. Keep the pack on your machine: it is made from the game's artwork.
 
 The game's textures are pages of 256 x 256 texels with 16 or 256 colours, in .VSR archives. An index gives the rectangle
@@ -15,11 +16,16 @@ every palette the game uses with it, such as the car and clothing colours.
 import argparse
 import multiprocessing
 import os
+import re
+import shutil
 import struct
 import sys
+import tempfile
+import threading
 import time
 import zlib
 
+VERSION = 1                                              # raise it when the pictures change: the launcher then makes the pack again
 SCALE = 4
 PAGE_WIDTH = 256
 KIND_FOLDER, KIND_PAGE, KIND_INDEX, KIND_PALETTES = 22, 25, 26, 27
@@ -340,8 +346,51 @@ def make_page(job):
         for r in range(h * SCALE):
             at = ((y * SCALE + r) * wide + x * SCALE) * 4
             image[at:at + w * SCALE * 4] = b''.join([texel[v] for v in part[r * w * SCALE:(r + 1) * w * SCALE]])
-    write_png(path + '.part', wide, height * SCALE, bytes(image))
-    os.replace(path + '.part', path)
+    write_png(path, wide, height * SCALE, bytes(image))
+
+
+class Report:
+    """Progress on the terminal or, with --launcher, one "@fraction text" line at a time; the launcher closes our stdin to
+    cancel. From Micro Machines V3 (mmv3_hdpack.py); its fix for Windows is by Gregware-p."""
+
+    def __init__(self, launcher):
+        self.launcher, self.last, self.stop = launcher, 0.0, False
+        if launcher:
+            self.cancel_fd = 0
+            if os.name == 'nt':
+                # A pending read on the launcher's pipe can stall the workers when they start on Windows: keep the pipe
+                # for the cancel and let the workers inherit NUL.
+                self.cancel_fd = os.dup(0)
+                with open(os.devnull, 'rb') as devnull:
+                    os.dup2(devnull.fileno(), 0)
+            threading.Thread(target=self.watch, daemon=True).start()
+
+    def watch(self):
+        while os.read(self.cancel_fd, 64):
+            pass
+        self.stop = True
+
+    def __call__(self, part, text, first=False):
+        if self.stop:
+            raise KeyboardInterrupt
+        if self.launcher:
+            if first or time.time() - self.last > .25:
+                self.last = time.time()
+                print('@%.3f %s' % (part, text), flush=True)
+        elif first:
+            print(text, flush=True)
+        else:
+            print('\r' + text, end='', flush=True)
+
+
+def is_ours(out):
+    """True for a pack of this tool, whole or cut short; False when anything else is there."""
+    try:
+        with open(os.path.join(out, 'Hashes.ini'), encoding='utf-8', errors='replace') as f:
+            return 'made by gta_hdpack.py' in f.read(400)
+    except OSError:
+        folder = os.path.join(out, PACK_DIR)
+        return all(re.fullmatch(r'[0-9a-f]{8}-index\.png(\.part)?', n) for n in os.listdir(folder))
 
 
 def main():
@@ -352,6 +401,7 @@ def main():
     p.add_argument('--jobs', type=int, default=max(1, (os.cpu_count() or 2) // 2))
     p.add_argument('--only', default='', help='archives to read, for tests: NYC,GAMEFONT')
     p.add_argument('--replace', action='store_true', help='write over a pack made before')
+    p.add_argument('--launcher', action='store_true', help=argparse.SUPPRESS)
     a = p.parse_args()
     disc = a.disc
     if not disc:
@@ -367,12 +417,18 @@ def main():
         out = os.path.join(kit, 'build-release', 'mods', 'texture-packs', GAME_ID)
     if not os.path.isfile(disc):
         p.error('%s: no such file' % disc)
+    say = Report(a.launcher)
+    if a.launcher:
+        say(0, 'Reading the disc', True)
     image = Disc(disc)
     if 'SLES_000.32' not in image.files:
         sys.exit('This is not Grand Theft Auto (Europe), SLES-00032.')
     folder = os.path.join(out, PACK_DIR)
-    if os.path.isdir(folder) and os.listdir(folder) and not a.replace:
-        sys.exit('%s already holds a pack. Add --replace to make it again.' % folder)
+    if os.path.isdir(folder) and os.listdir(folder):
+        if not is_ours(out):
+            sys.exit('%s holds a pack that this tool did not make: move it away, or choose another folder.' % folder)
+        if not a.replace and not a.launcher:
+            sys.exit('%s already holds a pack. Add --replace to make it again.' % folder)
     only = {n.strip().upper() for n in a.only.split(',') if n.strip()}
     jobs = {}
     for name, (sector, size) in sorted(image.files.items()):
@@ -382,21 +438,49 @@ def main():
         if archive[:4] != b'3RSV':
             continue
         for bits, height, data, rects in pages(archive):
-            path = os.path.join(folder, '%08x-index.png' % zlib.crc32(data))
-            jobs.setdefault(path, (path, bits, height, data, rects))
+            name = '%08x-index.png' % zlib.crc32(data)
+            jobs.setdefault(name, (name, bits, height, data, rects))
     if not jobs:
         sys.exit('No textures found.')
-    os.makedirs(folder, exist_ok=True)
+    os.makedirs(out, exist_ok=True)
+    for name in os.listdir(out):                         # left by a run that was cut short
+        if name.startswith('gta-hd-'):
+            shutil.rmtree(os.path.join(out, name), ignore_errors=True)
     todo = sorted(jobs.values(), key=lambda j: -sum(r[2] * r[3] for r in j[4]))
-    print('%d texture pages, a few minutes with %d processes' % (len(todo), a.jobs), flush=True)
     start = time.time()
-    with multiprocessing.Pool(a.jobs) as pool:
-        for n, _ in enumerate(pool.imap_unordered(make_page, todo), 1):
-            print('\r%d / %d' % (n, len(todo)), end='', flush=True)
+    if not a.launcher:
+        say(0, '%d texture pages, about a minute with %d processes' % (len(todo), a.jobs), True)
+    # Everything is made in a folder of its own and put in place at the end: a run that stops leaves the old pack as it was.
+    with tempfile.TemporaryDirectory(prefix='gta-hd-', dir=out) as tmp, multiprocessing.Pool(a.jobs) as pool:
+        new, done = os.path.join(tmp, 'new'), 0
+        os.mkdir(new)
+        results = pool.imap_unordered(make_page, [(os.path.join(new, j[0]),) + j[1:] for j in todo])
+        while done < len(todo):
+            try:
+                results.next(timeout=.3)
+                done += 1
+            except multiprocessing.TimeoutError:
+                pass
+            say(.02 + .97 * done / len(todo), 'Making the HD pack: %d of %d' % (done, len(todo)))
+        # Without Hashes.ini the pack counts as unfinished, until the last line below.
+        if os.path.exists(os.path.join(out, 'Hashes.ini')):
+            os.remove(os.path.join(out, 'Hashes.ini'))
+        if os.path.isdir(folder):
+            os.rename(folder, os.path.join(tmp, 'old'))
+        os.rename(new, folder)
+    text = '%d HD pictures' % len(todo)
+    with open(os.path.join(out, 'status.txt'), 'w', encoding='ascii') as f:
+        f.write(text + '\n')
     with open(os.path.join(out, 'Hashes.ini'), 'w', encoding='ascii') as f:
-        f.write('; Grand Theft Auto HD textures, made by gta_hdpack.py from your own disc\n')
-    print('\nDone in %d s: %s' % (time.time() - start, out))
+        f.write('; Grand Theft Auto HD textures, made by gta_hdpack.py from your own disc\n; version=%d\n' % VERSION)
+    if a.launcher:
+        say(1, text, True)
+    else:
+        print('\nDone in %d s: %s' % (time.time() - start, out))
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        sys.exit('stopped')
