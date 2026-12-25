@@ -15,14 +15,14 @@ game_id = "SLES-00032"
 [[feature]]
 id = "hd-textures"
 name = "HD textures (from your disc)"
-description = "Turn on: the pack is made once, with a progress bar. Then press Play."
+description = "Turn on: the pack is made once, with a progress bar. Then press Play. If HD Texture Packs is on too, the folder chosen there replaces this pack."
 group = "Visual"
 default_enabled = false
 # Written by tools/gta_hdpack.py when the pack is ready.
 status_file = "mods/texture-packs/SLES-00032/status.txt"
 
-# Loads the finished pack without a second switch.
-[[requirement]]
+# Loads the finished pack from its own folder, whatever folder the player chose in "HD Texture Packs". With both switches on,
+# the folder chosen there is the one that is used.
+[[plugin]]
 feature = "hd-textures"
-package = "psx.enhancement.hd-textures"
-requires_feature = "hd-textures"
+id = "gta.hd-textures"

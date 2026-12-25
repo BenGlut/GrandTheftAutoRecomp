@@ -1,7 +1,11 @@
 /* HD Textures (from your disc): before the game starts, make the texture pack
- * with tools/gta_hdpack.py from the disc the player selected, then let
- * psx.enhancement.hd-textures load it. The launcher shows the progress and a
- * Cancel button; a pack that is up to date costs one small file read.
+ * with tools/gta_hdpack.py from the disc the player selected, then load
+ * it. The launcher shows the progress and a Cancel button; a pack that is up to
+ * date costs one small file read.
+ *
+ * The pack always comes from its own folder, whatever folder the player chose
+ * in psx.enhancement.hd-textures. With both switches on, that one is activated
+ * after this one and its folder is used.
  *
  * Taken from Micro Machines V3 (BenGlut/MicroMachinesV3Recomp, 0.11.1,
  * mmv3_hd_textures.cpp), without its second pass.
@@ -18,7 +22,9 @@
 #include <string>
 #include <vector>
 
+#include "gpu_hd_textures.h"
 #include "mod_packages.h"
+#include "mod_plugins.h"
 #include "psx_path_utf8.h"
 
 namespace fs = std::filesystem;
@@ -37,8 +43,11 @@ namespace {
 constexpr const char* kTool = "gta_hdpack.py";
 constexpr int kToolVersion = 1; /* VERSION in gta_hdpack.py */
 
-fs::path pack_folder(const ModPrepareContext& context) {
-    return context.application_dir / "mods" / "texture-packs" / "SLES-00032";
+/* Kept for activate(), which gets no context. */
+fs::path pack_dir;
+
+const fs::path& pack_folder(const ModPrepareContext& context) {
+    return pack_dir = context.application_dir / "mods" / "texture-packs" / "SLES-00032";
 }
 
 /* Hashes.ini is written last, so a pack without it was cut short: make it again. A pack that another tool made is never
@@ -175,6 +184,17 @@ bool cached(const ModPrepareContext& context, std::map<std::string, fs::path>&, 
     return false;
 }
 
-const bool registered = mod_register_media_preparer("gta.hd-textures", prepare, cached);
+void activate() {
+    char error[512] = "";
+    if (pack_dir.empty() || !up_to_date(pack_dir)) return;
+    const std::string root = psx_path::utf8(pack_dir);
+    if (gpu_hd_textures_configure(root.c_str(), 1, 0, error, sizeof error))
+        std::fprintf(stdout, "gta.hd-textures: %s\n", root.c_str());
+    else
+        std::fprintf(stderr, "gta.hd-textures: %s\n", error);
+}
+
+const bool registered = mod_register_media_preparer("gta.hd-textures", prepare, cached) &&
+                        psx_mod_register_activation_plugin("gta.hd-textures", activate);
 
 } // namespace

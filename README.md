@@ -202,6 +202,7 @@ art, not new art. The pack cannot be downloaded, because it is made from the gam
 
 A pack made with version 0.4.0 or 0.4.1 is used as it is. The pack is in `build-release/mods/texture-packs/SLES-00032`; a
 pack made by another tool in that folder is never touched. The switch uses the Python that built the game.
+If you turn on the framework's own **HD Texture Packs** switch as well, the folder chosen there is used instead.
 
 <details>
 <summary>Make the pack from a terminal instead</summary>
@@ -212,7 +213,7 @@ python3 tools/gta_hdpack.py
 
 On Windows, type `python` instead of `python3`. To make the pack again, add `--replace`. When building from source, give
 the disc and the folder: `python3 tools/gta_hdpack.py "path/to/game.cue" --out <folder of the
-executable>/mods/texture-packs/SLES-00032`. The framework's own **HD Texture Packs** switch loads the pack too.
+executable>/mods/texture-packs/SLES-00032`.
 
 </details>
 
