@@ -74,18 +74,24 @@ static uint32_t s_moved;            /* the sprite record being drawn, if a copy 
 static int s_part;                  /* 1..3: the third of the step this picture shows */
 static int32_t s_drawn[VIEW_WORDS]; /* the camera the city was just drawn with */
 static int s_camera_moved;          /* the camera words are already those of the next picture */
-static uint32_t s_due;              /* the VBlank at which this step should have begun */
 static int s_city;                  /* this turn of the main loop drew the city; 2 = it ended a loaded state's picture */
 static int s_loaded;                /* this picture was begun by a loaded state */
 static int s_extra;                 /* this picture is one of the two added ones */
 static uint32_t s_count[5];         /* steps, pictures, sprites in between, cuts, pictures left out */
 
 /* DEVELOPMENT: the VBlank of every step, with the mod's work switched off or on in the same run. */
-typedef struct StepLog { uint32_t vblank, x, y, pictures, cars; } StepLog;
+typedef struct StepLog { uint32_t vblank, x, y, pictures, cars, random, busy; } StepLog;
 enum { CARS = 0x8001AC54u, CARS_WORDS = 60 * 572 / 4, VBLANK_CYCLES = 677376 };
 static uint64_t s_turn;             /* guest cycles when this turn of the main loop began */
 static uint64_t s_busy_sum[4];      /* and spent until its picture was ready: [0] mod off, [1..3] by part of the step */
 static uint32_t s_busy_max[4], s_busy_n[4], s_busy_late[4];
+
+enum { RANDOM_STATE = 0x80034884u, LAST_FLIP = 0x8003C55Cu };    /* five half words of the game's own generator */
+static uint32_t s_begun;            /* VBlank at which this step began */
+static uint32_t s_length;           /* VBlanks the original game takes for it: 3, more when the step has to wait for something */
+static uint32_t s_usual;            /* cycles from the step to its first picture, when it waits for nothing */
+static uint32_t s_rest;             /* cycles from the camera update to the end of the drawing */
+static uint64_t s_camera_at;
 enum { CAR = 0x800403F0u, LOG_STEPS = 2048 };
 static StepLog s_log[LOG_STEPS];
 static uint32_t s_logged;
@@ -132,7 +138,8 @@ static int step(struct CPUState* cpu, uint32_t address)
         l->vblank = psx_mod_read_word(VBLANKS);
         l->x = psx_mod_read_word(CAR);
         l->y = psx_mod_read_word(CAR + 4u);
-        l->pictures = 0;
+        l->pictures = l->busy = 0;
+        l->random = psx_mod_read_word(RANDOM_STATE) ^ psx_mod_read_word(RANDOM_STATE + 4u) * 31u ^ psx_mod_read_half(RANDOM_STATE + 8u) * 1009u;
         l->cars = 2166136261u;
         for (uint32_t i = 0; i < CARS_WORDS; ++i) l->cars = (l->cars ^ psx_mod_read_word(CARS + 4u * i)) * 16777619u;
     }
@@ -148,9 +155,8 @@ static int step(struct CPUState* cpu, uint32_t address)
     s_picture = s_skipped = 0;
     ++s_step;
     ++s_count[0];
-    const uint32_t now = psx_mod_read_word(VBLANKS);
-    s_due += STEP_VBLANKS;
-    if (now - s_due > 2u * STEP_VBLANKS) s_due = now;   /* a new start, or far too late */
+    s_begun = psx_mod_read_word(VBLANKS);
+    s_length = STEP_VBLANKS;
     return 0;
 }
 
@@ -164,7 +170,8 @@ static int camera(struct CPUState* cpu, uint32_t address)
         s_picture = STEP_VBLANKS - 1;
         s_loaded = 1;
         s_part = STEP_VBLANKS;
-        s_due = 0;
+        s_begun = psx_mod_read_word(VBLANKS);
+        s_length = STEP_VBLANKS;
     }
     return s_picture < STEP_VBLANKS - 1;
 }
@@ -190,10 +197,26 @@ static void draw_begins(struct CPUState* cpu, uint32_t address)
     s_view_ours = 1;
 }
 
+/* Some steps wait for something other than the processor (the original game then shows
+ * its picture 1 or 2 VBlanks late, and goes on from there). The faster processor hides
+ * part of that, so work out how long the original takes: the processor's share is 4
+ * times what it is here, the wait is the same. */
+static void step_length(void)
+{
+    const uint32_t spent = (uint32_t)(psx_cycle_count - s_turn) + s_rest;
+    if (spent < VBLANK_CYCLES * 3u / 4u) {
+        s_usual = spent;
+        return;
+    }
+    const uint32_t original = (spent + 3u * (s_usual < spent ? s_usual : spent)) / VBLANK_CYCLES + 1u;
+    s_length = original < STEP_VBLANKS ? STEP_VBLANKS : original > 4u * STEP_VBLANKS ? 4u * STEP_VBLANKS : original;
+}
+
 static void camera_done(struct CPUState* cpu, uint32_t address)
 {
     (void)cpu; (void)address;
     if (s_off) return;
+    s_camera_at = psx_cycle_count;
     ++s_count[1];
     s_city = s_loaded ? 2 : 1;
     s_loaded = 0;
@@ -206,9 +229,10 @@ static void camera_done(struct CPUState* cpu, uint32_t address)
         }
         s_picture = 0;
     } else {
+        if (s_picture == 0) step_length();
         /* Late: leave out a picture rather than slow the game down. */
-        const uint32_t next = psx_mod_read_word(VBLANKS) - s_due + 1u;
-        if (s_picture == 0 && next >= STEP_VBLANKS - 1u) {
+        const uint32_t next = psx_mod_read_word(VBLANKS) - s_begun + 1u;
+        if (s_picture == 0 && next >= s_length - 1u) {
             s_picture = STEP_VBLANKS - 1;
             ++s_count[4];
         } else {
@@ -333,6 +357,7 @@ static void wait_for_vblank(struct CPUState* cpu, uint32_t address)
         const uint32_t busy = (uint32_t)(psx_cycle_count - s_turn);
         s_busy_sum[k] += busy;
         ++s_busy_n[k];
+        if (s_logged && k < 2) s_log[s_logged - 1].busy = (uint32_t)((uint64_t)busy * 1000u / VBLANK_CYCLES);
         if (busy > s_busy_max[k]) s_busy_max[k] = busy;
         if (busy > VBLANK_CYCLES) ++s_busy_late[k];
         s_turn = 0;
@@ -344,8 +369,14 @@ static void wait_for_vblank(struct CPUState* cpu, uint32_t address)
     /* The game's VSync gives up after a number of loops, about one VBlank of the
      * original processor: it must wait at the original speed. */
     psx_mod_set_guest_cycle_scale_gate(0);
-    s_fast = city && stretch;
-    if (s_fast && city == 1) cpu->gpr[5] = 1;
+    s_fast = city && stretch && psx_mod_read_word(PAUSED) == 0;     /* paused: the menu keeps its pace */
+    if (!s_fast || city != 1) return;
+    s_rest = (uint32_t)(psx_cycle_count - s_camera_at);
+    cpu->gpr[5] = 1;
+    if (s_picture == 0) {                       /* last picture of the step: the next step begins when the original's would */
+        const uint32_t left = s_begun + s_length - psx_mod_read_word(LAST_FLIP);
+        if (left > 1u && left <= 4u * STEP_VBLANKS) cpu->gpr[5] = left;
+    }
 }
 
 static int smooth_stats(const char* args, char* reply, int cap)
@@ -354,7 +385,7 @@ static int smooth_stats(const char* args, char* reply, int cap)
     if (args && (!strcmp(args, "off") || !strcmp(args, "on"))) {
         s_off = args[1] == 'f';
         s_picture = s_view_ours = s_skipped = s_city = s_fast = s_extra = s_loaded = s_camera_moved = 0;
-    s_moved = s_due = 0;
+    s_moved = 0;
         psx_mod_set_guest_cycle_scale_gate(0);
     }
     if (args && !strcmp(args, "clear")) {
@@ -373,8 +404,8 @@ static int smooth_stats(const char* args, char* reply, int cap)
     }
     if (args && !strncmp(args, "log", 3)) {
         int k = snprintf(reply, (size_t)cap, "{\"n\":%u,\"log\":[", s_logged), one = 1;
-        for (uint32_t i = (uint32_t)strtoul(args + 3, 0, 0); i < s_logged && k < cap - 80; ++i, one = 0)
-            k += snprintf(reply + k, (size_t)(cap - k), "%s[%u,%d,%d,%u,%u]", one ? "" : ",", s_log[i].vblank, (int)s_log[i].x, (int)s_log[i].y, s_log[i].pictures, s_log[i].cars);
+        for (uint32_t i = (uint32_t)strtoul(args + 3, 0, 0); i < s_logged && k < cap - 100; ++i, one = 0)
+            k += snprintf(reply + k, (size_t)(cap - k), "%s[%u,%d,%d,%u,%u,%u,%u]", one ? "" : ",", s_log[i].vblank, (int)s_log[i].x, (int)s_log[i].y, s_log[i].pictures, s_log[i].cars, s_log[i].random, s_log[i].busy);
         snprintf(reply + k, (size_t)(cap - k), "]}");
         return 0;
     }
@@ -397,7 +428,7 @@ static void smooth_activate(void)
     memset(s_count, 0, sizeof s_count);
     s_step = 1;
     s_picture = s_view_ours = s_skipped = s_city = s_fast = s_extra = s_loaded = s_camera_moved = 0;
-    s_moved = s_due = 0;
+    s_moved = 0;
     psx_mod_set_function_replacement(FN_STEP, step);
     psx_mod_set_function_replacement(FN_CAMERA, camera);
 }
