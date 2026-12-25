@@ -39,7 +39,16 @@ strict = true
 # the followed character or car (gta.analog) and the final position (gta.camera).
 # Last four: the HUD parts gta.widescreen moves to the edges of the picture.
 mod_instruction_sites = ["0x800EE7C8", "0x800D4294", "0x8010C110", "0x800D4354", "0x800D4FC4",
-  "0x800B75EC", "0x800E8F14", "0x800B5920", "0x800B5974"]
+  "0x800B75EC", "0x800E8F14", "0x800B5920", "0x800B5974",
+  "0x800EE82C", "0x8007FA9C", "0x800B95C0", "0x800EE840", "0x8010BA50"]
+# gta.smooth (mods/plugins/gta_smooth.c): the logic step and the camera update run
+# once for three pictures. The last line of sites above is also its own.
+mod_function_entry_funcs = ["0x80069160", "0x800D4F60"]
+
+# Only while gta.smooth draws the city: three pictures in the time of one.
+[timing]
+guest_cycle_scale = 4
+guest_cycle_scale_gated = true
 
 [runtime]
 window_title = "Grand Theft Auto Recompiled"

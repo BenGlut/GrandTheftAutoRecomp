@@ -38,6 +38,7 @@ target_sources(psx-runtime PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/gta_fast_loading.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/gta_camera.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/gta_analog.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/gta_smooth.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/gta_hd_textures.cpp"
 )
 # HD pack made from the player's disc: it runs tools/gta_hdpack.py with the Python that builds the game.
