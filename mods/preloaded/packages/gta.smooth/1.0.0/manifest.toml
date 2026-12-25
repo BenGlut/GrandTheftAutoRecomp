@@ -13,7 +13,7 @@ game_id = "SLES-00032"
 [[feature]]
 id = "smooth"
 name = "50 pictures a second"
-description = "Smoother movement in the city, for a faster computer. The game itself keeps its speed."
+description = "Smoother movement in the city, for a faster computer. The game itself keeps its speed. If it slows down, turn VSync off in the video settings."
 group = "Visual"
 channel = "experimental"
 default_enabled = false
