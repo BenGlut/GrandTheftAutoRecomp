@@ -2,19 +2,19 @@ Grand Theft Auto Recompiled: a self-compile kit for macOS (Apple Silicon), Windo
 
 **No game code, no disc.** On first start, choose your own Grand Theft Auto PAL disc (SLES-00032, CUE/BIN with its eleven tracks). The kit builds the game on your machine.
 
-## New in 0.5.0
+## New in 0.6.0
 
-**HD textures: one switch in the launcher.** Open **Mods** and turn on **HD textures (from your disc)**. The launcher makes the pack from your disc once, in about a minute, with a progress bar and a Cancel button. Then press Play.
+**50 pictures a second, a mod that is off by default.** On the PlayStation the city shows about 17 new pictures a second. With **50 pictures a second** turned on in **Mods**, the game draws two more between them: the camera, cars and people move in smaller steps. The game keeps its speed.
 
-- A pack made with 0.4.0 or 0.4.1 is used as it is.
-- If the framework's own **HD Texture Packs** switch is on too, the folder chosen there is used instead.
-- Needs OpenGL; choose an internal resolution of 4x or more to see it.
+- It works in the city. Menus, the map and the movies do not change.
+- It needs a faster computer: about half as much processor again (measured on an Apple M1).
+- If the game slows down, turn **VSync** off in the video settings.
 
-The switch comes from Micro Machines V3 Recompiled; its fix for Windows is by [Gregware-p](https://github.com/Gregware-p). The other mods have not changed.
+The other mods, and the game without mods, have not changed.
 
 ## Coming from an older version
 
-Unzip 0.5.0 into a new folder and do the first start again with your disc. Copy from the old `build-release` folder into the new one:
+Unzip 0.6.0 into a new folder and do the first start again with your disc. Copy from the old `build-release` folder into the new one:
 
 - `saves`: your memory cards;
 - `mods/texture-packs`: your HD pack, if you made one.

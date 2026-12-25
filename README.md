@@ -2,16 +2,38 @@
 
 <p align="center">
   <b>The 1997 PlayStation original, running as a native program on your computer.</b><br>
-  Liberty City, Vice City and San Andreas from above, at a steady 50 Hz. Built from <i>your own</i> disc.
+  Liberty City, Vice City and San Andreas from above, at the original speed. Built from <i>your own</i> disc.
 </p>
 
 <p align="center">
-  <a href="https://github.com/BenGlut/GrandTheftAutoRecomp/releases/latest"><img src="https://img.shields.io/github/v/release/BenGlut/GrandTheftAutoRecomp?label=download&style=for-the-badge&color=2f6fd6" alt="Download the latest release"></a>
-  <a href="https://github.com/BenGlut/GrandTheftAutoRecomp/releases"><img src="https://img.shields.io/github/downloads/BenGlut/GrandTheftAutoRecomp/total?style=for-the-badge&color=555" alt="Downloads"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/gta/install/macos/"><img src="docs/readme/macos.svg" height="44" alt="Install on macOS"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/gta/install/windows/"><img src="docs/readme/windows.svg" height="44" alt="Install on Windows"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/gta/install/linux/"><img src="docs/readme/linux.svg" height="44" alt="Install on Linux"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/gta/"><img src="docs/readme/guide.svg" height="44" alt="The step-by-step guide"></a>
+  <a href="https://discord.gg/Ad9BwSzctP"><img src="docs/readme/discord.svg" height="44" alt="Join the Discord"></a>
 </p>
 
 <p align="center">
-  <b>First time?</b> The step-by-step guide:
+  <a href="https://github.com/BenGlut/GrandTheftAutoRecomp/releases/latest"><img src="https://img.shields.io/github/v/release/BenGlut/GrandTheftAutoRecomp?label=version&color=c49a10" alt="Latest version"></a>
+  <a href="https://github.com/BenGlut/GrandTheftAutoRecomp/releases"><img src="https://img.shields.io/github/downloads/BenGlut/GrandTheftAutoRecomp/total?color=555" alt="Downloads"></a>
+</p>
+
+<p align="center">
+  <img src="docs/readme/hero.webp" alt="A drive through Liberty City. A line moves across the picture: original textures on its left, HD textures on its right" width="880">
+</p>
+
+<p align="center"><sub>Recorded from this port, widescreen mod on. Left of the line: the original textures. Right: the HD textures, made from your own disc.</sub></p>
+
+<div align="center">
+
+| <img src="docs/readme/widescreen.svg" width="36" height="36" alt=""> | <img src="docs/readme/camera.svg" width="36" height="36" alt=""> | <img src="docs/readme/controls.svg" width="36" height="36" alt=""> | <img src="docs/readme/loading.svg" width="36" height="36" alt=""> | <img src="docs/readme/hd.svg" width="36" height="36" alt=""> |
+|:---:|:---:|:---:|:---:|:---:|
+| **16:9** | **Higher camera** | **Analog stick** | **Fast loading** | **HD textures** |
+
+</div>
+
+<p align="center">
+  The guide in your language:
   <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/gta/">English</a> ·
   <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/fr/games/gta/">Français</a> ·
   <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/de/games/gta/">Deutsch</a> ·
@@ -22,10 +44,6 @@
   <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ru/games/gta/">Русский</a> ·
   <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/zh/games/gta/">中文</a> ·
   <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ja/games/gta/">日本語</a>
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/gameplay.gif" alt="One of the game's own demos, recompiled: on foot, a car blows up at a junction, then a street full of burning cars" width="520">
 </p>
 
 > [!IMPORTANT]
@@ -151,17 +169,18 @@ With a controller, the left stick works as a D-pad. For real analog control, tur
 
 ## Mods
 
-Five mods made for this game are in the launcher's **Mods** page. All are off by default: without them the
+Six mods made for this game are in the launcher's **Mods** page. All are off by default: without them the
 game plays as on the console. Turn on the ones you want, then start the game. They work together.
-Four of them are marked experimental: later missions and cut-scenes are not tested with them yet.
+Five of them are marked experimental: later missions and cut-scenes are not tested with them yet.
 
-| Mod | What it does | Included since |
-|---|---|---|
-| [Widescreen](#widescreen) | More of the city on both sides | v0.2.0 |
-| [Camera distance](#camera-distance) | The camera looks from higher up | v0.3.0 |
-| [Analog stick](#analog-stick) | Go where the left stick points, or steer in proportion | v0.3.0 |
-| [Fast loading](#fast-loading) | Levels load in about 5 seconds instead of 17 | v0.3.0 |
-| [HD textures](#hd-textures) | Textures four times larger, made from your disc | v0.4.0, one switch since v0.5.0 |
+| | Mod | What it does | Included since |
+|---|---|---|---|
+| <img src="docs/readme/i-widescreen.svg" width="24" height="24" alt=""> | [Widescreen](#widescreen) | More of the city on both sides | v0.2.0 |
+| <img src="docs/readme/i-camera.svg" width="24" height="24" alt=""> | [Camera distance](#camera-distance) | The camera looks from higher up | v0.3.0 |
+| <img src="docs/readme/i-controls.svg" width="24" height="24" alt=""> | [Analog stick](#analog-stick) | Go where the left stick points, or steer in proportion | v0.3.0 |
+| <img src="docs/readme/i-loading.svg" width="24" height="24" alt=""> | [Fast loading](#fast-loading) | Levels load in about 5 seconds instead of 17 | v0.3.0 |
+| <img src="docs/readme/hd.svg" width="24" height="24" alt=""> | [HD textures](#hd-textures) | Textures four times larger, made from your disc | v0.4.0, one switch since v0.5.0 |
+| | [50 pictures a second](#50-pictures-a-second) | Smoother movement in the city | v0.6.0 |
 
 ### Widescreen
 
@@ -197,6 +216,16 @@ The buttons and the D-pad do not change, the game's five control layouts all wor
 **Grand Theft Auto Fast Loading** speeds up the emulated CD drive: `4x`, `8x` or `16x` (the default). The
 game itself, its movies and its music keep their normal speed.
 
+### 50 pictures a second
+
+On the PlayStation the game runs at 50 Hz, but the city shows only about 17 new pictures a second. **Grand Theft Auto 50
+Pictures a Second** draws two more between them: the camera, cars and people move in smaller steps. The added pictures are
+drawn by the game itself. The game keeps its speed, and buttons are read as often as before.
+
+- It works in the city, on foot and in vehicles. Menus, the map and the movies do not change.
+- It needs a faster computer: about half as much processor again as without it (measured on an Apple M1).
+- If the game slows down, turn **VSync** off in the launcher's video settings: a 60 Hz screen can hold the pictures back.
+
 ### HD textures
 
 **Grand Theft Auto HD Textures** makes a texture pack, four times larger, **from your own disc**: streets, buildings,
@@ -209,7 +238,8 @@ art, not new art. The pack cannot be downloaded, because it is made from the gam
 </p>
 
 1. In the launcher's **Mods** page, turn on **HD textures (from your disc)**. The pack is made at once, with a progress
-   bar: about a minute, once. **Cancel** stops it and leaves nothing behind.
+   bar: about a minute, once. **Cancel** stops it and leaves nothing behind; the switch stays on, so the next start
+   of the launcher makes the pack.
 2. In the launcher's settings, set **Internal resolution** to 4x or more: at the original resolution the
    difference is hard to see. The renderer must be OpenGL (the default).
 3. Press Play.
@@ -280,7 +310,7 @@ Tested on macOS 26 (Apple Silicon), OpenGL renderer:
 | Attract-mode demos | Work |
 | Liberty City, mission 1: walking, entering a car, driving, traffic, pedestrians | Works |
 | Radio (CD audio) and sound effects | Work, no audio underruns |
-| Speed | Full speed (50 Hz PAL); the whole game is compiled ahead of time |
+| Speed | Full speed (50 Hz PAL); the city draws about 17 new pictures a second, as on the PlayStation, or 50 with the [50 pictures a second](#50-pictures-a-second) mod. The whole game is compiled ahead of time |
 | Vice City and San Andreas, first level of each: walking, taking a car, driving | Works |
 | Memory card: save, quit, restart, load (name and scores come back) | Works |
 | English, French, German, Italian: menus and first mission text | Work |
@@ -388,7 +418,7 @@ with [Micro Machines V3 Recompiled](https://github.com/BenGlut/MicroMachinesV3Re
 | `aot/overlays.json` | Ahead-of-time profile: compiles `GTA.EXE` from the disc |
 | `seeds/ghidra_funcs.txt` | Function seeds for the boot executable |
 | `mods/preloaded/` | Mod packages shown in the launcher |
-| `mods/plugins/` | Code of this repository's own mods (widescreen, camera, analog stick, fast loading, HD switch) |
+| `mods/plugins/` | Code of this repository's own mods (widescreen, camera, analog stick, fast loading, 50 pictures a second, HD switch) |
 | `tools/gta_hdpack.py` | Makes the HD texture pack from the player's disc (the launcher runs it) |
 | `packaging/` | Release recipe for psxrecomp's shared packager |
 | `NOTES.md` | Disc inventory and technical notes |

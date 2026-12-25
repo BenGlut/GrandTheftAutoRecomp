@@ -6,7 +6,7 @@ year = 1997
 serial = "SLES-00032"
 region = "Europe (PAL)"
 languages = ["en", "fr", "de", "it"]
-summary = "Liberty City, Vice City and San Andreas from above, at a steady 50 Hz."
+summary = "Liberty City, Vice City and San Andreas from above, at the original speed."
 saves = "build-release/saves"
 after_build = ["Confirm BIOS and Disc", "PLAY"]
 
@@ -37,7 +37,8 @@ windows = "built"
 linux = "built"
 
 [hd]
-method = "command"
+method = "switch"
+switch = "HD textures (from your disc)"
 command = "python3 tools/gta_hdpack.py"
 ai_pass = false
 time = "about a minute"
@@ -166,7 +167,7 @@ state = "Works"
 
 [[status]]
 area = "Speed, during 30 minutes in Liberty City"
-state = "Full speed (50 Hz)"
+state = "Full speed (50 Hz PAL); the city draws about 17 new pictures a second, as on the PlayStation"
 
 [[status]]
 area = "Memory card: save and load"
