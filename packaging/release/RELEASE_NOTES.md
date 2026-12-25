@@ -1,4 +1,4 @@
-Grand Theft Auto Recompiled: a self-compile kit for macOS (Apple Silicon), Windows x64 and Linux x64.
+Grand Theft Auto Recompiled: a self-compile kit for macOS (Apple Silicon), Windows x64, Linux x64.
 
 **No game code, no disc.** On first start, choose your own Grand Theft Auto PAL disc (SLES-00032, CUE/BIN with its eleven tracks). The kit builds the game on your machine.
 
@@ -14,7 +14,7 @@ The switch comes from Micro Machines V3 Recompiled; its fix for Windows is by [G
 
 ## Coming from an older version
 
-Unzip 0.5.0 into a new folder and do the first start again with your disc. Then copy from the old `build-release` folder into the new one:
+Unzip 0.5.0 into a new folder and do the first start again with your disc. Copy from the old `build-release` folder into the new one:
 
 - `saves`: your memory cards;
 - `mods/texture-packs`: your HD pack, if you made one.
