@@ -1,4 +1,4 @@
-# Smoke test of a published Windows kit on a clean Windows runner, without a disc.
+# Smoke test of a Windows kit (published, or from a Setup kit run) on a clean Windows runner, without a disc.
 # It checks what can run before the player's own disc is needed: the zip unpacks,
 # the setup host starts (its DLLs load), the emitters and the CLI run, the portable
 # toolchain installs, and generate stops cleanly at the missing disc. It cannot
@@ -10,11 +10,16 @@ on:
     inputs:
       tag:
         description: "Release tag whose Windows kit to test"
-        required: true
-        default: "v0.1.0"
+        required: false
+        default: ""
+      run:
+        description: "Or: a Setup kit run id, to test its Windows kit before it is published"
+        required: false
+        default: ""
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   smoke:
@@ -26,9 +31,15 @@ jobs:
       - name: Download and unpack the kit
         env:
           GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
+          RUN: ${{ inputs.run }}
         run: |
-          gh release download "${{ inputs.tag }}" --repo "${{ github.repository }}" --pattern "*windows-x64.zip" --dir dl
-          $zip = Get-ChildItem dl\*.zip | Select-Object -First 1
+          if ($env:RUN) { gh run download $env:RUN --repo $env:REPO --pattern "*windows-x64*" --dir dl }
+          elseif ($env:TAG) { gh release download $env:TAG --repo $env:REPO --pattern "*windows-x64.zip" --dir dl }
+          else { throw "give a release tag or a Setup kit run id" }
+          if ($LASTEXITCODE -ne 0) { throw "kit download failed ($LASTEXITCODE)" }
+          $zip = Get-ChildItem dl -Recurse -Filter *.zip | Select-Object -First 1
           "kit: $($zip.Name) $($zip.Length) bytes"
           Expand-Archive $zip.FullName -DestinationPath kit
           Get-ChildItem kit | Select-Object Name, Length | Format-Table -AutoSize
@@ -82,6 +93,14 @@ jobs:
       - name: CLI runs
         working-directory: kit
         run: python psxrecomp/psxrecomp_cli.py --help
+
+      - name: HD texture tool starts
+        working-directory: kit
+        run: |
+          # kits before 0.4.0 do not have it
+          if (-not (Test-Path tools\gta_hdpack.py)) { "no HD texture tool in this kit"; exit 0 }
+          python tools\gta_hdpack.py --help
+          if ($LASTEXITCODE -ne 0) { throw "HD texture tool failed ($LASTEXITCODE)" }
 
       - name: Portable toolchain installs
         working-directory: kit
