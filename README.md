@@ -2,7 +2,7 @@
 
 <p align="center">
   <b>The 1997 PlayStation original, running as a native program on your computer.</b><br>
-  Liberty City, Vice City and San Andreas from above, at a steady 50 Hz. Built from <i>your own</i> disc.
+  Liberty City, Vice City and San Andreas from above, at the original speed. Built from <i>your own</i> disc.
 </p>
 
 <p align="center">
@@ -273,7 +273,7 @@ Tested on macOS 26 (Apple Silicon), OpenGL renderer:
 | Attract-mode demos | Work |
 | Liberty City, mission 1: walking, entering a car, driving, traffic, pedestrians | Works |
 | Radio (CD audio) and sound effects | Work, no audio underruns |
-| Speed | Full speed (50 Hz PAL); the whole game is compiled ahead of time |
+| Speed | Full speed (50 Hz PAL); the city draws about 17 new pictures a second, as on the PlayStation. The whole game is compiled ahead of time |
 | Vice City and San Andreas, first level of each: walking, taking a car, driving | Works |
 | Memory card: save, quit, restart, load (name and scores come back) | Works |
 | English, French, German, Italian: menus and first mission text | Work |
