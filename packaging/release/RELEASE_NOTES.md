@@ -4,7 +4,7 @@ Grand Theft Auto Recompiled: a self-compile kit for macOS (Apple Silicon), Windo
 
 ## New in 0.6.0
 
-**50 pictures a second, a mod that is off by default.** On the PlayStation the city shows about 17 new pictures a second. With **50 pictures a second** turned on in **Mods**, the game draws two more between them: the camera, cars and people move in smaller steps. The game keeps its speed.
+**50 pictures a second, a mod that is off by default.** On the PlayStation the city shows about 17 new pictures a second. Turn on **50 pictures a second** in **Mods** and the game draws two more between them: the camera, cars and people move in smaller steps, at the same game speed.
 
 - It works in the city. Menus, the map and the movies do not change.
 - It needs a faster computer: about half as much processor again (measured on an Apple M1).
@@ -27,6 +27,6 @@ CMake, Ninja, a C/C++ compiler and **Python 3.11 or newer** (on macOS: `brew ins
 
 ## What is tested
 
-- **macOS (Apple Silicon):** built from the trial zip and the disc. The switch made the 66 pictures in 43 seconds; after a Cancel, the next start of the launcher makes them. Then Liberty City: full speed, sound, HD textures.
+- **macOS (Apple Silicon):** built from the trial zip and the disc. @RESULT@
 - **Windows and Linux: built, not played yet.** Automatic tests make and cancel a made-up pack on both. Reports welcome.
 - Not tested yet: later missions, cut-scenes, a real controller with the analog stick mod, sessions longer than 30 minutes.
