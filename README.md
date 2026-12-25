@@ -16,7 +16,12 @@
   <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/fr/games/gta/">Français</a> ·
   <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/de/games/gta/">Deutsch</a> ·
   <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/es/games/gta/">Español</a> ·
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/it/games/gta/">Italiano</a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/it/games/gta/">Italiano</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/pt/games/gta/">Português</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/pl/games/gta/">Polski</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ru/games/gta/">Русский</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/zh/games/gta/">中文</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ja/games/gta/">日本語</a>
 </p>
 
 <p align="center">
