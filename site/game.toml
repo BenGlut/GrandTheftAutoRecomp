@@ -7,7 +7,7 @@ serial = "SLES-00032"
 region = "Europe (PAL)"
 languages = ["en", "fr", "de", "it"]
 summary = "Liberty City, Vice City and San Andreas from above, at the original speed."
-saves = "build-release/saves"
+saves = "saves"
 after_build = ["Confirm BIOS and Disc", "PLAY"]
 
 [image]
