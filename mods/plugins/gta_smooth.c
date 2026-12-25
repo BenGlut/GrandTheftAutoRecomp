@@ -81,7 +81,11 @@ static int s_extra;                 /* this picture is one of the two added ones
 static uint32_t s_count[5];         /* steps, pictures, sprites in between, cuts, pictures left out */
 
 /* DEVELOPMENT: the VBlank of every step, with the mod's work switched off or on in the same run. */
-typedef struct StepLog { uint32_t vblank, x, y, pictures; } StepLog;
+typedef struct StepLog { uint32_t vblank, x, y, pictures, cars; } StepLog;
+enum { CARS = 0x8001AC54u, CARS_WORDS = 60 * 572 / 4, VBLANK_CYCLES = 677376 };
+static uint64_t s_turn;             /* guest cycles when this turn of the main loop began */
+static uint64_t s_busy_sum[4];      /* and spent until its picture was ready: [0] mod off, [1..3] by part of the step */
+static uint32_t s_busy_max[4], s_busy_n[4], s_busy_late[4];
 enum { CAR = 0x800403F0u, LOG_STEPS = 2048 };
 static StepLog s_log[LOG_STEPS];
 static uint32_t s_logged;
@@ -122,12 +126,15 @@ static int step(struct CPUState* cpu, uint32_t address)
 {
     (void)address;
     if (s_fast) psx_mod_set_guest_cycle_scale_gate(1);
+    s_turn = psx_cycle_count;
     if ((s_off || s_picture == 0 || s_skipped >= STEP_VBLANKS - 1) && s_logged < LOG_STEPS) {
         StepLog* l = &s_log[s_logged++];
         l->vblank = psx_mod_read_word(VBLANKS);
         l->x = psx_mod_read_word(CAR);
         l->y = psx_mod_read_word(CAR + 4u);
         l->pictures = 0;
+        l->cars = 2166136261u;
+        for (uint32_t i = 0; i < CARS_WORDS; ++i) l->cars = (l->cars ^ psx_mod_read_word(CARS + 4u * i)) * 16777619u;
     }
     if (s_off) return 0;
     if (psx_mod_read_word(PAUSED) != 0) return 0;       /* the step function does nothing: hold the picture */
@@ -321,6 +328,15 @@ static void wait_for_vblank(struct CPUState* cpu, uint32_t address)
 {
     (void)address;
     if (s_logged) s_log[s_logged - 1].pictures = s_log[s_logged - 1].pictures << 8 | ((psx_mod_read_word(VBLANKS) - s_log[s_logged - 1].vblank) & 255);
+    if (s_turn && (s_off || s_city)) {
+        const int k = s_off ? 0 : s_part;
+        const uint32_t busy = (uint32_t)(psx_cycle_count - s_turn);
+        s_busy_sum[k] += busy;
+        ++s_busy_n[k];
+        if (busy > s_busy_max[k]) s_busy_max[k] = busy;
+        if (busy > VBLANK_CYCLES) ++s_busy_late[k];
+        s_turn = 0;
+    }
     if (s_off) return;
     const int city = s_city;
     s_city = 0;
@@ -341,11 +357,24 @@ static int smooth_stats(const char* args, char* reply, int cap)
     s_moved = s_due = 0;
         psx_mod_set_guest_cycle_scale_gate(0);
     }
-    if (args && !strcmp(args, "clear")) s_logged = 0;
+    if (args && !strcmp(args, "clear")) {
+        s_logged = s_count[4] = 0;
+        memset(s_busy_sum, 0, sizeof s_busy_sum); memset(s_busy_max, 0, sizeof s_busy_max);
+        memset(s_busy_n, 0, sizeof s_busy_n); memset(s_busy_late, 0, sizeof s_busy_late);
+    }
+    if (args && !strcmp(args, "busy")) {        /* per part: pictures, mean and highest share of a VBlank in 1/1000, over one VBlank */
+        int k = snprintf(reply, (size_t)cap, "{\"left_out\":%u,\"busy\":[", s_count[4]);
+        for (int i = 0; i < 4; ++i)
+            k += snprintf(reply + k, (size_t)(cap - k), "%s[%u,%u,%u,%u]", i ? "," : "", s_busy_n[i],
+                          s_busy_n[i] ? (unsigned)(s_busy_sum[i] * 1000u / s_busy_n[i] / VBLANK_CYCLES) : 0u,
+                          (unsigned)((uint64_t)s_busy_max[i] * 1000u / VBLANK_CYCLES), s_busy_late[i]);
+        snprintf(reply + k, (size_t)(cap - k), "]}");
+        return 0;
+    }
     if (args && !strncmp(args, "log", 3)) {
         int k = snprintf(reply, (size_t)cap, "{\"n\":%u,\"log\":[", s_logged), one = 1;
         for (uint32_t i = (uint32_t)strtoul(args + 3, 0, 0); i < s_logged && k < cap - 80; ++i, one = 0)
-            k += snprintf(reply + k, (size_t)(cap - k), "%s[%u,%d,%d,%u]", one ? "" : ",", s_log[i].vblank, (int)s_log[i].x, (int)s_log[i].y, s_log[i].pictures);
+            k += snprintf(reply + k, (size_t)(cap - k), "%s[%u,%d,%d,%u,%u]", one ? "" : ",", s_log[i].vblank, (int)s_log[i].x, (int)s_log[i].y, s_log[i].pictures, s_log[i].cars);
         snprintf(reply + k, (size_t)(cap - k), "]}");
         return 0;
     }
