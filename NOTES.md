@@ -225,5 +225,5 @@ works only with `--headless`.
 - Tested 2026-12-24: Vice City / San Andreas (first levels), memory-card saves, the four languages.
   Later missions: not tested. Renaming the player `TURF` opens every level (built-in code), handy
   for tests.
-- Kits started through the launcher keep cards in `build-release/saves`; `--no-launcher` without a
-  `settings.toml` uses `saves/` at the project root.
+- Kits keep their cards in `saves/`, beside the program, since 0.4.1 (`build-release/settings.toml` says
+  `../saves`). Up to 0.4.0, kits started through the launcher kept them in `build-release/saves`.
