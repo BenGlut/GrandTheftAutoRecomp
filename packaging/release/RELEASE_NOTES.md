@@ -27,6 +27,6 @@ CMake, Ninja, a C/C++ compiler and **Python 3.11 or newer** (on macOS: `brew ins
 
 ## What is tested
 
-- **macOS (Apple Silicon):** built from the disc. The switch was tried in the launcher: pack made, cancelled half-way, an old pack, another folder chosen in the other switch. Then Play, and the HD textures were seen in Liberty City.
+- **macOS (Apple Silicon):** built from the trial zip and the disc. The switch made the 66 pictures in 43 seconds; after a Cancel, the next start of the launcher makes them. Then Liberty City: full speed, sound, HD textures.
 - **Windows and Linux: built, not played yet.** Automatic tests make and cancel a made-up pack on both. Reports welcome.
 - Not tested yet: later missions, cut-scenes, a real controller with the analog stick mod, sessions longer than 30 minutes.
