@@ -1,0 +1,59 @@
+# Changelog
+
+Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
+
+## 0.5.0 - not released yet
+
+### Added
+
+- HD textures: a switch in the launcher's Mods page makes the pack from the player's own disc, with a progress bar and a Cancel button
+  (from Micro Machines V3 Recompiled; its fix for Windows is by Gregware-p). Packs made with 0.4.0 and 0.4.1 stay good.
+- `tools/assets/selftest_launcher.py`: tests the tool the way the launcher starts it, without game data, on Linux and Windows.
+
+## 0.4.1 - 2026-12-25
+
+### Fixed
+
+- HD textures: the thin line beside some cars, and at the edge of some walls and ground tiles, is gone
+  ([psxrecomp #1183](https://github.com/RetroPortingToolKit/psxrecomp/pull/1183)). An HD pack made with 0.4.0 stays good.
+
+## 0.4.0 - 2026-12-25
+
+### Added
+
+- Widescreen mod: the score moves to the right edge of the wide picture, the weapon, pickups, counters and pager to the left edge.
+  An option puts them back in the original place.
+- HD textures: `tools/gta_hdpack.py` makes a pack four times larger from the player's own disc.
+
+### Known issues
+
+- With HD textures, a thin line can show beside some cars. Fixed in 0.4.1.
+
+## 0.3.0 - 2026-12-24
+
+### Added
+
+- Three mods, off by default: Analog Stick, Camera Distance (125%, 150% or 200%) and Fast Loading (the first level in about 5 seconds
+  instead of 17).
+
+## 0.2.0 - 2026-12-24
+
+### Added
+
+- Widescreen mod, off by default: more of the city on both sides, in 16:9 or to fit the window.
+
+### Fixed
+
+- The README in the kit gives the right place for the saves: `build-release/saves`.
+
+## 0.1.0 - 2026-12-23
+
+### Added
+
+- The game as a kit for macOS (Apple Silicon), Windows x64 and Linux x64: it is built on the player's computer from their own disc.
+- Boot, menus, the first level of the three cities, memory-card saves, radio, four languages. The free OpenBIOS is included.
+
+### Known issues, all versions
+
+- Windows and Linux are built and checked automatically, not played.
+- Later missions, cut-scenes and sessions longer than 30 minutes are not tested.

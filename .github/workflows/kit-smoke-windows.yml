@@ -101,6 +101,11 @@ jobs:
           if (-not (Test-Path tools\gta_hdpack.py)) { "no HD texture tool in this kit"; exit 0 }
           python tools\gta_hdpack.py --help
           if ($LASTEXITCODE -ne 0) { throw "HD texture tool failed ($LASTEXITCODE)" }
+          # As the launcher runs it: stdin held open, then a cancel (kits since 0.5.0).
+          if (Test-Path tools\assets\selftest_launcher.py) {
+            python tools\assets\selftest_launcher.py
+            if ($LASTEXITCODE -ne 0) { throw "HD texture tool, launcher mode, failed ($LASTEXITCODE)" }
+          }
 
       - name: Portable toolchain installs
         working-directory: kit

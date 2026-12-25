@@ -1,0 +1,183 @@
+schema = 1
+id = "gta"
+name = "Grand Theft Auto Recompiled"
+original = "Grand Theft Auto"
+year = 1997
+serial = "SLES-00032"
+region = "Europe (PAL)"
+languages = ["en", "fr", "de", "it"]
+summary = "Liberty City, Vice City and San Andreas from above, at a steady 50 Hz."
+saves = "build-release/saves"
+after_build = ["Confirm BIOS and Disc", "PLAY"]
+
+[image]
+cue = 1
+bin = 11
+chd = false
+note = "Track 1 is data, tracks 2 to 11 are the radio stations."
+
+[exe]
+macos = "Grand_Theft_Auto"
+windows = "Grand_Theft_Auto.exe"
+linux = "Grand_Theft_Auto"
+
+[tools]
+macos = ["xcode-select --install", "brew install cmake ninja python"]
+windows = []
+linux = ["cmake", "ninja", "python3 (3.11 or newer)", "gcc/g++ or clang"]
+
+[build]
+time = "5 to 10 minutes"
+memory = "about 5 GB"
+measured_on = "Apple Silicon Mac"
+
+[systems]
+macos = "played"
+windows = "built"
+linux = "built"
+
+[hd]
+method = "command"
+command = "python3 tools/gta_hdpack.py"
+ai_pass = false
+time = "about a minute"
+size = "about 9 MB"
+needs = ["OpenGL", "internal resolution 4x or more"]
+
+[[adds]]
+id = "widescreen"
+text = "Widescreen: more of the city on both sides, nothing stretched"
+
+[[adds]]
+id = "camera"
+text = "A camera that looks from higher up"
+
+[[adds]]
+id = "stick"
+text = "Real analog control with the left stick"
+
+[[adds]]
+id = "loading"
+text = "Levels that load in about 5 seconds instead of 17"
+
+[[adds]]
+id = "hd"
+text = "HD textures made from your own disc"
+
+[[mods]]
+id = "gta.widescreen"
+name = "Widescreen"
+text = "Shows more of the city, in 16:9 or to fit the window, with the score and weapon at the edges; menus, map and movies stay 4:3"
+since = "0.2.0"
+tested = "First level of the three cities"
+experimental = true
+offline_only = false
+
+[[mods]]
+id = "gta.camera"
+name = "Camera Distance"
+text = "Moves the camera further from the street: 125%, 150% or 200%"
+since = "0.3.0"
+tested = "Liberty City; the two other cities opened"
+experimental = true
+offline_only = false
+
+[[mods]]
+id = "gta.analog"
+name = "Analog Stick"
+text = "Go where the left stick points, or steer in proportion"
+since = "0.3.0"
+tested = "Liberty City, with a simulated controller"
+experimental = true
+offline_only = false
+
+[[mods]]
+id = "gta.fast-loading"
+name = "Fast Loading"
+text = "Speeds up the disc drive 4, 8 or 16 times; movies and music keep their speed"
+since = "0.3.0"
+tested = "Liberty City; the two other cities opened"
+experimental = true
+offline_only = false
+
+[[controls]]
+pad = "D-pad left / right"
+action = "Turn left / right"
+
+[[controls]]
+pad = "Cross"
+action = "Forwards: walk, accelerate"
+
+[[controls]]
+pad = "Triangle"
+action = "Backwards: step back, reverse"
+
+[[controls]]
+pad = "Square"
+action = "Enter or leave a vehicle"
+
+[[controls]]
+pad = "Circle"
+action = "Attack, fire"
+
+[[controls]]
+pad = "R1"
+action = "Brake"
+
+[[controls]]
+pad = "L1 / L2"
+action = "Next / previous weapon"
+
+[[controls]]
+pad = "R2"
+action = "Special action"
+
+[[controls]]
+pad = "Select"
+action = "Repeat the last message"
+
+[[controls]]
+pad = "Start"
+action = "Pause"
+
+[[status]]
+area = "Intro movie, menus, map, demos"
+state = "Works"
+
+[[status]]
+area = "First level of the three cities: walking, driving"
+state = "Works"
+
+[[status]]
+area = "Later missions, cut-scenes, credits"
+state = "Not tested yet"
+
+[[status]]
+area = "Menus and first mission text in English, French, German and Italian"
+state = "Works"
+
+[[status]]
+area = "HD textures, first level of the three cities"
+state = "Works"
+
+[[status]]
+area = "Radio and sound effects"
+state = "Works"
+
+[[status]]
+area = "Speed, during 30 minutes in Liberty City"
+state = "Full speed (50 Hz)"
+
+[[status]]
+area = "Memory card: save and load"
+state = "Works"
+
+[[status]]
+area = "A real controller with the Analog Stick mod"
+state = "Not tested yet"
+
+[[known_issues]]
+text = "The installed game takes about 1.4 GB, because the setup keeps a copy of your disc image."
+
+[[known_issues]]
+text = "The controls above are layout One. The game has five; choose yours in its options."

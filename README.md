@@ -11,7 +11,21 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/gameplay.gif" alt="One of the game's own demos, recompiled: on foot, a car blows up at a junction, then a street full of burning cars" width="640">
+  <b>First time?</b> The step-by-step guide:
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/gta/">English</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/fr/games/gta/">Français</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/de/games/gta/">Deutsch</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/es/games/gta/">Español</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/it/games/gta/">Italiano</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/pt/games/gta/">Português</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/pl/games/gta/">Polski</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ru/games/gta/">Русский</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/zh/games/gta/">中文</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ja/games/gta/">日本語</a>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/gameplay.gif" alt="One of the game's own demos, recompiled: on foot, a car blows up at a junction, then a street full of burning cars" width="520">
 </p>
 
 > [!IMPORTANT]
@@ -355,7 +369,8 @@ runtime treats `GTA.EXE` as loaded code.
 | [psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp) | upstream `master` (see [framework_pins.txt](framework_pins.txt)) |
 | [recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui) | upstream `master` |
 
-This game needs no framework changes so far: `main` runs on plain upstream psxrecomp.
+`main` runs on plain upstream psxrecomp. The release kits add one correction for HD textures, proposed upstream as
+[psxrecomp #1183](https://github.com/RetroPortingToolKit/psxrecomp/pull/1183).
 
 **Release kits** are built from the [`release`](https://github.com/BenGlut/GrandTheftAutoRecomp/tree/release) branch,
 whose submodule points to

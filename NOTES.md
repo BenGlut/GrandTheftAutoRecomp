@@ -200,7 +200,7 @@ works only with `--headless`.
   to row 255, then is clamped to the last row of the sprite. Fixed by [psxrecomp #1183](https://github.com/RetroPortingToolKit/psxrecomp/pull/1183),
   proposed upstream. Tested here on 2026-12-25: nine saved moments in the three cities, same frames with and without
   the fix. Only lines 1 to 2 pixels wide at the edges of cars, walls and ground tiles change; without a pack nothing changes.
-  The framework on `main` does not have it yet; the release kits do from the first version after 0.4.0.
+  The framework on `main` does not have it yet; the release kits do since 0.4.1.
 - The small black dots on the left of the round street objects in San Andreas are in the original art, not a flaw.
 - Measured on 2026-12-24 and 25, OpenGL at 4x, first level of the three cities: 66 pages, 99.9% of textured
   draws replaced, about 50 frames/s, 264 MiB decoded (the loader preloads up to 512 MiB), 320 to 540 MB of
