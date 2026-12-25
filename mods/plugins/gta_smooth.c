@@ -72,6 +72,13 @@ static int s_loaded;                /* this picture was begun by a loaded state 
 static int s_extra;                 /* this picture is one of the two added ones */
 static uint32_t s_count[4];         /* steps, pictures, sprites in between, cuts */
 
+/* DEVELOPMENT: the VBlank of every step, with the mod's work switched off or on in the same run. */
+typedef struct StepLog { uint32_t vblank, x, y, pictures; } StepLog;
+enum { VBLANKS = 0x8003D61Cu, CAR = 0x800403F0u, LOG_STEPS = 2048 };
+static StepLog s_log[LOG_STEPS];
+static uint32_t s_logged;
+static int s_off;
+
 static int32_t between(int32_t a, int32_t b, int n)
 {
     const int32_t d = (b - a) * n;  /* rounded down: the same for the camera and for what it follows */
@@ -107,6 +114,14 @@ static int step(struct CPUState* cpu, uint32_t address)
 {
     (void)address;
     if (s_fast) psx_mod_set_guest_cycle_scale_gate(1);
+    if ((s_off || s_picture == 0 || s_skipped >= STEP_VBLANKS - 1) && s_logged < LOG_STEPS) {
+        StepLog* l = &s_log[s_logged++];
+        l->vblank = psx_mod_read_word(VBLANKS);
+        l->x = psx_mod_read_word(CAR);
+        l->y = psx_mod_read_word(CAR + 4u);
+        l->pictures = 0;
+    }
+    if (s_off) return 0;
     if (psx_mod_read_word(PAUSED) != 0) return 0;       /* the step function does nothing: hold the picture */
     if (s_picture != 0 && s_skipped < STEP_VBLANKS - 1) {
         ++s_skipped;
@@ -124,7 +139,7 @@ static int step(struct CPUState* cpu, uint32_t address)
 static int camera(struct CPUState* cpu, uint32_t address)
 {
     (void)address;
-    if (cpu->gpr[31] != RA_CAMERA_DRAW) return 0;
+    if (s_off || cpu->gpr[31] != RA_CAMERA_DRAW) return 0;
     if (!view_still_ours()) {                   /* a state loaded in the middle of a picture: end it like the stock game, 3 VBlanks */
         view_read(s_to);
         s_picture = STEP_VBLANKS - 1;
@@ -136,7 +151,7 @@ static int camera(struct CPUState* cpu, uint32_t address)
 static void draw_begins(struct CPUState* cpu, uint32_t address)
 {
     (void)cpu; (void)address;
-    if (view_still_ours()) return;
+    if (s_off || view_still_ours()) return;
     int32_t v[VIEW_WORDS];
     view_read(v);
     if (memcmp(v, s_to, sizeof v)) {
@@ -152,6 +167,7 @@ static void draw_begins(struct CPUState* cpu, uint32_t address)
 static void camera_done(struct CPUState* cpu, uint32_t address)
 {
     (void)cpu; (void)address;
+    if (s_off) return;
     ++s_count[1];
     s_city = !s_loaded;
     s_loaded = 0;
@@ -185,6 +201,7 @@ static Pose pose_read(uint32_t record)
 static void sprite(struct CPUState* cpu, uint32_t address)
 {
     (void)address;
+    if (s_off) return;
     const uint32_t record = cpu->gpr[5];
     SpriteTrack* t = 0;
     uint32_t slot = (record >> 2) * 2654435761u >> 20;
@@ -266,6 +283,8 @@ static void hud_done(struct CPUState* cpu, uint32_t address)
 static void wait_for_vblank(struct CPUState* cpu, uint32_t address)
 {
     (void)address;
+    if (s_logged) s_log[s_logged - 1].pictures = s_log[s_logged - 1].pictures << 8 | ((psx_mod_read_word(VBLANKS) - s_log[s_logged - 1].vblank) & 255);
+    if (s_off) return;
     const int city = s_city;
     s_city = 0;
     const int stretch = cpu->gpr[5] == 0xFFFFFFFFu && psx_mod_read_word(cpu->gpr[4] + 24u) == STEP_VBLANKS;
@@ -279,6 +298,19 @@ static void wait_for_vblank(struct CPUState* cpu, uint32_t address)
 static int smooth_stats(const char* args, char* reply, int cap)
 {
     if (args && !strcmp(args, "watch")) s_watch = 1;
+    if (args && (!strcmp(args, "off") || !strcmp(args, "on"))) {
+        s_off = args[1] == 'f';
+        s_picture = s_view_ours = s_skipped = s_city = s_fast = s_extra = s_loaded = 0;
+        psx_mod_set_guest_cycle_scale_gate(0);
+    }
+    if (args && !strcmp(args, "clear")) s_logged = 0;
+    if (args && !strncmp(args, "log", 3)) {
+        int k = snprintf(reply, (size_t)cap, "{\"n\":%u,\"log\":[", s_logged), one = 1;
+        for (uint32_t i = (uint32_t)strtoul(args + 3, 0, 0); i < s_logged && k < cap - 80; ++i, one = 0)
+            k += snprintf(reply + k, (size_t)(cap - k), "%s[%u,%d,%d,%u]", one ? "" : ",", s_log[i].vblank, (int)s_log[i].x, (int)s_log[i].y, s_log[i].pictures);
+        snprintf(reply + k, (size_t)(cap - k), "]}");
+        return 0;
+    }
     int n = snprintf(reply, (size_t)cap, "{\"steps\":%u,\"pictures\":%u,\"sprites\":%u,\"cuts\":%u,\"scale\":%u,\"hud\":[",
                      s_count[0], s_count[1], s_count[2], s_count[3], psx_mod_guest_cycle_scale());
     int first = 1;
