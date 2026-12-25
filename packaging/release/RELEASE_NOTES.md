@@ -4,7 +4,7 @@ Grand Theft Auto Recompiled: a self-compile kit for macOS (Apple Silicon), Windo
 
 ## New in 0.5.0
 
-**HD textures: one switch in the launcher.** Open **Mods** and turn on **HD textures (from your disc)**. The launcher makes the pack from your own disc, once, in about a minute, with a progress bar and a Cancel button. Then press Play.
+**HD textures: one switch in the launcher.** Open **Mods** and turn on **HD textures (from your disc)**. The launcher makes the pack from your disc once, in about a minute, with a progress bar and a Cancel button. Then press Play.
 
 - A pack made with 0.4.0 or 0.4.1 is used as it is.
 - If the framework's own **HD Texture Packs** switch is on too, the folder chosen there is used instead.
@@ -17,9 +17,9 @@ The switch comes from Micro Machines V3 Recompiled; its fix for Windows is by [G
 Unzip 0.5.0 into a new folder and do the first start again with your disc. Then copy from the old `build-release` folder into the new one:
 
 - `saves`: your memory cards;
-- `mods/texture-packs`: your HD pack, if you made one. It stays good.
+- `mods/texture-packs`: your HD pack, if you made one.
 
-Keep the old folder until you have seen your saves in the new launcher.
+Keep the old folder until you see your saves in the new launcher.
 
 ## What you need
 
@@ -28,5 +28,5 @@ CMake, Ninja, a C/C++ compiler and **Python 3.11 or newer** (on macOS: `brew ins
 ## What is tested
 
 - **macOS (Apple Silicon):** built from the disc. The switch was tried in the launcher: pack made, cancelled half-way, an old pack, another folder chosen in the other switch. Then Play, and the HD textures were seen in Liberty City.
-- **Windows and Linux: built, not played yet.** Automatic tests make and cancel a made-up pack on both. Reports are welcome.
+- **Windows and Linux: built, not played yet.** Automatic tests make and cancel a made-up pack on both. Reports welcome.
 - Not tested yet: later missions, cut-scenes, a real controller with the analog stick mod, sessions longer than 30 minutes.
