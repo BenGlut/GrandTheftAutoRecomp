@@ -55,7 +55,7 @@ are in [NOTES.md](NOTES.md).
 2. **Upstream**: report the debug `screenshot` issue and the HD texture line. (Listed in psxrecomp's README games table
    since [#1152](https://github.com/RetroPortingToolKit/psxrecomp/pull/1152).)
 3. **Widescreen**: done as the mod `gta.widescreen` (see NOTES). Shipped in v0.2.0.
-   Score, weapon and pager at the edges of the wide picture: after v0.3.0.
+   Score, weapon and pager at the edges of the wide picture since v0.4.0.
 4. **Quality of life mods**: camera distance, fast loading and analog stick are done (v0.3.0). Left:
    play longer with them in Vice City, San Andreas and later missions, and test real controllers.
 5. **Packaging**: done since v0.1.0. Self-compile kits (no game code) for macOS, Windows and Linux

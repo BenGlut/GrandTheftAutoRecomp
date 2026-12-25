@@ -148,6 +148,9 @@ They are marked experimental: later missions and cut-scenes are not tested with 
 | [Analog stick](#analog-stick) | Go where the left stick points, or steer in proportion | v0.3.0 |
 | [Fast loading](#fast-loading) | Levels load in about 5 seconds instead of 17 | v0.3.0 |
 
+The framework's own **HD Texture Packs** mod is there too; it needs a pack you make from your disc: see
+[HD textures](#hd-textures) (since v0.4.0).
+
 ### Widescreen
 
 **Grand Theft Auto Widescreen** shows more of the city on both sides; nothing is stretched.
@@ -156,7 +159,7 @@ They are marked experimental: later missions and cut-scenes are not tested with 
 - Cars and pedestrians appear and leave outside the wider view, so the active part of the city
   is a little larger than on the console.
 - Score and weapon: `At the screen's edges` (the default) moves the score, lives, weapon, pickups and pager to
-  the sides of the wide picture; `Original 4:3 position` leaves them where the console draws them. (Not in v0.3.0: next version.)
+  the sides of the wide picture; `Original 4:3 position` leaves them where the console draws them. (Since v0.4.0.)
 - Messages and the pause menu stay in the centre. Menus, the map, loading screens and movies stay 4:3.
 - Ultra-wide windows are not tested yet.
 
@@ -186,7 +189,7 @@ game itself, its movies and its music keep their normal speed.
 
 A tool makes a texture pack, four times larger, **from your own disc**: streets, buildings, cars, people, letters and
 menus get smoother edges and less visible dithering. It is a cleaner version of the original art, not new art. The
-pack cannot be downloaded, because it is made from the game's artwork: keep it on your computer. (Not in the v0.3.0 download: next version.)
+pack cannot be downloaded, because it is made from the game's artwork: keep it on your computer.
 
 1. In a terminal, go to the folder you unzipped and run the line below. It takes a few minutes.
 2. In the launcher's **Mods** page, turn on **HD Texture Packs**. The renderer must be OpenGL (the default).
@@ -196,6 +199,8 @@ pack cannot be downloaded, because it is made from the game's artwork: keep it o
 ```bash
 python3 tools/gta_hdpack.py
 ```
+
+On Windows, type `python` instead of `python3`. To make the pack again, add `--replace`.
 
 The pack is in `build-release/mods/texture-packs/SLES-00032`. When building from source, give the disc and the folder:
 `python3 tools/gta_hdpack.py "path/to/game.cue" --out <folder of the executable>/mods/texture-packs/SLES-00032`.
