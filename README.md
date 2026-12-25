@@ -120,10 +120,11 @@ brew install cmake ninja python
 4. Click **Confirm BIOS and Disc**, then **▶ PLAY**. From then on, opening `Grand_Theft_Auto`
    goes straight to the launcher.
 
-Your saves are the memory cards in **`saves`** (`card1.mcd`, `card2.mcd`), beside the program in the
-folder you unzipped. Up to version 0.4.0 they were in `build-release/saves`. For a new version, unzip
-it into a new folder, run the setup again with your disc, quit the game, then copy your two old card
-files into the new `saves` folder. Keep the old folder until you have seen your saves in the new launcher.
+Your saves are the memory cards `card1.mcd` and `card2.mcd`, inside the folder you unzipped: in **`saves`**,
+or in **`build-release/saves`** if you changed settings in the setup window. For a new version, unzip it into a new
+folder, run the setup again with your disc, start the game once and quit. Then copy your two old card files over the
+new ones, in the folder where the new version made them. Keep the old folder until you have seen your saves in the
+new version.
 
 > [!TIP]
 > **macOS says the app "cannot be opened" or "is damaged"?** The download is not signed by

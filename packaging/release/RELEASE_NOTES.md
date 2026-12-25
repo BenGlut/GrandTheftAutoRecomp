@@ -14,9 +14,9 @@ The other mods, and the game without mods, have not changed.
 
 ## Coming from an older version
 
-Unzip 0.6.0 into a new folder, do the first start again with your disc and quit the game. Then copy from the old folder:
+Unzip 0.6.0 into a new folder, do the first start again with your disc, start the game once and quit. Then copy from the old folder:
 
-- `card1.mcd` and `card2.mcd` into the new `saves`. The old ones are in `saves`, or in `build-release/saves` up to 0.4.0;
+- `card1.mcd` and `card2.mcd`, over the new ones. They are in `saves`, or in `build-release/saves` if you changed settings in the setup window; the new version makes its own in one of the two;
 - your HD pack, `build-release/mods/texture-packs`, to the same place.
 
 Keep the old folder until you see your saves in the new game.
