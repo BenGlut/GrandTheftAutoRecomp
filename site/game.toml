@@ -37,7 +37,8 @@ windows = "built"
 linux = "built"
 
 [hd]
-method = "command"
+method = "switch"
+switch = "HD textures (from your disc)"
 command = "python3 tools/gta_hdpack.py"
 ai_pass = false
 time = "about a minute"

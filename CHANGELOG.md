@@ -2,6 +2,14 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.5.0 - 2026-12-25
+
+### Added
+
+- HD textures: a switch in the launcher's Mods page makes the pack from the player's own disc, with a progress bar and a Cancel button
+  (from Micro Machines V3 Recompiled; its fix for Windows is by Gregware-p). Packs made with 0.4.0 and 0.4.1 stay good.
+- `tools/assets/selftest_launcher.py`: tests the tool the way the launcher starts it, without game data, on Linux and Windows.
+
 ## 0.4.1 - 2026-12-25
 
 ### Fixed

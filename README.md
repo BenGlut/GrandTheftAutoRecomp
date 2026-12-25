@@ -169,9 +169,9 @@ With a controller, the left stick works as a D-pad. For real analog control, tur
 
 ## Mods
 
-Four mods made for this game are in the launcher's **Mods** page. All are off by default: without them the
+Five mods made for this game are in the launcher's **Mods** page. All are off by default: without them the
 game plays as on the console. Turn on the ones you want, then start the game. They work together.
-They are marked experimental: later missions and cut-scenes are not tested with them yet.
+Four of them are marked experimental: later missions and cut-scenes are not tested with them yet.
 
 | | Mod | What it does | Included since |
 |---|---|---|---|
@@ -179,9 +179,7 @@ They are marked experimental: later missions and cut-scenes are not tested with 
 | <img src="docs/readme/i-camera.svg" width="24" height="24" alt=""> | [Camera distance](#camera-distance) | The camera looks from higher up | v0.3.0 |
 | <img src="docs/readme/i-controls.svg" width="24" height="24" alt=""> | [Analog stick](#analog-stick) | Go where the left stick points, or steer in proportion | v0.3.0 |
 | <img src="docs/readme/i-loading.svg" width="24" height="24" alt=""> | [Fast loading](#fast-loading) | Levels load in about 5 seconds instead of 17 | v0.3.0 |
-
-The framework's own **HD Texture Packs** mod is there too; it needs a pack you make from your disc: see
-[HD textures](#hd-textures) (since v0.4.0).
+| <img src="docs/readme/hd.svg" width="24" height="24" alt=""> | [HD textures](#hd-textures) | Textures four times larger, made from your disc | v0.4.0, one switch since v0.5.0 |
 
 ### Widescreen
 
@@ -219,28 +217,38 @@ game itself, its movies and its music keep their normal speed.
 
 ### HD textures
 
-A tool makes a texture pack, four times larger, **from your own disc**: streets, buildings, cars, people, letters and
-menus get smoother edges and less visible dithering. It is a cleaner version of the original art, not new art. The
-pack cannot be downloaded, because it is made from the game's artwork: keep it on your computer.
+**Grand Theft Auto HD Textures** makes a texture pack, four times larger, **from your own disc**: streets, buildings,
+cars, people, letters and menus get smoother edges and less visible dithering. It is a cleaner version of the original
+art, not new art. The pack cannot be downloaded, because it is made from the game's artwork: keep it on your computer.
 
 <p align="center">
   <img src="docs/screenshots/hd-textures.jpg" alt="The same street in Vice City: original textures on the left, HD textures on the right" width="860">
   <br><i>Original textures on the left, HD textures on the right (both at 4x resolution).</i>
 </p>
 
-1. In a terminal, go to the folder you unzipped and run the line below. It takes a few minutes.
-2. In the launcher's **Mods** page, turn on **HD Texture Packs**. The renderer must be OpenGL (the default).
-3. In the launcher's settings, set **Internal resolution** to 4x or more: at the original resolution the
-   difference is hard to see.
+1. In the launcher's **Mods** page, turn on **HD textures (from your disc)**. The pack is made at once, with a progress
+   bar: about a minute, once. **Cancel** stops it and leaves nothing behind; the switch stays on, so the next start
+   of the launcher makes the pack.
+2. In the launcher's settings, set **Internal resolution** to 4x or more: at the original resolution the
+   difference is hard to see. The renderer must be OpenGL (the default).
+3. Press Play.
+
+A pack made with version 0.4.0 or 0.4.1 is used as it is. The pack is in `build-release/mods/texture-packs/SLES-00032`; a
+pack made by another tool in that folder is never touched. The switch uses the Python that built the game.
+If you turn on the framework's own **HD Texture Packs** switch as well, the folder chosen there is used instead.
+
+<details>
+<summary>Make the pack from a terminal instead</summary>
 
 ```bash
 python3 tools/gta_hdpack.py
 ```
 
-On Windows, type `python` instead of `python3`. To make the pack again, add `--replace`.
+On Windows, type `python` instead of `python3`. To make the pack again, add `--replace`. When building from source, give
+the disc and the folder: `python3 tools/gta_hdpack.py "path/to/game.cue" --out <folder of the
+executable>/mods/texture-packs/SLES-00032`.
 
-The pack is in `build-release/mods/texture-packs/SLES-00032`. When building from source, give the disc and the folder:
-`python3 tools/gta_hdpack.py "path/to/game.cue" --out <folder of the executable>/mods/texture-packs/SLES-00032`.
+</details>
 
 ## Troubleshooting
 
@@ -399,8 +407,8 @@ with [Micro Machines V3 Recompiled](https://github.com/BenGlut/MicroMachinesV3Re
 | `aot/overlays.json` | Ahead-of-time profile: compiles `GTA.EXE` from the disc |
 | `seeds/ghidra_funcs.txt` | Function seeds for the boot executable |
 | `mods/preloaded/` | Mod packages shown in the launcher |
-| `mods/plugins/` | Code of this repository's own mods (widescreen, camera, analog stick, fast loading) |
-| `tools/gta_hdpack.py` | Makes the HD texture pack from the player's disc |
+| `mods/plugins/` | Code of this repository's own mods (widescreen, camera, analog stick, fast loading, HD switch) |
+| `tools/gta_hdpack.py` | Makes the HD texture pack from the player's disc (the launcher runs it) |
 | `packaging/` | Release recipe for psxrecomp's shared packager |
 | `NOTES.md` | Disc inventory and technical notes |
 | `ROADMAP.md` | What works, what is next |
@@ -420,6 +428,8 @@ gitignored.
 - Sister projects: [Micro Machines V3 Recompiled](https://github.com/BenGlut/MicroMachinesV3Recomp)
   and [Micro Maniacs Recompiled](https://github.com/BenGlut/MicroManRecomp). The HD
   texture tool follows the method worked out for Micro Machines V3.
+- The HD textures switch comes from [Micro Machines V3 Recompiled](https://github.com/BenGlut/MicroMachinesV3Recomp),
+  with the Windows fix by [Gregware-p](https://github.com/Gregware-p).
 
 ## License
 
