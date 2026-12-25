@@ -42,7 +42,8 @@ are in [NOTES.md](NOTES.md).
   returns the clear colour under OpenGL although the window is correct. `present_shot` works.
   To report upstream.
 
-- HD textures: a thin line can show beside some cars and phones; see NOTES. To report upstream.
+- HD textures: a thin line can show beside some cars and phones; see NOTES. Fix proposed upstream in
+  [psxrecomp #1183](https://github.com/RetroPortingToolKit/psxrecomp/pull/1183); to test here.
 
 - On the Load / Save Game screens, "No Memory Card present" shows for a moment while the cards are
   read (about 15 seconds), then both cards appear and work. Not known if the console does the same.
@@ -52,7 +53,7 @@ are in [NOTES.md](NOTES.md).
 1. **Coverage**: complete a few missions in each city, reach the second levels, cut-scenes and
    credits. Fix what breaks in config, mods or the
    framework (with an upstream PR), never in generated code.
-2. **Upstream**: report the debug `screenshot` issue and the HD texture line. (Listed in psxrecomp's README games table
+2. **Upstream**: report the debug `screenshot` issue. (Listed in psxrecomp's README games table
    since [#1152](https://github.com/RetroPortingToolKit/psxrecomp/pull/1152).)
 3. **Widescreen**: done as the mod `gta.widescreen` (see NOTES). Shipped in v0.2.0.
    Score, weapon and pager at the edges of the wide picture since v0.4.0.

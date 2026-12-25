@@ -198,7 +198,8 @@ works only with `--headless`.
 - Known flaw, in the framework: a sprite whose rectangle starts at row 0 of its page (some cars) can show a thin line
   on that side. `hd_texel` in gpu_gl_renderer.c averages several points per pixel; one just above row 0 wraps
   to row 255, then is clamped to the last row of the sprite. The street phones show a similar line
-  on their left (cause not checked). To report upstream.
+  on their left (cause not checked). A fix is proposed upstream, [psxrecomp #1183](https://github.com/RetroPortingToolKit/psxrecomp/pull/1183);
+  it is not in our framework version yet and not tested with this game.
 - Measured on 2026-12-24 and 25, OpenGL at 4x, first level of the three cities: 66 pages, 99.9% of textured
   draws replaced, about 50 frames/s, 264 MiB decoded (the loader preloads up to 512 MiB), 320 to 540 MB of
   process memory (highest with widescreen and the far camera).
