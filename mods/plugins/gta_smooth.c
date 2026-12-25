@@ -68,6 +68,7 @@ static int s_view_ours;             /* the camera words hold s_shown, the game's
 static int s_skipped;               /* calls of the step function answered since the last real one */
 static int s_fast;                  /* the last flip waited one VBlank: the next turn gets the faster processor */
 static int s_city;                  /* this turn of the main loop drew the city */
+static int s_loaded;                /* this picture was begun by a loaded state */
 static int s_extra;                 /* this picture is one of the two added ones */
 static uint32_t s_count[4];         /* steps, pictures, sprites in between, cuts */
 
@@ -123,7 +124,13 @@ static int step(struct CPUState* cpu, uint32_t address)
 static int camera(struct CPUState* cpu, uint32_t address)
 {
     (void)address;
-    return cpu->gpr[31] == RA_CAMERA_DRAW && s_picture < STEP_VBLANKS - 1;
+    if (cpu->gpr[31] != RA_CAMERA_DRAW) return 0;
+    if (!view_still_ours()) {                   /* a state loaded in the middle of a picture: end it like the stock game, 3 VBlanks */
+        view_read(s_to);
+        s_picture = STEP_VBLANKS - 1;
+        s_loaded = 1;
+    }
+    return s_picture < STEP_VBLANKS - 1;
 }
 
 static void draw_begins(struct CPUState* cpu, uint32_t address)
@@ -146,7 +153,8 @@ static void camera_done(struct CPUState* cpu, uint32_t address)
 {
     (void)cpu; (void)address;
     ++s_count[1];
-    s_city = 1;
+    s_city = !s_loaded;
+    s_loaded = 0;
     if (s_picture == STEP_VBLANKS - 1) {        /* the game just moved the camera for the next step */
         memcpy(s_from, s_to, sizeof s_from);
         view_read(s_to);
@@ -289,7 +297,7 @@ static void smooth_activate(void)
     memset(s_sprites, 0, sizeof s_sprites);
     memset(s_count, 0, sizeof s_count);
     s_step = 1;
-    s_picture = s_view_ours = s_skipped = s_city = s_fast = s_extra = 0;
+    s_picture = s_view_ours = s_skipped = s_city = s_fast = s_extra = s_loaded = 0;
     psx_mod_set_function_replacement(FN_STEP, step);
     psx_mod_set_function_replacement(FN_CAMERA, camera);
 }
