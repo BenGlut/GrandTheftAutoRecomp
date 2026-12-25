@@ -58,7 +58,7 @@ args=()
 for f in CMakeLists.txt game.toml game_options.toml VERSION codegen_setup.c \
          codegen_setup.h psx_symbols.h symbols.toml catalog_identity.json \
          disc_probe.json README.md LICENSE .recomp.json assets/psxrecomp.ico \
-         assets/psxrecomp.png; do
+         assets/psxrecomp.png tools/gta_hdpack.py; do
   args+=(--project-file "$f")
 done
 args+=(--project-dir seeds --project-dir aot)
