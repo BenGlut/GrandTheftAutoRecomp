@@ -66,8 +66,8 @@ static uint32_t s_step = 1;         /* number of logic steps */
 static int s_picture;               /* 0..2: the picture of this step to draw next */
 static int s_view_ours;             /* the camera words hold s_shown, the game's own are in s_to */
 static int s_skipped;               /* calls of the step function answered since the last real one */
-static int s_fast;                  /* the last flip waited one VBlank: the next turn gets the faster processor */
-static int s_city;                  /* this turn of the main loop drew the city */
+static int s_fast;                  /* the city was drawn: the next turn gets the faster processor */
+static int s_city;                  /* this turn of the main loop drew the city; 2 = it ended a loaded state's picture */
 static int s_loaded;                /* this picture was begun by a loaded state */
 static int s_extra;                 /* this picture is one of the two added ones */
 static uint32_t s_count[4];         /* steps, pictures, sprites in between, cuts */
@@ -169,7 +169,7 @@ static void camera_done(struct CPUState* cpu, uint32_t address)
     (void)cpu; (void)address;
     if (s_off) return;
     ++s_count[1];
-    s_city = !s_loaded;
+    s_city = s_loaded ? 2 : 1;
     s_loaded = 0;
     if (s_picture == STEP_VBLANKS - 1) {        /* the game just moved the camera for the next step */
         memcpy(s_from, s_to, sizeof s_from);
@@ -292,7 +292,7 @@ static void wait_for_vblank(struct CPUState* cpu, uint32_t address)
      * original processor: it must wait at the original speed. */
     psx_mod_set_guest_cycle_scale_gate(0);
     s_fast = city && stretch;
-    if (s_fast) cpu->gpr[5] = 1;
+    if (s_fast && city == 1) cpu->gpr[5] = 1;
 }
 
 static int smooth_stats(const char* args, char* reply, int cap)
