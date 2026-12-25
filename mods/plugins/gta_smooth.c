@@ -86,12 +86,9 @@ static uint64_t s_turn;             /* guest cycles when this turn of the main l
 static uint64_t s_busy_sum[4];      /* and spent until its picture was ready: [0] mod off, [1..3] by part of the step */
 static uint32_t s_busy_max[4], s_busy_n[4], s_busy_late[4];
 
-enum { RANDOM_STATE = 0x80034884u, LAST_FLIP = 0x8003C55Cu };    /* five half words of the game's own generator */
+enum { RANDOM_STATE = 0x80034884u };    /* five half words of the game's own generator */
 static uint32_t s_begun;            /* VBlank at which this step began */
-static uint32_t s_length;           /* VBlanks the original game takes for it: 3, more when the step has to wait for something */
-static uint32_t s_usual;            /* cycles from the step to its first picture, when it waits for nothing */
-static uint32_t s_rest;             /* cycles from the camera update to the end of the drawing */
-static uint64_t s_camera_at;
+
 enum { CAR = 0x800403F0u, LOG_STEPS = 2048 };
 static StepLog s_log[LOG_STEPS];
 static uint32_t s_logged;
@@ -128,12 +125,36 @@ static int view_still_ours(void)
            !far_apart(v[0], s_shown[0], 32) && !far_apart(v[1], s_shown[1], 32);
 }
 
+/* DEVELOPMENT: the buttons given by step number, and the whole RAM kept at one step, with the mod's work off and on. */
+enum { DRIVE_PLAYER = 0, DRIVE_MAX = 4096, RAM_WORDS = 0x200000 / 4 };
+static uint16_t s_drive[DRIVE_MAX];
+static uint32_t s_drive_steps, s_drive_at, s_keep_at;
+static int s_driving;
+static uint32_t s_ram[2][RAM_WORDS];
+
+static int drive_buttons(PSXModControllerState* pad)
+{
+    if (!s_driving) return 0;
+    pad->buttons = s_drive_at < s_drive_steps ? s_drive[s_drive_at] : 0xFFFFu;
+    pad->lx = pad->ly = pad->rx = pad->ry = 0x80u;
+    pad->analog = 0;
+    return 1;
+}
+
+static void drive_step(void)
+{
+    if (!s_driving) return;
+    if (++s_drive_at == s_keep_at)
+        for (uint32_t i = 0; i < RAM_WORDS; ++i) s_ram[!s_off][i] = psx_mod_read_word(0x80000000u + 4u * i);
+}
+
 static int step(struct CPUState* cpu, uint32_t address)
 {
     (void)address;
     if (s_fast) psx_mod_set_guest_cycle_scale_gate(1);
     s_turn = psx_cycle_count;
     if ((s_off || s_picture == 0 || s_skipped >= STEP_VBLANKS - 1) && s_logged < LOG_STEPS) {
+        drive_step();
         StepLog* l = &s_log[s_logged++];
         l->vblank = psx_mod_read_word(VBLANKS);
         l->x = psx_mod_read_word(CAR);
@@ -156,7 +177,6 @@ static int step(struct CPUState* cpu, uint32_t address)
     ++s_step;
     ++s_count[0];
     s_begun = psx_mod_read_word(VBLANKS);
-    s_length = STEP_VBLANKS;
     return 0;
 }
 
@@ -171,8 +191,7 @@ static int camera(struct CPUState* cpu, uint32_t address)
         s_loaded = 1;
         s_part = STEP_VBLANKS;
         s_begun = psx_mod_read_word(VBLANKS);
-        s_length = STEP_VBLANKS;
-    }
+        }
     return s_picture < STEP_VBLANKS - 1;
 }
 
@@ -197,26 +216,10 @@ static void draw_begins(struct CPUState* cpu, uint32_t address)
     s_view_ours = 1;
 }
 
-/* Some steps wait for something other than the processor (the original game then shows
- * its picture 1 or 2 VBlanks late, and goes on from there). The faster processor hides
- * part of that, so work out how long the original takes: the processor's share is 4
- * times what it is here, the wait is the same. */
-static void step_length(void)
-{
-    const uint32_t spent = (uint32_t)(psx_cycle_count - s_turn) + s_rest;
-    if (spent < VBLANK_CYCLES * 3u / 4u) {
-        s_usual = spent;
-        return;
-    }
-    const uint32_t original = (spent + 3u * (s_usual < spent ? s_usual : spent)) / VBLANK_CYCLES + 1u;
-    s_length = original < STEP_VBLANKS ? STEP_VBLANKS : original > 4u * STEP_VBLANKS ? 4u * STEP_VBLANKS : original;
-}
-
 static void camera_done(struct CPUState* cpu, uint32_t address)
 {
     (void)cpu; (void)address;
     if (s_off) return;
-    s_camera_at = psx_cycle_count;
     ++s_count[1];
     s_city = s_loaded ? 2 : 1;
     s_loaded = 0;
@@ -229,10 +232,9 @@ static void camera_done(struct CPUState* cpu, uint32_t address)
         }
         s_picture = 0;
     } else {
-        if (s_picture == 0) step_length();
-        /* Late: leave out a picture rather than slow the game down. */
+        /* A step that took long: leave out a picture, and go on from there like the original. Never catch up. */
         const uint32_t next = psx_mod_read_word(VBLANKS) - s_begun + 1u;
-        if (s_picture == 0 && next >= s_length - 1u) {
+        if (s_picture == 0 && next >= STEP_VBLANKS - 1u) {
             s_picture = STEP_VBLANKS - 1;
             ++s_count[4];
         } else {
@@ -371,12 +373,7 @@ static void wait_for_vblank(struct CPUState* cpu, uint32_t address)
     psx_mod_set_guest_cycle_scale_gate(0);
     s_fast = city && stretch && psx_mod_read_word(PAUSED) == 0;     /* paused: the menu keeps its pace */
     if (!s_fast || city != 1) return;
-    s_rest = (uint32_t)(psx_cycle_count - s_camera_at);
     cpu->gpr[5] = 1;
-    if (s_picture == 0) {                       /* last picture of the step: the next step begins when the original's would */
-        const uint32_t left = s_begun + s_length - psx_mod_read_word(LAST_FLIP);
-        if (left > 1u && left <= 4u * STEP_VBLANKS) cpu->gpr[5] = left;
-    }
 }
 
 static int smooth_stats(const char* args, char* reply, int cap)
@@ -399,6 +396,35 @@ static int smooth_stats(const char* args, char* reply, int cap)
             k += snprintf(reply + k, (size_t)(cap - k), "%s[%u,%u,%u,%u]", i ? "," : "", s_busy_n[i],
                           s_busy_n[i] ? (unsigned)(s_busy_sum[i] * 1000u / s_busy_n[i] / VBLANK_CYCLES) : 0u,
                           (unsigned)((uint64_t)s_busy_max[i] * 1000u / VBLANK_CYCLES), s_busy_late[i]);
+        snprintf(reply + k, (size_t)(cap - k), "]}");
+        return 0;
+    }
+    if (args && !strncmp(args, "drive", 5)) {   /* "drive": forget; "drive <buttons> <steps> ...": add */
+        const char* q = args + 5;
+        if (!*q) { s_drive_steps = 0; s_driving = 0; psx_mod_set_controller_source(DRIVE_PLAYER, 0); }
+        while (*q) {
+            char* e;
+            const uint32_t buttons = (uint32_t)strtoul(q, &e, 0);
+            uint32_t n = (uint32_t)strtoul(e, &e, 0);
+            if (e == q) break;
+            for (; n && s_drive_steps < DRIVE_MAX; --n) s_drive[s_drive_steps++] = (uint16_t)buttons;
+            q = e;
+        }
+    }
+    if (args && !strncmp(args, "go", 2)) {      /* "go <step>": start at step 0, keep the RAM at that step */
+        s_drive_at = 0;
+        s_keep_at = (uint32_t)strtoul(args + 2, 0, 0);
+        s_driving = psx_mod_set_controller_source(DRIVE_PLAYER, drive_buttons);
+        snprintf(reply, (size_t)cap, "{\"driving\":%d,\"steps\":%u}", s_driving, s_drive_steps);
+        return 0;
+    }
+    if (args && !strncmp(args, "ram", 3)) {     /* "ram <word>": the next words that differ */
+        int k = snprintf(reply, (size_t)cap, "{\"at\":%u,\"ram\":[", s_drive_at), one = 1;
+        for (uint32_t i = (uint32_t)strtoul(args + 3, 0, 0); i < RAM_WORDS && k < cap - 60; ++i)
+            if (s_ram[0][i] != s_ram[1][i]) {
+                k += snprintf(reply + k, (size_t)(cap - k), "%s[%u,%u,%u]", one ? "" : ",", i, s_ram[0][i], s_ram[1][i]);
+                one = 0;
+            }
         snprintf(reply + k, (size_t)(cap - k), "]}");
         return 0;
     }
