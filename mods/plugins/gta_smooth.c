@@ -16,6 +16,10 @@
  * the city is a record that lives as long as its object; a copy with the
  * position in between goes to the draw function, the record is not changed.
  *
+ * The display over the city (score, wanted level, messages) moves its own
+ * counters when it is drawn: rolling digits, blinking, the arrow. They are put
+ * back after the two added pictures, so they advance once per step.
+ *
  * Three draws do not fit in the time of one on the original processor, so the
  * mod opens the title's guest_cycle_scale gate while the city is drawn. */
 
@@ -62,7 +66,9 @@ static uint32_t s_step = 1;         /* number of logic steps */
 static int s_picture;               /* 0..2: the picture of this step to draw next */
 static int s_view_ours;             /* the camera words hold s_shown, the game's own are in s_to */
 static int s_skipped;               /* calls of the step function answered since the last real one */
+static int s_fast;                  /* the last flip waited one VBlank: the next turn gets the faster processor */
 static int s_city;                  /* this turn of the main loop drew the city */
+static int s_extra;                 /* this picture is one of the two added ones */
 static uint32_t s_count[4];         /* steps, pictures, sprites in between, cuts */
 
 static int32_t between(int32_t a, int32_t b, int n)
@@ -99,6 +105,7 @@ static int view_still_ours(void)
 static int step(struct CPUState* cpu, uint32_t address)
 {
     (void)address;
+    if (s_fast) psx_mod_set_guest_cycle_scale_gate(1);
     if (psx_mod_read_word(PAUSED) != 0) return 0;       /* the step function does nothing: hold the picture */
     if (s_picture != 0 && s_skipped < STEP_VBLANKS - 1) {
         ++s_skipped;
@@ -151,6 +158,7 @@ static void camera_done(struct CPUState* cpu, uint32_t address)
     } else {
         ++s_picture;
     }
+    s_extra = s_picture != 0;
     for (int i = 0; i < VIEW_WORDS; ++i) s_shown[i] = between(s_from[i], s_to[i], s_picture + 1);
     view_write(s_shown);                        /* the visible blocks are computed from it next */
     s_view_ours = 1;
@@ -204,7 +212,17 @@ static void sprite(struct CPUState* cpu, uint32_t address)
     ++s_count[2];
 }
 
-/* DEVELOPMENT: which words does the display over the city change? */
+/* What the display over the city counts when it is drawn (all its writers run in the draw or in the step). */
+static const struct { uint32_t address, words; } HUD_COUNTERS[] = {
+    { 0x8001918Cu, 29 },            /* blinking, message queue, wanted level */
+    { 0x8002B508u, 4 },             /* score: turn of each digit */
+    { 0x8002B5C4u, 5 },             /* score: digits shown */
+    { 0x80043318u, 12 },            /* arrow, message on screen */
+};
+enum { HUD_RANGES = sizeof HUD_COUNTERS / sizeof HUD_COUNTERS[0], HUD_WORDS = 29 + 4 + 5 + 12 };
+static uint32_t s_hud[HUD_WORDS];
+
+/* DEVELOPMENT: which words does the display still change on an added picture? */
 enum { DIFF_BASE = 0x80010000u, DIFF_WORDS = 0x40000 / 4 };
 static uint32_t s_before[DIFF_WORDS];
 static uint16_t s_changed[DIFF_WORDS];
@@ -213,6 +231,10 @@ static int s_watch;
 static void hud_begins(struct CPUState* cpu, uint32_t address)
 {
     (void)cpu; (void)address;
+    if (!s_extra) return;
+    uint32_t* w = s_hud;
+    for (int r = 0; r < HUD_RANGES; ++r)
+        for (uint32_t i = 0; i < HUD_COUNTERS[r].words; ++i) *w++ = psx_mod_read_word(HUD_COUNTERS[r].address + 4u * i);
     if (!s_watch) return;
     for (uint32_t i = 0; i < DIFF_WORDS; ++i) s_before[i] = psx_mod_read_word(DIFF_BASE + 4u * i);
 }
@@ -220,6 +242,14 @@ static void hud_begins(struct CPUState* cpu, uint32_t address)
 static void hud_done(struct CPUState* cpu, uint32_t address)
 {
     (void)cpu; (void)address;
+    if (!s_extra) return;
+    s_extra = 0;
+    const uint32_t* w = s_hud;
+    for (int r = 0; r < HUD_RANGES; ++r)
+        for (uint32_t i = 0; i < HUD_COUNTERS[r].words; ++i, ++w) {
+            const uint32_t a = HUD_COUNTERS[r].address + 4u * i;
+            if (psx_mod_read_word(a) != *w) psx_mod_write_word(a, *w);
+        }
     if (!s_watch) return;
     for (uint32_t i = 0; i < DIFF_WORDS; ++i)
         if (s_before[i] != psx_mod_read_word(DIFF_BASE + 4u * i)) ++s_changed[i];
@@ -231,8 +261,11 @@ static void wait_for_vblank(struct CPUState* cpu, uint32_t address)
     const int city = s_city;
     s_city = 0;
     const int stretch = cpu->gpr[5] == 0xFFFFFFFFu && psx_mod_read_word(cpu->gpr[4] + 24u) == STEP_VBLANKS;
-    psx_mod_set_guest_cycle_scale_gate(city && stretch);
-    if (city && stretch) cpu->gpr[5] = 1;
+    /* The game's VSync gives up after a number of loops, about one VBlank of the
+     * original processor: it must wait at the original speed. */
+    psx_mod_set_guest_cycle_scale_gate(0);
+    s_fast = city && stretch;
+    if (s_fast) cpu->gpr[5] = 1;
 }
 
 static int smooth_stats(const char* args, char* reply, int cap)
@@ -256,7 +289,7 @@ static void smooth_activate(void)
     memset(s_sprites, 0, sizeof s_sprites);
     memset(s_count, 0, sizeof s_count);
     s_step = 1;
-    s_picture = s_view_ours = s_skipped = s_city = 0;
+    s_picture = s_view_ours = s_skipped = s_city = s_fast = s_extra = 0;
     psx_mod_set_function_replacement(FN_STEP, step);
     psx_mod_set_function_replacement(FN_CAMERA, camera);
 }
