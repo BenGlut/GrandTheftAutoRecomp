@@ -155,8 +155,9 @@ They are marked experimental: later missions and cut-scenes are not tested with 
 - Aspect ratio: `16:9`, or `Fit to window`.
 - Cars and pedestrians appear and leave outside the wider view, so the active part of the city
   is a little larger than on the console.
-- Score, messages and the pause menu stay in the centre 4:3 area. Menus, the map, loading screens
-  and movies stay 4:3.
+- Score and weapon: `At the screen's edges` (the default) moves the score, lives, weapon, pickups and pager to
+  the sides of the wide picture; `Original 4:3 position` leaves them where the console draws them. (Not in v0.3.0: next version.)
+- Messages and the pause menu stay in the centre. Menus, the map, loading screens and movies stay 4:3.
 - Ultra-wide windows are not tested yet.
 
 ### Camera distance

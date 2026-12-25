@@ -149,6 +149,13 @@ world rectangle and the face rejects by the framework's native-wide reveal. In 1
 camera fills 96% of a stock packet buffer in San Andreas and needs twice its size in Liberty City,
 so the mod moves both buffers to 256 KiB each at 0x80200000 (it asks for the framework's 8 MB RAM).
 
+In-game display (all of it drawn by 0x800B95C4): score block 0x800B7530, whose right edge is the view width - 10,
+kept in s5; weapon and ammunition 0x800B720C, pickups 0x800B6D84, counters 0x800B7050 and 0x800B712C, pager
+0x800B8F60 (all from x = 10); messages 0x800B7D24 and wanted level 0x800B80B0 (centred); briefing 0x800B843C.
+They share the sprite draw 0x800E8F14, the text draw 0x800B5920 and the scrolling text 0x800B5974. The mod's
+`hud` option moves s5 at 0x800B75EC, and x at the entry of the shared draws when the return address is one
+of the left-hand callers. The view width itself cannot be used: it also centres the messages.
+
 `gta.camera` changes only the height passed to `0x800D4234` (hook at 0x800D4FC4, height at sp+24), so the
 game's own zoom logic keeps its stock numbers; it uses the same larger packet buffers.
 The opening zoom of a level starts at focal 80, where a high camera would show more blocks than the 64 x 64 grid
@@ -188,11 +195,13 @@ works only with `--headless`.
   (average with neighbours of nearly the same colour); sprites and letters get one Scale2x pass first.
   Scale2x alone turned the dithered road markings into rows of diamonds.
 - Lone transparent texels in solid tiles are filled: once the rest is smooth, grass showed black dots.
-- Known flaw, in the framework: a sprite whose rectangle starts at row 0 of its page (some cars) can show a thin line on
-  that side. `hd_texel` in gpu_gl_renderer.c averages several points per pixel; one just above row 0 wraps
-  to row 255, then is clamped to the last row of the sprite. To report upstream.
-- Measured on 2026-12-24, OpenGL at 4x, first level of the three cities: 66 pages, 99.9% of textured draws replaced,
-  about 50 frames/s, 264 MiB decoded (the loader preloads up to 512 MiB), 320 to 470 MB of process memory.
+- Known flaw, in the framework: a sprite whose rectangle starts at row 0 of its page (some cars) can show a thin line
+  on that side. `hd_texel` in gpu_gl_renderer.c averages several points per pixel; one just above row 0 wraps
+  to row 255, then is clamped to the last row of the sprite. The street phones show a similar line
+  on their left (cause not checked). To report upstream.
+- Measured on 2026-12-24 and 25, OpenGL at 4x, first level of the three cities: 66 pages, 99.9% of textured
+  draws replaced, about 50 frames/s, 264 MiB decoded (the loader preloads up to 512 MiB), 320 to 540 MB of
+  process memory (highest with widescreen and the far camera).
 - In tests, turning `hd_textures replacements` off and on again forgets the uploads already tracked: take
   the HD picture first.
 
