@@ -24,6 +24,12 @@
  * 96%. The hook at the entry of 0x8010C110 (buffer setup, once per level) moves
  * them to 256 KiB each in expanded RAM, above the game's own 2 MiB.
  *
+ * The HUD is drawn in 320-pixel coordinates by 0x800B95C4. With the option
+ * "hud" on "edges", the score block (score, lives, multiplier; 0x800B7530) moves
+ * right by the reveal, and the parts at the left edge (weapon and ammunition,
+ * pickups, key, pager) move left by it. Messages, the briefing and the wanted
+ * level are centred and stay.
+ *
  * At 4:3 the reveal is 0 and the game's own values stay in place. */
 
 #include <stdint.h>
@@ -41,6 +47,14 @@ enum {
     WORD_VIEW_RECT = 0x8FBF0010u,   /* lw ra,16(sp) */
     SITE_BUFFERS = 0x8010C110u,     /* (context, buffer, bytes): one half per frame */
     WORD_BUFFERS = 0x27BDFFD8u,     /* addiu sp,sp,-40 */
+    SITE_SCORE = 0x800B75ECu,       /* score block, s5 = its right edge */
+    WORD_SCORE = 0x3C028003u,       /* lui v0,0x8003 */
+    SITE_SPRITE = 0x800E8F14u,      /* (sheet, sprite, {s16 x, y}): draws one HUD sprite */
+    WORD_SPRITE = 0x27BDFFC8u,      /* addiu sp,sp,-56 */
+    SITE_TEXT = 0x800B5920u,        /* (text, x, y, font, colour) */
+    WORD_TEXT = 0x27BDFFE0u,        /* addiu sp,sp,-32 */
+    SITE_SCROLL = 0x800B5974u,      /* (text, font, x, y, ...): scrolling text */
+    WORD_SCROLL = 0x27BDFFA0u,      /* addiu sp,sp,-96 */
     WIDE_BUFFER = 0x80200000u,
     WIDE_BUFFER_BYTES = 0x80000u,
     VIEW_X0 = 0x8002B544u,
@@ -62,6 +76,7 @@ static int s_draw_seen;
 static uint32_t s_draws;         /* city frames */
 static int s_buffers;            /* packet buffers moved to expanded RAM */
 static uint32_t s_rects;         /* view rectangles widened */
+static int s_hud_edges;          /* option: HUD at the edges of the wide picture */
 
 static void widen_block_range(struct CPUState* cpu, uint32_t address)
 {
@@ -106,6 +121,53 @@ static void enlarge_packet_buffers(struct CPUState* cpu, uint32_t address)
     s_buffers = 1;
 }
 
+static uint32_t hud_shift(void)
+{
+    const int32_t m = s_hud_edges ? psx_mod_widescreen_view_x_margin() : 0;
+    return m > 0 ? (uint32_t)m : 0u;
+}
+
+static void move_score(struct CPUState* cpu, uint32_t address)
+{
+    (void)address;
+    cpu->gpr[21] += hud_shift();
+}
+
+/* The sprite and text functions are shared with the centred parts of the HUD:
+ * the return address tells which part is being drawn. */
+static void move_left_sprite(struct CPUState* cpu, uint32_t address)
+{
+    (void)address;
+    switch (cpu->gpr[31]) {
+    case 0x800B744Cu:                                       /* weapon */
+    case 0x800B6E1Cu: case 0x800B6ED8u: case 0x800B6FE0u:   /* pickups, key */
+    case 0x800B8FE4u:                                       /* pager */
+        psx_mod_write_half(cpu->gpr[6], (uint16_t)(psx_mod_read_half(cpu->gpr[6]) - hud_shift()));
+        break;
+    default:
+        break;
+    }
+}
+
+static void move_left_text(struct CPUState* cpu, uint32_t address)
+{
+    (void)address;
+    switch (cpu->gpr[31]) {
+    case 0x800B74B8u:                                       /* ammunition */
+    case 0x800B6F60u: case 0x800B70D0u: case 0x800B71ACu:   /* counters */
+        cpu->gpr[5] -= hud_shift();
+        break;
+    default:
+        break;
+    }
+}
+
+static void move_pager_text(struct CPUState* cpu, uint32_t address)
+{
+    (void)address;
+    if (cpu->gpr[31] == 0x800B9008u) cpu->gpr[6] -= hud_shift();
+}
+
 /* Native-wide only while the city is being drawn; menus, the map, loading
  * screens and movies stay 4:3. The game never uses the GTE, so the framework
  * cannot tell a city frame from a menu on its own. */
@@ -125,6 +187,10 @@ static void widescreen_activate(void)
     psx_mod_current_option_value("aspect", value, sizeof value);
     s_draw_seen = 0;
     s_buffers = 0;
+    s_hud_edges = 1;
+    char hud[16] = "edges";
+    psx_mod_current_option_value("hud", hud, sizeof hud);
+    if (strcmp(hud, "center") == 0) s_hud_edges = 0;
     psx_mod_set_main_ram_8mb(1);
     psx_mod_set_fixed_display_aspect(16, 9);
     psx_mod_set_world_scene_predicate(city_scene);
@@ -150,5 +216,9 @@ PSX_MOD_CONSTRUCTOR(gta_widescreen_register)
     psx_mod_register_instruction_plugin("gta.widescreen", SITE_DRAW, WORD_DRAW, widen_block_range);
     psx_mod_register_instruction_plugin("gta.widescreen", SITE_VIEW_RECT, WORD_VIEW_RECT, widen_view_rect);
     psx_mod_register_instruction_plugin("gta.widescreen", SITE_BUFFERS, WORD_BUFFERS, enlarge_packet_buffers);
+    psx_mod_register_instruction_plugin("gta.widescreen", SITE_SCORE, WORD_SCORE, move_score);
+    psx_mod_register_instruction_plugin("gta.widescreen", SITE_SPRITE, WORD_SPRITE, move_left_sprite);
+    psx_mod_register_instruction_plugin("gta.widescreen", SITE_TEXT, WORD_TEXT, move_left_text);
+    psx_mod_register_instruction_plugin("gta.widescreen", SITE_SCROLL, WORD_SCROLL, move_pager_text);
     psx_mod_register_command("gta_widescreen_stats", widescreen_stats);
 }

@@ -33,6 +33,21 @@ label = "16:9"
 value = "fit"
 label = "Fit to window"
 
+[[option]]
+feature = "widescreen"
+id = "hud"
+label = "Score and weapon"
+type = "choice"
+default = "edges"
+
+[[option.choice]]
+value = "edges"
+label = "At the screen's edges"
+
+[[option.choice]]
+value = "center"
+label = "Original 4:3 position"
+
 [[plugin]]
 feature = "widescreen"
 id = "gta.widescreen"

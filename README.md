@@ -27,7 +27,7 @@
 - [Play in four steps](#play-in-four-steps)
 - [Screenshots](#screenshots)
 - [Controls](#controls)
-- [Mods](#mods): widescreen, camera distance, analog stick, fast loading
+- [Mods](#mods): widescreen, camera distance, analog stick, fast loading, HD textures
 - [Troubleshooting](#troubleshooting)
 - [Status](#status) and [roadmap](ROADMAP.md)
 - For developers: [building from source](#building-from-source), [how it works](#how-it-works),
@@ -148,6 +148,9 @@ They are marked experimental: later missions and cut-scenes are not tested with 
 | [Analog stick](#analog-stick) | Go where the left stick points, or steer in proportion | v0.3.0 |
 | [Fast loading](#fast-loading) | Levels load in about 5 seconds instead of 17 | v0.3.0 |
 
+The framework's own **HD Texture Packs** mod is there too; it needs a pack you make from your disc: see
+[HD textures](#hd-textures) (since v0.4.0).
+
 ### Widescreen
 
 **Grand Theft Auto Widescreen** shows more of the city on both sides; nothing is stretched.
@@ -155,8 +158,9 @@ They are marked experimental: later missions and cut-scenes are not tested with 
 - Aspect ratio: `16:9`, or `Fit to window`.
 - Cars and pedestrians appear and leave outside the wider view, so the active part of the city
   is a little larger than on the console.
-- Score, messages and the pause menu stay in the centre 4:3 area. Menus, the map, loading screens
-  and movies stay 4:3.
+- Score and weapon: `At the screen's edges` (the default) moves the score, lives, weapon, pickups and pager to
+  the sides of the wide picture; `Original 4:3 position` leaves them where the console draws them. (Since v0.4.0.)
+- Messages and the pause menu stay in the centre. Menus, the map, loading screens and movies stay 4:3.
 - Ultra-wide windows are not tested yet.
 
 ### Camera distance
@@ -180,6 +184,26 @@ The buttons and the D-pad do not change, the game's five control layouts all wor
 
 **Grand Theft Auto Fast Loading** speeds up the emulated CD drive: `4x`, `8x` or `16x` (the default). The
 game itself, its movies and its music keep their normal speed.
+
+### HD textures
+
+A tool makes a texture pack, four times larger, **from your own disc**: streets, buildings, cars, people, letters and
+menus get smoother edges and less visible dithering. It is a cleaner version of the original art, not new art. The
+pack cannot be downloaded, because it is made from the game's artwork: keep it on your computer.
+
+1. In a terminal, go to the folder you unzipped and run the line below. It takes a few minutes.
+2. In the launcher's **Mods** page, turn on **HD Texture Packs**. The renderer must be OpenGL (the default).
+3. In the launcher's settings, set **Internal resolution** to 4x or more: at the original resolution the
+   difference is hard to see.
+
+```bash
+python3 tools/gta_hdpack.py
+```
+
+On Windows, type `python` instead of `python3`. To make the pack again, add `--replace`.
+
+The pack is in `build-release/mods/texture-packs/SLES-00032`. When building from source, give the disc and the folder:
+`python3 tools/gta_hdpack.py "path/to/game.cue" --out <folder of the executable>/mods/texture-packs/SLES-00032`.
 
 ## Troubleshooting
 
@@ -237,7 +261,7 @@ Tested on macOS 26 (Apple Silicon), OpenGL renderer:
 | Stability | 30 minutes of random play in Liberty City: 50 Hz throughout, memory stable |
 | Later missions, cut-scenes, credits | Not tested yet |
 | Widescreen mod (16:9), first level of the three cities | Works, off by default |
-| Camera distance, analog stick and fast loading mods, first level of Liberty City | Work, off by default |
+| Camera distance, analog stick and fast loading mods: played in Liberty City, first level of the two other cities opened with all four mods on | Work, off by default. The stick was tested with a simulated controller |
 | Windows, Linux | Not tested yet |
 | Downloads | Self-compile kits for macOS, Windows and Linux (no game code inside) |
 
@@ -338,6 +362,7 @@ with [Micro Machines V3 Recompiled](https://github.com/BenGlut/MicroMachinesV3Re
 | `seeds/ghidra_funcs.txt` | Function seeds for the boot executable |
 | `mods/preloaded/` | Mod packages shown in the launcher |
 | `mods/plugins/` | Code of this repository's own mods (widescreen, camera, analog stick, fast loading) |
+| `tools/gta_hdpack.py` | Makes the HD texture pack from the player's disc |
 | `packaging/` | Release recipe for psxrecomp's shared packager |
 | `NOTES.md` | Disc inventory and technical notes |
 | `ROADMAP.md` | What works, what is next |
@@ -355,7 +380,8 @@ gitignored.
   RetroPortingToolKit.
 - The bundled BIOS: OpenBIOS (MIT), from the [PCSX-Redux](https://github.com/grumpycoders/pcsx-redux) project.
 - Sister projects: [Micro Machines V3 Recompiled](https://github.com/BenGlut/MicroMachinesV3Recomp)
-  and [Micro Maniacs Recompiled](https://github.com/BenGlut/MicroManRecomp).
+  and [Micro Maniacs Recompiled](https://github.com/BenGlut/MicroManRecomp). The HD
+  texture tool follows the method worked out for Micro Machines V3.
 
 ## License
 

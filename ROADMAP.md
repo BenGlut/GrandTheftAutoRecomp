@@ -19,10 +19,16 @@ are in [NOTES.md](NOTES.md).
 - Plain upstream psxrecomp and recomp-ui: no framework fork or patch needed.
 
 - Widescreen mod `gta.widescreen` (16:9 or fit to window, off by default): the three cities, on foot
-  and driving, up to the highest camera; pause, menus and loading screens (2026-12-24).
-- Comfort mods, off by default, tested in the first level of Liberty City (2026-12-24):
+  and driving, up to the highest camera; pause, menus and loading screens (2026-12-24). Score at the right edge, weapon,
+  ammunition, pickups, key, counters and pager at the left edge, messages centred; with the other mods and HD
+  textures too (2026-12-25; the left-hand parts were forced on in memory, not earned in play).
+- Comfort mods, off by default, tested in the first level of Liberty City, then opened in Vice City and
+  San Andreas together with widescreen (2026-12-24):
   `gta.analog` (left stick, by direction or proportional), `gta.camera` (125 to 200% distance),
   `gta.fast-loading` (first level in about 5 s instead of 17).
+- HD textures: `tools/gta_hdpack.py` makes a pack 4 times larger from the player's disc, shown by the
+  framework's HD Texture Packs mod (OpenGL). Menus, map, loading and the first level of the three cities, on foot
+  (2026-12-24).
 
 ## Not tested yet
 
@@ -36,6 +42,8 @@ are in [NOTES.md](NOTES.md).
   returns the clear colour under OpenGL although the window is correct. `present_shot` works.
   To report upstream.
 
+- HD textures: a thin line can show beside some cars and phones; see NOTES. To report upstream.
+
 - On the Load / Save Game screens, "No Memory Card present" shows for a moment while the cards are
   read (about 15 seconds), then both cards appear and work. Not known if the console does the same.
 
@@ -44,12 +52,12 @@ are in [NOTES.md](NOTES.md).
 1. **Coverage**: complete a few missions in each city, reach the second levels, cut-scenes and
    credits. Fix what breaks in config, mods or the
    framework (with an upstream PR), never in generated code.
-2. **Upstream**: report the debug `screenshot` issue. (Listed in psxrecomp's README games table
+2. **Upstream**: report the debug `screenshot` issue and the HD texture line. (Listed in psxrecomp's README games table
    since [#1152](https://github.com/RetroPortingToolKit/psxrecomp/pull/1152).)
-3. **Widescreen**: done as the mod `gta.widescreen` (see NOTES). Shipped in v0.2.0. Left: move
-   the score to the wide screen's edge.
+3. **Widescreen**: done as the mod `gta.widescreen` (see NOTES). Shipped in v0.2.0.
+   Score, weapon and pager at the edges of the wide picture since v0.4.0.
 4. **Quality of life mods**: camera distance, fast loading and analog stick are done (v0.3.0). Left:
-   test them in Vice City, San Andreas and later missions, and with more real controllers.
+   play longer with them in Vice City, San Andreas and later missions, and test real controllers.
 5. **Packaging**: done since v0.1.0. Self-compile kits (no game code) for macOS, Windows and Linux
    are built by CI from the `release` branch when a `vX.Y.Z` tag is pushed. The macOS kit was
    installed from the disc and played; the Windows and Linux kits still need a player's test.

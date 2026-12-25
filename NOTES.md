@@ -149,6 +149,13 @@ world rectangle and the face rejects by the framework's native-wide reveal. In 1
 camera fills 96% of a stock packet buffer in San Andreas and needs twice its size in Liberty City,
 so the mod moves both buffers to 256 KiB each at 0x80200000 (it asks for the framework's 8 MB RAM).
 
+In-game display (all of it drawn by 0x800B95C4): score block 0x800B7530, whose right edge is the view width - 10,
+kept in s5; weapon and ammunition 0x800B720C, pickups 0x800B6D84, counters 0x800B7050 and 0x800B712C, pager
+0x800B8F60 (all from x = 10); messages 0x800B7D24 and wanted level 0x800B80B0 (centred); briefing 0x800B843C.
+They share the sprite draw 0x800E8F14, the text draw 0x800B5920 and the scrolling text 0x800B5974. The mod's
+`hud` option moves s5 at 0x800B75EC, and x at the entry of the shared draws when the return address is one
+of the left-hand callers. The view width itself cannot be used: it also centres the messages.
+
 `gta.camera` changes only the height passed to `0x800D4234` (hook at 0x800D4FC4, height at sp+24), so the
 game's own zoom logic keeps its stock numbers; it uses the same larger packet buffers.
 The opening zoom of a level starts at focal 80, where a high camera would show more blocks than the 64 x 64 grid
@@ -172,6 +179,31 @@ holds, so the mod caps the raised height by the focal (56 blocks across, plus th
 state. It is active only while a target is followed, so menus and pause keep the stock stick handling.
 To test it without a controller, use `set_input` with `"layer":"host"`: in the release build type this
 works only with `--headless`.
+
+## Textures and the HD pack
+
+- **.VSR archives** (`3RSV`; entry count at +0x18, 40-byte entries from +0x38: offset, size, name, index, type, ...,
+  width, height, bits). The data starts 8 bytes after the offset. Type 25 is a texture page (256 wide, 4 or 8 bits
+  per texel), 27 a palette page (256 colours per row), 26 an index of 12-byte records: w, h, u, v (0 = 256), page
+  entry, palette entry, first colour, flags; page 65535 is an empty glyph. Names are in the `TRTS` block.
+  AUDIO, DEMO, FNT_8X8, MISSION and PALETTES have no index; GTAMOG has another layout.
+- Pages are uploaded to VRAM whole and unchanged, so the CRC-32 of the page on the disc is the hash the framework's
+  HD texture loader looks for: `<name>-texture-replacements/HHHHHHHH-index.png` next to a `Hashes.ini`.
+  Index images (red = palette index) follow every palette, so car and clothing colours keep working.
+- `tools/gta_hdpack.py` writes such a pack from the player's disc: each rectangle of the index alone, 4 times
+  larger, with a Mitchell filter in colour space that goes back to the palette. Tiles are first undithered
+  (average with neighbours of nearly the same colour); sprites and letters get one Scale2x pass first.
+  Scale2x alone turned the dithered road markings into rows of diamonds.
+- Lone transparent texels in solid tiles are filled: once the rest is smooth, grass showed black dots.
+- Known flaw, in the framework: a sprite whose rectangle starts at row 0 of its page (some cars) can show a thin line
+  on that side. `hd_texel` in gpu_gl_renderer.c averages several points per pixel; one just above row 0 wraps
+  to row 255, then is clamped to the last row of the sprite. The street phones show a similar line
+  on their left (cause not checked). To report upstream.
+- Measured on 2026-12-24 and 25, OpenGL at 4x, first level of the three cities: 66 pages, 99.9% of textured
+  draws replaced, about 50 frames/s, 264 MiB decoded (the loader preloads up to 512 MiB), 320 to 540 MB of
+  process memory (highest with widescreen and the far camera).
+- In tests, turning `hd_textures replacements` off and on again forgets the uploads already tracked: take
+  the HD picture first.
 
 ## Log
 
