@@ -13,8 +13,9 @@
  * picture is 2 VBlanks (40 ms) later than stock.
  *
  * The step always reads the camera the stock game would give it. Each sprite of
- * the city is a record that lives as long as its object; a copy with the
- * position in between goes to the draw function, the record is not changed.
+ * the city is a record that lives as long as its object. The draw function gets
+ * the record (its address finds the repainted picture of a car), and a copy with
+ * the position in between only for the instructions that read the position.
  *
  * The display over the city (score, wanted level, messages) moves its own
  * counters when it is drawn: rolling digits, blinking, the arrow. They are put
@@ -41,6 +42,10 @@ enum {
     WORD_CAMERA_DONE = 0x02402021u, /* addu a0,s2,zero */
     SITE_SPRITE = 0x8007FA9Cu,      /* city sprite loop: record in a1, before the sprite draw */
     WORD_SPRITE = 0x02603021u,      /* addu a2,s3,zero */
+    SITE_PLACE = 0x800E8944u,       /* sprite draw: picture chosen, position and angle of the record in t9 are read next */
+    WORD_PLACE = 0x93020001u,       /* lbu v0,1(t8) */
+    SITE_PLACED = 0x800E8984u,      /* they are read */
+    WORD_PLACED = 0x24020400u,      /* addiu v0,zero,1024 */
     SITE_HUD = 0x800B95C0u,         /* everything drawn over the city */
     WORD_HUD = 0x8F820B70u,         /* lw v0,2928(gp) */
     SITE_HUD_DONE = 0x800EE840u,
@@ -48,12 +53,12 @@ enum {
     SITE_WAIT = 0x8010BA50u,        /* flip: wait (display object, count; -1 = its own count) */
     WORD_WAIT = 0x00801821u,        /* addu v1,a0,zero */
     PAUSED = 0x8001873Cu,           /* not 0: no step, no camera update */
+    VBLANKS = 0x8003D61Cu,          /* the game's count of VBlanks */
     VIEW = 0x8002B570u,             /* camera x, y, z, focal scaled to the width, focal */
     VIEW_WORDS = 5,
     STEP_VBLANKS = 3,
     MAX_CAMERA_MOVE = 256,          /* 4 blocks in one step: a cut, not a movement */
     MAX_SPRITE_MOVE = 128,
-    SPRITE_WORDS = 10,
     SPRITE_SLOTS = 4096             /* power of two */
 };
 
@@ -67,14 +72,17 @@ static int s_picture;               /* 0..2: the picture of this step to draw ne
 static int s_view_ours;             /* the camera words hold s_shown, the game's own are in s_to */
 static int s_skipped;               /* calls of the step function answered since the last real one */
 static int s_fast;                  /* the city was drawn: the next turn gets the faster processor */
+static uint32_t s_moved;            /* the sprite record being drawn, if it moves; its place is in s_place */
+static Pose s_place;
+static uint32_t s_due;              /* the VBlank at which this step should have begun */
 static int s_city;                  /* this turn of the main loop drew the city; 2 = it ended a loaded state's picture */
 static int s_loaded;                /* this picture was begun by a loaded state */
 static int s_extra;                 /* this picture is one of the two added ones */
-static uint32_t s_count[4];         /* steps, pictures, sprites in between, cuts */
+static uint32_t s_count[5];         /* steps, pictures, sprites in between, cuts, pictures left out */
 
 /* DEVELOPMENT: the VBlank of every step, with the mod's work switched off or on in the same run. */
 typedef struct StepLog { uint32_t vblank, x, y, pictures; } StepLog;
-enum { VBLANKS = 0x8003D61Cu, CAR = 0x800403F0u, LOG_STEPS = 2048 };
+enum { CAR = 0x800403F0u, LOG_STEPS = 2048 };
 static StepLog s_log[LOG_STEPS];
 static uint32_t s_logged;
 static int s_off;
@@ -133,6 +141,9 @@ static int step(struct CPUState* cpu, uint32_t address)
     s_picture = s_skipped = 0;
     ++s_step;
     ++s_count[0];
+    const uint32_t now = psx_mod_read_word(VBLANKS);
+    s_due += STEP_VBLANKS;
+    if (now - s_due > 2u * STEP_VBLANKS) s_due = now;   /* a new start, or far too late */
     return 0;
 }
 
@@ -144,6 +155,7 @@ static int camera(struct CPUState* cpu, uint32_t address)
         view_read(s_to);
         s_picture = STEP_VBLANKS - 1;
         s_loaded = 1;
+        s_due = 0;
     }
     return s_picture < STEP_VBLANKS - 1;
 }
@@ -180,7 +192,14 @@ static void camera_done(struct CPUState* cpu, uint32_t address)
         }
         s_picture = 0;
     } else {
-        ++s_picture;
+        /* Late: leave out a picture rather than slow the game down. */
+        const uint32_t next = psx_mod_read_word(VBLANKS) - s_due + 1u;
+        if (s_picture == 0 && next >= STEP_VBLANKS - 1u) {
+            s_picture = STEP_VBLANKS - 1;
+            ++s_count[4];
+        } else {
+            ++s_picture;
+        }
     }
     s_extra = s_picture != 0;
     for (int i = 0; i < VIEW_WORDS; ++i) s_shown[i] = between(s_from[i], s_to[i], s_picture + 1);
@@ -203,6 +222,7 @@ static void sprite(struct CPUState* cpu, uint32_t address)
     (void)address;
     if (s_off) return;
     const uint32_t record = cpu->gpr[5];
+    s_moved = 0;
     SpriteTrack* t = 0;
     uint32_t slot = (record >> 2) * 2654435761u >> 20;
     for (int i = 0; i < 16; ++i, slot = (slot + 1) & (SPRITE_SLOTS - 1)) {
@@ -224,17 +244,33 @@ static void sprite(struct CPUState* cpu, uint32_t address)
     t->step = s_step;
     const int n = s_picture + 1;
     if (n == STEP_VBLANKS || !memcmp(&t->from, &t->to, sizeof t->to)) return;
-    const uint32_t copy = cpu->gpr[29] - 0x800u;        /* free stack, far below the draw's own frames */
-    for (uint32_t i = 0; i < SPRITE_WORDS; ++i)
-        psx_mod_write_word(copy + 4u * i, psx_mod_read_word(record + 4u * i));
     const int32_t turn = ((t->to.angle - t->from.angle + 512) & 1023) - 512;
-    const uint16_t angle = (uint16_t)((t->to.angle & ~1023) | ((t->from.angle + between(0, turn, n)) & 1023));
-    psx_mod_write_half(copy + 6u, (uint16_t)between(t->from.x, t->to.x, n));
-    psx_mod_write_half(copy + 10u, (uint16_t)between(t->from.y, t->to.y, n));
-    psx_mod_write_half(copy + 14u, (uint16_t)between(t->from.z, t->to.z, n));
-    psx_mod_write_half(copy + 22u, angle);
-    cpu->gpr[5] = copy;
+    s_place.x = (int16_t)between(t->from.x, t->to.x, n);
+    s_place.y = (int16_t)between(t->from.y, t->to.y, n);
+    s_place.z = (int16_t)between(t->from.z, t->to.z, n);
+    s_place.angle = (uint16_t)((t->to.angle & ~1023) | ((t->from.angle + between(0, turn, n)) & 1023));
+    s_moved = record;
     ++s_count[2];
+}
+
+static void place(struct CPUState* cpu, uint32_t address)
+{
+    (void)address;
+    if (!s_moved || cpu->gpr[25] != s_moved) return;
+    const uint32_t copy = cpu->gpr[29] - 0x800u;        /* free stack, far below; no call before it is read */
+    psx_mod_write_half(copy + 6u, (uint16_t)s_place.x);
+    psx_mod_write_half(copy + 10u, (uint16_t)s_place.y);
+    psx_mod_write_half(copy + 14u, (uint16_t)s_place.z);
+    psx_mod_write_half(copy + 22u, s_place.angle);
+    cpu->gpr[25] = copy;
+}
+
+static void placed(struct CPUState* cpu, uint32_t address)
+{
+    (void)address;
+    if (!s_moved || cpu->gpr[25] != cpu->gpr[29] - 0x800u) return;
+    cpu->gpr[25] = s_moved;
+    s_moved = 0;
 }
 
 /* What the display over the city counts when it is drawn (all its writers run in the draw or in the step). */
@@ -301,6 +337,7 @@ static int smooth_stats(const char* args, char* reply, int cap)
     if (args && (!strcmp(args, "off") || !strcmp(args, "on"))) {
         s_off = args[1] == 'f';
         s_picture = s_view_ours = s_skipped = s_city = s_fast = s_extra = s_loaded = 0;
+    s_moved = s_due = 0;
         psx_mod_set_guest_cycle_scale_gate(0);
     }
     if (args && !strcmp(args, "clear")) s_logged = 0;
@@ -311,8 +348,8 @@ static int smooth_stats(const char* args, char* reply, int cap)
         snprintf(reply + k, (size_t)(cap - k), "]}");
         return 0;
     }
-    int n = snprintf(reply, (size_t)cap, "{\"steps\":%u,\"pictures\":%u,\"sprites\":%u,\"cuts\":%u,\"scale\":%u,\"hud\":[",
-                     s_count[0], s_count[1], s_count[2], s_count[3], psx_mod_guest_cycle_scale());
+    int n = snprintf(reply, (size_t)cap, "{\"steps\":%u,\"pictures\":%u,\"sprites\":%u,\"cuts\":%u,\"left_out\":%u,\"scale\":%u,\"hud\":[",
+                     s_count[0], s_count[1], s_count[2], s_count[3], s_count[4], psx_mod_guest_cycle_scale());
     int first = 1;
     if (args && !strncmp(args, "hud", 3))
         for (uint32_t i = (uint32_t)strtoul(args + 3, 0, 0); i < DIFF_WORDS && n < cap - 40; ++i)
@@ -330,6 +367,7 @@ static void smooth_activate(void)
     memset(s_count, 0, sizeof s_count);
     s_step = 1;
     s_picture = s_view_ours = s_skipped = s_city = s_fast = s_extra = s_loaded = 0;
+    s_moved = s_due = 0;
     psx_mod_set_function_replacement(FN_STEP, step);
     psx_mod_set_function_replacement(FN_CAMERA, camera);
 }
@@ -340,6 +378,8 @@ PSX_MOD_CONSTRUCTOR(gta_smooth_register)
     psx_mod_register_instruction_plugin("gta.smooth", SITE_DRAW, WORD_DRAW, draw_begins);
     psx_mod_register_instruction_plugin("gta.smooth", SITE_CAMERA_DONE, WORD_CAMERA_DONE, camera_done);
     psx_mod_register_instruction_plugin("gta.smooth", SITE_SPRITE, WORD_SPRITE, sprite);
+    psx_mod_register_instruction_plugin("gta.smooth", SITE_PLACE, WORD_PLACE, place);
+    psx_mod_register_instruction_plugin("gta.smooth", SITE_PLACED, WORD_PLACED, placed);
     psx_mod_register_instruction_plugin("gta.smooth", SITE_HUD, WORD_HUD, hud_begins);
     psx_mod_register_instruction_plugin("gta.smooth", SITE_HUD_DONE, WORD_HUD_DONE, hud_done);
     psx_mod_register_instruction_plugin("gta.smooth", SITE_WAIT, WORD_WAIT, wait_for_vblank);
