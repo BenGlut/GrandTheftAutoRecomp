@@ -9,8 +9,9 @@
  * 3 times per step, one VBlank each. The step function runs before the first
  * only. The camera and the sprites of the city (cars, people, objects) are
  * drawn at 1/3, 2/3 and 3/3 of the way between their two last steps. Nothing
- * is predicted: the third picture is the one the stock game shows, so the
- * picture is 2 VBlanks (40 ms) later than stock.
+ * is predicted: the third picture is the one the stock game shows. It comes
+ * 2 VBlanks (40 ms) before the stock one (measured on the same drive, with the
+ * two recordings picture by picture).
  *
  * The step always reads the camera the stock game would give it. Each sprite of
  * the city is a record that lives as long as its object. The draw function gets
