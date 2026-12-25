@@ -9,4 +9,5 @@ Build tools: CMake, Ninja, a C/C++ compiler and Python 3.11 or newer. On macOS:
 xcode-select --install, then brew install cmake ninja python. On Windows the setup
 offers to download them. The first build takes about 5 to 10 minutes or more.
 
-Saves are in build-release/saves: copy that folder when updating.
+Saves are card1.mcd and card2.mcd in the saves folder: copy them when updating
+(up to 0.4.0 they were in build-release/saves).

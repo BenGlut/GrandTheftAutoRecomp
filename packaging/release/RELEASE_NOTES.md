@@ -14,12 +14,12 @@ The other mods, and the game without mods, have not changed.
 
 ## Coming from an older version
 
-Unzip 0.6.0 into a new folder and do the first start again with your disc. Copy from the old `build-release` folder into the new one:
+Unzip 0.6.0 into a new folder, do the first start again with your disc and quit the game. Then copy from the old folder:
 
-- `saves`: your memory cards;
-- `mods/texture-packs`: your HD pack, if you made one.
+- `card1.mcd` and `card2.mcd` into the new `saves`. The old ones are in `saves`, or in `build-release/saves` up to 0.4.0;
+- your HD pack, `build-release/mods/texture-packs`, to the same place.
 
-Keep the old folder until you see your saves in the new launcher.
+Keep the old folder until you see your saves in the new game.
 
 ## What you need
 
