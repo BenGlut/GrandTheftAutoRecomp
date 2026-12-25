@@ -19,7 +19,7 @@
 > is recompiled on your computer from your own disc image.
 
 > [!NOTE]
-> **Early version (0.3).** The game boots, menus work and the first mission is playable (on foot
+> **Early version.** The game boots, menus work and the first mission is playable (on foot
 > and driving). See [status](#status) for what is tested.
 
 ## Contents
