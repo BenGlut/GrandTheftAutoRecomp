@@ -107,7 +107,7 @@ the old folder until you have seen your saves in the new launcher.
 | <img src="docs/screenshots/demo-explosion.jpg" alt="A car explodes at a road junction"> | <img src="docs/screenshots/demo-shootout.jpg" alt="Cars burning on a street"> |
 
 <p align="center">
-  <img src="docs/screenshots/widescreen-vice-city.jpg" alt="Vice City in 16:9 with the widescreen mod: more street on both sides, nothing stretched" width="860">
+  <img src="docs/screenshots/widescreen-vice-city.jpg" alt="Vice City in 16:9 with the widescreen mod and HD textures: more street on both sides, score at the right edge" width="860">
 </p>
 
 <p align="center"><sub>Captured from the recompiled game: 1080p internal resolution, 4:3; the wide picture has the widescreen mod on. The bottom row and the animation at the top come from the game's attract-mode demos.</sub></p>
@@ -190,6 +190,11 @@ game itself, its movies and its music keep their normal speed.
 A tool makes a texture pack, four times larger, **from your own disc**: streets, buildings, cars, people, letters and
 menus get smoother edges and less visible dithering. It is a cleaner version of the original art, not new art. The
 pack cannot be downloaded, because it is made from the game's artwork: keep it on your computer.
+
+<p align="center">
+  <img src="docs/screenshots/hd-textures.jpg" alt="The same street in Vice City: original textures on the left, HD textures on the right" width="860">
+  <br><i>Original textures on the left, HD textures on the right (both at 4x resolution).</i>
+</p>
 
 1. In a terminal, go to the folder you unzipped and run the line below. It takes a few minutes.
 2. In the launcher's **Mods** page, turn on **HD Texture Packs**. The renderer must be OpenGL (the default).
