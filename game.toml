@@ -40,7 +40,7 @@ strict = true
 # Last four: the HUD parts gta.widescreen moves to the edges of the picture.
 mod_instruction_sites = ["0x800EE7C8", "0x800D4294", "0x8010C110", "0x800D4354", "0x800D4FC4",
   "0x800B75EC", "0x800E8F14", "0x800B5920", "0x800B5974",
-  "0x800EE82C", "0x8007FA9C", "0x800B95C0", "0x800EE840", "0x8010BA50",
+  "0x800EE82C", "0x800B95C0", "0x800EE840", "0x8010BA50",
   "0x800E8944", "0x800E8984"]
 # gta.smooth (mods/plugins/gta_smooth.c): the logic step and the camera update run
 # once for three pictures. The last two lines of sites above are also its own.
