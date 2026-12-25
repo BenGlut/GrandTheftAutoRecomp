@@ -197,9 +197,11 @@ works only with `--headless`.
 - Lone transparent texels in solid tiles are filled: once the rest is smooth, grass showed black dots.
 - Known flaw, in the framework: a sprite whose rectangle starts at row 0 of its page (some cars) can show a thin line
   on that side. `hd_texel` in gpu_gl_renderer.c averages several points per pixel; one just above row 0 wraps
-  to row 255, then is clamped to the last row of the sprite. The street phones show a similar line
-  on their left (cause not checked). A fix is proposed upstream, [psxrecomp #1183](https://github.com/RetroPortingToolKit/psxrecomp/pull/1183);
-  it is not in our framework version yet and not tested with this game.
+  to row 255, then is clamped to the last row of the sprite. Fixed by [psxrecomp #1183](https://github.com/RetroPortingToolKit/psxrecomp/pull/1183),
+  proposed upstream. Tested here on 2026-12-25: nine saved moments in the three cities, same frames with and without
+  the fix. Only lines 1 to 2 pixels wide at the edges of cars, walls and ground tiles change; without a pack nothing changes.
+  The framework on `main` does not have it yet; the release kits do from the first version after 0.4.0.
+- The small black dots on the left of the round street objects in San Andreas are in the original art, not a flaw.
 - Measured on 2026-12-24 and 25, OpenGL at 4x, first level of the three cities: 66 pages, 99.9% of textured
   draws replaced, about 50 frames/s, 264 MiB decoded (the loader preloads up to 512 MiB), 320 to 540 MB of
   process memory (highest with widescreen and the far camera).

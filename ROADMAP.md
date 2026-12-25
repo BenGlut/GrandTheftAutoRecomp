@@ -42,8 +42,8 @@ are in [NOTES.md](NOTES.md).
   returns the clear colour under OpenGL although the window is correct. `present_shot` works.
   To report upstream.
 
-- HD textures: a thin line can show beside some cars and phones; see NOTES. Fix proposed upstream in
-  [psxrecomp #1183](https://github.com/RetroPortingToolKit/psxrecomp/pull/1183); to test here.
+- HD textures, when building from source: a thin line can show beside some cars; see NOTES. Fixed by
+  [psxrecomp #1183](https://github.com/RetroPortingToolKit/psxrecomp/pull/1183) (open), tested here.
 
 - On the Load / Save Game screens, "No Memory Card present" shows for a moment while the cards are
   read (about 15 seconds), then both cards appear and work. Not known if the console does the same.
