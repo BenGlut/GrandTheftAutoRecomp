@@ -352,7 +352,7 @@ This game needs no framework changes so far: `main` runs on plain upstream psxre
 
 **Release kits** are built from the [`release`](https://github.com/BenGlut/GrandTheftAutoRecomp/tree/release) branch,
 whose submodule points to
-[BenGlut/psxrecomp, branch `micro-machines-v3-kit`](https://github.com/BenGlut/psxrecomp/tree/micro-machines-v3-kit).
+[BenGlut/psxrecomp, branch `grand-theft-auto-kit`](https://github.com/BenGlut/psxrecomp/tree/grand-theft-auto-kit).
 Upstream psxrecomp retired self-compile kits on 2026-12-05 (players now get a compiled game,
 which would ship game code), so the kits use the last framework that still builds them, shared
 with [Micro Machines V3 Recompiled](https://github.com/BenGlut/MicroMachinesV3Recomp).

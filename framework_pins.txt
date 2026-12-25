@@ -1,4 +1,4 @@
-psxrecomp=61052043 (61052043fff85a455ca93e7bf32919401e5a3432) BenGlut/psxrecomp micro-machines-v3-kit = release-kit framework (see README "Release kits")
+psxrecomp=a173f1b6 (a173f1b6b852425f37a5627b406cd0a70b96aacf) BenGlut/psxrecomp grand-theft-auto-kit = micro-machines-v3-kit 61052043 + psxrecomp PR 1183 (see README "Release kits")
 recomp-ui=4ef33ae (4ef33ae48817db042e18a702ae9ae4b3cb08b46f)
 recomp-net=c28e239 (c28e2391e2f2cb639c08b2ff24bb030248b8cd4f)
 retcomm-rbengine=28a2a47 (28a2a472986a7d692d0378a22e756b0936413507)
