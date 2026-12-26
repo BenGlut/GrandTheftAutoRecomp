@@ -114,6 +114,15 @@ tested = "First level of the three cities, on macOS"
 experimental = true
 offline_only = false
 
+[[mods]]
+id = "gta.hd-textures"
+name = "HD textures (from your disc)"
+text = "Makes HD textures from your own disc, once, then uses them"
+since = "0.5.0"
+tested = "First level of the three cities, on macOS"
+experimental = false
+offline_only = false
+
 [[controls]]
 pad = "D-pad left / right"
 action = "Turn left / right"
