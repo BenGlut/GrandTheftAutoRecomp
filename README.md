@@ -25,7 +25,7 @@
   <img src="docs/readme/hero.webp" alt="A drive through Liberty City. A line moves across the picture: original textures on its left, HD textures on its right" width="880">
 </p>
 
-<p align="center"><sub>Recorded from this port, widescreen mod on. Left of the line: the original textures. Right: the HD textures, made from your own disc.</sub></p>
+<p align="center"><sub>Recorded from this port at 50 pictures a second, widescreen and 50 pictures mods on. Left of the line: the original textures. Right: <b>DualPass HD</b>, made from your own disc.</sub></p>
 
 <div align="center">
 
