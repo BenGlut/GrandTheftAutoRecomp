@@ -229,7 +229,6 @@ keeps its speed.
 - It works in the city, on foot and in vehicles. Menus, the map and the movies do not change.
 - It needs a faster computer: about half as much processor again as without it (measured on an Apple M1).
 - If the game slows down, turn **VSync** off in the launcher's video settings: a 60 Hz screen can hold the pictures back.
-- It is in the kits you download; a build from the source on `main` does not have it yet.
 
 ### HD textures
 
@@ -423,7 +422,7 @@ with [Micro Machines V3 Recompiled](https://github.com/BenGlut/MicroMachinesV3Re
 | `aot/overlays.json` | Ahead-of-time profile: compiles `GTA.EXE` from the disc |
 | `seeds/ghidra_funcs.txt` | Function seeds for the boot executable |
 | `mods/preloaded/` | Mod packages shown in the launcher |
-| `mods/plugins/` | Code of this repository's own mods (widescreen, camera, analog stick, fast loading, HD switch) |
+| `mods/plugins/` | Code of this repository's own mods (widescreen, camera, analog stick, fast loading, 50 pictures a second, HD switch) |
 | `tools/gta_hdpack.py` | Makes the HD texture pack from the player's disc (the launcher runs it) |
 | `packaging/` | Release recipe for psxrecomp's shared packager |
 | `NOTES.md` | Disc inventory and technical notes |

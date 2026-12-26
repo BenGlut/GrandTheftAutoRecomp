@@ -1,0 +1,23 @@
+format_version = 11
+id = "gta.smooth"
+version = "1.0.0"
+name = "Grand Theft Auto 50 Pictures a Second"
+author = "GrandTheftAutoRecomp"
+description = "Draws Grand Theft Auto (Europe, SLES-00032) 50 times a second instead of 16.7. The game keeps its speed; the camera, cars and people move in smaller steps."
+license = "PolyForm-Noncommercial-1.0.0"
+resolver = "declarative"
+
+[[target]]
+game_id = "SLES-00032"
+
+[[feature]]
+id = "smooth"
+name = "50 pictures a second"
+description = "Smoother movement in the city, for a faster computer. The game itself keeps its speed. If it slows down, turn VSync off in the video settings."
+group = "Visual"
+channel = "experimental"
+default_enabled = false
+
+[[plugin]]
+feature = "smooth"
+id = "gta.smooth"

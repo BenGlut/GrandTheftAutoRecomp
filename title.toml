@@ -16,6 +16,7 @@ hook_sources = [
   "mods/plugins/gta_fast_loading.c",
   "mods/plugins/gta_camera.c",
   "mods/plugins/gta_analog.c",
+  "mods/plugins/gta_smooth.c",
   "mods/plugins/gta_hd_textures.cpp",
 ]
 
