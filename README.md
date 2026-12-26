@@ -239,7 +239,7 @@ art, not new art. The pack cannot be downloaded, because it is made from the gam
 
 <p align="center">
   <img src="docs/screenshots/hd-textures.jpg" alt="The same street in Vice City: original textures on the left, HD textures on the right" width="860">
-  <br><i>Original textures on the left, HD textures on the right (both at 4x resolution).</i>
+  <br><i>Original textures on the left, HD textures on the right (the same moment, both at 6x resolution).</i>
 </p>
 
 1. In the launcher's **Mods** page, turn on **HD textures (from your disc)**. The pack is made at once, with a progress
