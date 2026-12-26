@@ -25,9 +25,12 @@ import threading
 import time
 import zlib
 
-VERSION = 1                                              # raise it when the pictures change: the launcher then makes the pack again
+VERSION = 2                                              # raise it when the pictures change: the launcher then makes the pack again
 SCALE = 4
 PAGE_WIDTH = 256
+# Pictures without a palette that stand in the programs: file, offset, width, height, CRC-32 (that is also their name in the pack).
+STRAIGHT = [('SLES_000.32', 0x1088, 512, 240, 0x07bdda4e),   # the legal text of the start
+            ('GTA.EXE', 0x2b030, 16, 16, 0xe4cb9653)]        # the empty box of the "load game" page
 KIND_FOLDER, KIND_PAGE, KIND_INDEX, KIND_PALETTES = 22, 25, 26, 27
 PACK_DIR = 'gta-texture-replacements'
 GAME_ID = 'SLES-00032'
@@ -315,6 +318,37 @@ def smooth(px, w, h, colours, scale, texels=None):
     return out
 
 
+def straight(words, w, h):
+    """A picture without a palette (16 bits a texel): the colours interpolated, then moved towards the darkest or the lightest
+    texel around, so that letters which were smooth already get a sharper edge instead of a wider blur. Returns RGBA bytes."""
+    rgb = {v: ((v & 31) * 255 / 31, (v >> 5 & 31) * 255 / 31, (v >> 10 & 31) * 255 / 31) for v in set(words)}
+    light = {v: .299 * c[0] + .587 * c[1] + .114 * c[2] for v, c in rgb.items()}
+    solid = {v: bytes((int(c[0] + .5), int(c[1] + .5), int(c[2] + .5), 255 if v else 0)) for v, c in rgb.items()}
+    weights, out = taps(SCALE), bytearray()
+    for y in range(h):
+        lines = [words[min(max(y + o, 0), h - 1) * w:][:w] for o in range(-2, 3)]
+        rows = [bytearray() for _ in weights]
+        for x in range(w):
+            xs = [min(max(x + o, 0), w - 1) for o in range(-2, 3)]
+            near = {line[i] for line in lines[1:4] for i in xs[1:4]}
+            if len(near) == 1 or (0 in near and len(near) == 2):                 # flat, or cut out of nothing: no blend
+                texel = solid[lines[2][x]] * SCALE
+                for row in rows:
+                    row += texel
+                continue
+            low, high = min(near, key=light.get), max(near, key=light.get)
+            a, b, span = rgb[low], rgb[high], light[high] - light[low]
+            for row, down in zip(rows, weights):
+                for across in weights:
+                    level = sum(light[lines[j + 2][xs[i + 2]]] * k * m for j, k in down for i, m in across)
+                    t = min(max(((level - light[low]) / span - .5) * 1.7 + .5, 0), 1) if span else 0
+                    row += bytes((int(a[0] + (b[0] - a[0]) * t + .5), int(a[1] + (b[1] - a[1]) * t + .5),
+                                  int(a[2] + (b[2] - a[2]) * t + .5), 255 if lines[2][x] else 0))
+        for row in rows:
+            out += row
+    return bytes(out)
+
+
 # ---------------------------------------------------------------- pack
 
 def write_png(path, w, h, rgba):
@@ -328,6 +362,10 @@ def write_png(path, w, h, rgba):
 
 def make_page(job):
     path, bits, height, data, rects = job
+    if bits == 16:
+        wide = rects[0][2]
+        write_png(path, wide * SCALE, height * SCALE, straight(struct.unpack('<%dH' % (wide * height), data), wide, height))
+        return
     px = [v for b in data for v in (b & 15, b >> 4)] if bits == 4 else list(data)
     wide = PAGE_WIDTH * SCALE
     # Texels outside every rectangle keep their value, simply enlarged.
@@ -390,7 +428,7 @@ def is_ours(out):
             return 'made by gta_hdpack.py' in f.read(400)
     except OSError:
         folder = os.path.join(out, PACK_DIR)
-        return all(re.fullmatch(r'[0-9a-f]{8}-index\.png(\.part)?', n) for n in os.listdir(folder))
+        return all(re.fullmatch(r'[0-9a-f]{8}-(index|0)\.png(\.part)?', n) for n in os.listdir(folder))
 
 
 def main():
@@ -442,6 +480,11 @@ def main():
             jobs.setdefault(name, (name, bits, height, data, rects))
     if not jobs:
         sys.exit('No textures found.')
+    for name, offset, w, h, crc in [] if only else STRAIGHT:
+        data = image.read(*image.files[name])[offset:offset + w * h * 2] if name in image.files else b''
+        if zlib.crc32(data) == crc:
+            name = '%08x-0.png' % crc
+            jobs[name] = (name, 16, h, data, [(0, 0, w, h)])
     os.makedirs(out, exist_ok=True)
     for name in os.listdir(out):                         # left by a run that was cut short
         if name.startswith('gta-hd-'):

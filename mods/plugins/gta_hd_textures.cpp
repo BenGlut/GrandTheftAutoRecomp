@@ -27,6 +27,8 @@
 #include "mod_plugins.h"
 #include "psx_path_utf8.h"
 
+extern "C" void gta_hd_cars_reset(void); /* gta_hd_cars.c */
+
 namespace fs = std::filesystem;
 using namespace PSXRecompV4;
 
@@ -41,7 +43,7 @@ using namespace PSXRecompV4;
 namespace {
 
 constexpr const char* kTool = "gta_hdpack.py";
-constexpr int kToolVersion = 1; /* VERSION in gta_hdpack.py */
+constexpr int kToolVersion = 2; /* VERSION in gta_hdpack.py */
 
 /* Kept for activate(), which gets no context. */
 fs::path pack_dir;
@@ -186,6 +188,7 @@ bool cached(const ModPrepareContext& context, std::map<std::string, fs::path>&, 
 
 void activate() {
     char error[512] = "";
+    gta_hd_cars_reset();
     if (pack_dir.empty() || !up_to_date(pack_dir)) return;
     const std::string root = psx_path::utf8(pack_dir);
     if (gpu_hd_textures_configure(root.c_str(), 1, 0, error, sizeof error))

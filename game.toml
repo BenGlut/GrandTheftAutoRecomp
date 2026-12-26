@@ -41,9 +41,11 @@ strict = true
 mod_instruction_sites = ["0x800EE7C8", "0x800D4294", "0x8010C110", "0x800D4354", "0x800D4FC4",
   "0x800B75EC", "0x800E8F14", "0x800B5920", "0x800B5974",
   "0x800EE82C", "0x800B95C0", "0x800EE840", "0x8010BA50",
-  "0x800E8944", "0x800E8984"]
+  "0x800E8944", "0x800E8984",
+  "0x800E9C2C", "0x800E9DA4"]
+# The last line: the two places where the game uploads a damaged car (mods/plugins/gta_hd_cars.c).
 # gta.smooth (mods/plugins/gta_smooth.c): the logic step and the camera update run
-# once for three pictures. The last two lines of sites above are also its own.
+# once for three pictures. The two lines of sites before that one are also its own.
 mod_function_entry_funcs = ["0x80069160", "0x800D4F60"]
 
 # Only while gta.smooth draws the city: three pictures in the time of one.
