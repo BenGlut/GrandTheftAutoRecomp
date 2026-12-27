@@ -410,7 +410,7 @@ one more function of the engine.
 
 **Release kits** are built from the [`release`](https://github.com/BenGlut/GrandTheftAutoRecomp/tree/release) branch,
 whose submodule points to
-[BenGlut/psxrecomp, branch `kit-common-next`](https://github.com/BenGlut/psxrecomp/tree/kit-common-next), the engine our games share.
+[BenGlut/psxrecomp, branch `kit-common`](https://github.com/BenGlut/psxrecomp/tree/kit-common), the engine our games share.
 Upstream psxrecomp retired self-compile kits on 2026-12-05 (players now get a compiled game,
 which would ship game code), so this branch keeps the part that builds them. It is shared
 with [Micro Machines V3 Recompiled](https://github.com/BenGlut/MicroMachinesV3Recomp).
