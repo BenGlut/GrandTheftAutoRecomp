@@ -23,11 +23,12 @@ enum {
     PLACE_USED = 0x1C,           /* 1 while a car has the place */
     PLACE_RECT = 0x20,           /* pointer to the record that knows where the place is in video memory */
     WORDS_MOST = 16 * 128,
-    SEEN = 4096                  /* a power of two; the engine keeps 64 MB of added pictures, about 2000 */
+    SEEN = 4096                  /* a power of two. The engine keeps at most 64 MB of added pictures (more than 240, whatever is in
+                                    them) and drops none: after that, a new state of a car stays original. */
 };
 
 static uint32_t s_seen[SEEN];
-static uint32_t s_made, s_known, s_refused, s_frames;
+static uint32_t s_made, s_known, s_refused, s_frames, s_turn;
 
 /* The engine forgets the added pictures when a pack is loaded: called by gta_hd_textures.cpp. */
 void gta_hd_cars_reset(void) {
@@ -42,7 +43,8 @@ static uint32_t name_of(const uint16_t* words, int count, int w, int h) {
     return hash ? hash : 1;
 }
 
-static void give(const uint16_t* words, int width_words, int h, uint32_t place) {
+/* again: give it even when it was given before, for the pack can have been loaded again since (in-game menu). */
+static void give(const uint16_t* words, int width_words, int h, uint32_t place, int again) {
     const int w = psx_mod_read_byte(place + PLACE_SPRITE), kind = psx_mod_read_byte(place + PLACE_SPRITE + 1);
     const uint16_t clut = psx_mod_read_half(place + PLACE_SPRITE + 6);
     const uint32_t x = (clut & 63u) * 16, y = clut >> 6 & 511u;
@@ -50,16 +52,15 @@ static void give(const uint16_t* words, int width_words, int h, uint32_t place) 
     const uint32_t name = name_of(words, width_words * h, w, h);
     uint32_t at = name & (SEEN - 1), tries = 0;
     while (s_seen[at] && s_seen[at] != name && ++tries < SEEN) at = (at + 1) & (SEEN - 1);
-    if (s_seen[at] == name) { ++s_known; return; }
-    if (s_seen[at]) return;
+    const int known = s_seen[at] == name;
+    if (known && !again) { ++s_known; return; }
+    if (s_seen[at] && !known) return;
     static uint8_t rgba[16 * 16 * 128 * 4 * 4];
     if (!gta_hd_sprite(words, width_words, w, h, gpu_get_vram() + y * 1024 + x, rgba)) return;
     /* 0xFFFFFFFF: a picture of palette indices, good for every colour of the car. */
-    if (gpu_hd_textures_add_picture(words, width_words, h, 0xFFFFFFFFu, rgba, (uint32_t)width_words * 16, (uint32_t)h * 4)) {
-        s_seen[at] = name;
-        ++s_made;
-    } else
-        ++s_refused;
+    const int there = gpu_hd_textures_add_picture(words, width_words, h, 0xFFFFFFFFu, rgba, (uint32_t)width_words * 16, (uint32_t)h * 4);
+    s_seen[at] = name; /* a refused one too: it gets its next try from look_again */
+    if (!known) ++*(there ? &s_made : &s_refused);
 }
 
 static void before_upload(struct CPUState* cpu, uint32_t address) {
@@ -68,16 +69,18 @@ static void before_upload(struct CPUState* cpu, uint32_t address) {
     uint16_t words[WORDS_MOST];
     if (width_words < 1 || width_words > 16 || h < 1 || h > 127) return;
     for (int i = 0; i < width_words * h; ++i) words[i] = psx_mod_read_half(cpu->gpr[5] + (uint32_t)i * 2);
-    give(words, width_words, h, place);
+    give(words, width_words, h, place, 0);
 }
 
 static int in_ram(uint32_t address) { return address >= 0x80010000u && address < 0x80200000u && !(address & 3); }
 
-/* After a saved state is loaded, a damaged car is in video memory without having passed above: look twice a second. */
+/* After a saved state is loaded, a damaged car is in video memory without having passed above: look twice a second.
+ * One place at a time is given again in any case, about 1 ms. */
 static void look_again(void) {
     if (++s_frames % 25 || !psx_mod_game_started()) return;
     const uint32_t manager = psx_mod_read_word(MANAGER);
     if (!in_ram(manager) || !in_ram(manager + PLACES_AT + PLACES * 4)) return;
+    s_turn = (s_turn + 1) % PLACES;
     for (int i = 0; i < PLACES; ++i) {
         const uint32_t place = psx_mod_read_word(manager + PLACES_AT + (uint32_t)i * 4);
         if (!in_ram(place) || psx_mod_read_byte(place + PLACE_USED) != 1) continue;
@@ -91,7 +94,7 @@ static void look_again(void) {
         uint16_t words[WORDS_MOST];
         for (int r = 0; r < h; ++r)
             memcpy(words + r * width_words, gpu_get_vram() + (y + (uint32_t)r) * 1024 + x, (size_t)width_words * 2);
-        give(words, width_words, h, place);
+        give(words, width_words, h, place, i == (int)s_turn);
     }
 }
 
