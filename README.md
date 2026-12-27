@@ -205,6 +205,9 @@ default) or `200%`. The camera still rises when you drive fast, up to the game's
 
 ### Analog stick
 
+> **Known fault of 0.6.0 with this mod on:** the first menus can ignore the buttons for about a minute after the start,
+> and START may not pause the game in the city. If it happens to you, turn the mod off under **Mods**. 0.6.1 will correct it.
+
 **Grand Theft Auto Analog Stick** gives the left stick its own control. Choose one for walking and one for driving:
 
 - **Where the stick points** (the default): push the stick towards a point of the screen. On foot you
