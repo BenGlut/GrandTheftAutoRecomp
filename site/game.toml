@@ -188,8 +188,8 @@ area = "Radio and sound effects"
 state = "Works"
 
 [[status]]
-area = "Speed, during 30 minutes in Liberty City"
-state = "Full speed (50 Hz PAL); the city draws about 17 new pictures a second, as on the PlayStation, or 50 with the mod"
+area = "Speed, driving in the first level of each city, on a Mac with an M1"
+state = "The pace of a PAL console (49.7 to 49.8 Hz); the city draws about 17 new pictures a second, as on the PlayStation, or 50 with the mod"
 
 [[status]]
 area = "Memory card: save and load"

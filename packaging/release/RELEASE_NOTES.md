@@ -4,14 +4,14 @@ Grand Theft Auto Recompiled: a self-compile kit for macOS (Apple Silicon), Windo
 
 ## New in 0.6.1
 
-**Damaged cars are in HD too.** Until now, a car lost its HD picture at the first dent or open door. The game puts these pictures together while you play; the HD switch now makes them at that moment.
+**Damaged cars are in HD too.** Until now, a car lost its HD picture at the first dent or open door.
 
 - The legal text at the start and the empty boxes of the "load game" page are in HD as well.
 - The HD pack is made again once, about a minute, when you open the launcher with HD textures on.
-- Less memory: 777 MB instead of 1,046 MB after 18 minutes on the same drive.
+- **Less memory:** about 360 MB, level, over ten minutes of driving (Mac mini). With the engine's diagnostic recorders, which older versions carried: up to 843 MB, and growing.
 - **Playable Replays** is now off by default (Mods). Files already in `saves/replays` can be deleted.
 
-**Known limits.** Memory still grows by about 240 MB for each hour of play, as in older versions: restart the game after a very long session. In the French menus, a few tiny draws keep their original picture.
+**Known limit.** In the French menus, a few tiny draws keep their original picture.
 
 ## Coming from an older version
 
@@ -23,6 +23,6 @@ CMake, Ninja, a C/C++ compiler and **Python 3.11 or newer** (macOS: `brew instal
 
 ## What is tested
 
-- **macOS (Apple Silicon):** TO CHECK
+- **macOS (M1):** installed like a new player; HD switch, Cancel, 0.6.0 pack, Play. Driving in the first level of each city, HD on, 4x: 49.7 Hz or more (a PAL console: 49.75), no sound gap.
 - **Windows and Linux: built, not played yet.** Reports welcome.
 - Not tested yet: later missions, cut-scenes, a real controller.

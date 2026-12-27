@@ -11,9 +11,10 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
   (`tools/test_hd_sprite.py` compares the two, byte by byte).
 - HD textures: the legal text of the start and the empty boxes of the "load game" page are in the pack.
 
-### Known limits
-
-- Memory grows by about 4 MB for each minute of the game, as in 0.6.0 (same drive, player builds). The cause is not known yet.
+- Memory: the player's program no longer carries the engine's diagnostic recorders (`PSX_BUILD_MODE=release` in `CMakeLists.txt`).
+  Two drives of ten minutes on a Mac mini: 358 and 396 MB at the start, 360 and 361 MB at the end, level from the fourth minute. The same
+  source with the recorders: about 740 MB at the start, 843 MB at the end and still growing (561 MB in the other drive, after a sudden fall
+  that macOS probably made).
 
 ### Changed
 
