@@ -2,6 +2,19 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.6.1 - not published yet
+
+### Fixed
+
+- HD textures: a damaged car, and a car with an open door, keep their HD picture. The game puts these pictures together while it
+  runs, so no pack made ahead can hold them: `mods/plugins/gta_hd_cars.c` makes them at that moment, with the method of the pack tool
+  (`tools/test_hd_sprite.py` compares the two, byte by byte).
+- HD textures: the legal text of the start and the empty boxes of the "load game" page are in the pack.
+
+### Changed
+
+- The HD pack is made again once, about a minute, at the first start with HD textures on.
+
 ## 0.6.0 - 2026-12-26
 
 ### Added
