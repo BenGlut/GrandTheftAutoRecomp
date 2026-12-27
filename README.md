@@ -35,6 +35,8 @@
 
 **Languages in the game:** 🇬🇧 English · 🇫🇷 French · 🇩🇪 German · 🇮🇹 Italian
 
+**The disc you need:** `Grand Theft Auto (Europe) (En,Fr,De,It) (EDC)`, reference SLES-00032. The reference is printed on the disc and on its box.
+
 </div>
 
 <p align="center">
