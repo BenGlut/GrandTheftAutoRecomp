@@ -33,6 +33,8 @@
 |:---:|:---:|:---:|:---:|:---:|
 | **16:9** | **Higher camera** | **Analog stick** | **Fast loading** | **HD textures** |
 
+**Languages in the game:** 🇬🇧 English · 🇫🇷 French · 🇩🇪 German · 🇮🇹 Italian
+
 </div>
 
 <p align="center">
