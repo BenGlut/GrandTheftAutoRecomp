@@ -10,10 +10,12 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
   game still started and nothing said it. Saves, settings, mods and the HD pack stay.
 - Setup on macOS with a Python from python.org: this Python has no root certificates, so a download failed, only a log said it, and a part
   of the game's code ran interpreted, slower. The engine now finds the system's certificates.
+- HD textures: every drawing of the French menus has its HD picture (a few tiny ones kept the original). They cross two uploads of one texture
+  page, and the engine now puts the two pictures together. Counted on the menus, load game, credits page and player: all of them.
 
 ### Changed
 
-- Newer framework, the same branch: see `framework_pins.txt`. A drawing that crosses several uploads of one texture page can have its HD picture.
+- Newer framework, the same branch: see `framework_pins.txt`.
 
 ## 0.6.1 - 2026-12-27
 
