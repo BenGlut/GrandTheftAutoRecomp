@@ -25,7 +25,7 @@
   <img src="docs/readme/hero.webp" alt="A drive through Liberty City. A line moves across the picture: original textures on its left, HD textures on its right" width="880">
 </p>
 
-<p align="center"><sub>Recorded from this port, widescreen mod on. Left of the line: the original textures. Right: the HD textures, made from your own disc.</sub></p>
+<p align="center"><sub>Recorded from this port at 50 pictures a second, widescreen and 50 pictures mods on. Left of the line: the original textures. Right: <b>DualPass HD</b>, made from your own disc.</sub></p>
 
 <div align="center">
 
@@ -62,7 +62,7 @@
 - [Play in four steps](#play-in-four-steps)
 - [Screenshots](#screenshots)
 - [Controls](#controls)
-- [Mods](#mods): widescreen, camera distance, analog stick, fast loading, HD textures
+- [Mods](#mods): widescreen, camera distance, analog stick, fast loading, 50 pictures a second, HD textures
 - [Troubleshooting](#troubleshooting)
 - [Status](#status) and [roadmap](ROADMAP.md)
 - For developers: [building from source](#building-from-source), [how it works](#how-it-works),
@@ -238,7 +238,7 @@ art, not new art. The pack cannot be downloaded, because it is made from the gam
 
 <p align="center">
   <img src="docs/screenshots/hd-textures.jpg" alt="The same street in Vice City: original textures on the left, HD textures on the right" width="860">
-  <br><i>Original textures on the left, HD textures on the right (both at 4x resolution).</i>
+  <br><i>Original textures on the left, HD textures on the right (the same moment, both at 6x resolution).</i>
 </p>
 
 1. In the launcher's **Mods** page, turn on **HD textures (from your disc)**. The pack is made at once, with a progress

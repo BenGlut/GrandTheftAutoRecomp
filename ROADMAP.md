@@ -30,6 +30,9 @@ are in [NOTES.md](NOTES.md).
   Since v0.5.0 a switch in the launcher runs it. Menus, map, loading and the first level of the three cities, on foot
   (2026-12-24).
 
+- 50 pictures a second (`gta.smooth`, off by default, in the v0.6.0 kits): 50 new pictures a second in the city; with
+  the mod off, the same pictures and sound as v0.5.0 on a recorded drive (2026-12-26).
+
 ## Not tested yet
 
 - Completing missions, the second level of each city, cut-scenes (`CUT0..5.STR`) and credits.
@@ -43,7 +46,7 @@ are in [NOTES.md](NOTES.md).
   To report upstream.
 
 - HD textures, when building from source: a thin line can show beside some cars; see NOTES. Fixed by
-  [psxrecomp #1183](https://github.com/RetroPortingToolKit/psxrecomp/pull/1183) (open), tested here.
+  [psxrecomp #1183](https://github.com/RetroPortingToolKit/psxrecomp/pull/1183) (merged on 2026-12-25).
 
 - On the Load / Save Game screens, "No Memory Card present" shows for a moment while the cards are
   read (about 15 seconds), then both cards appear and work. Not known if the console does the same.

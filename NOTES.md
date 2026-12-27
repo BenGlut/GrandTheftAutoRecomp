@@ -103,6 +103,13 @@ Work-folder tools (`~/Documents/GTARecomp/tools`): `run_game.sh`, `dbg.py`, `pre
   To report upstream (debug tooling, not a game problem).
 - Pad words (active low): Cross 0xBFFF, Square 0x7FFF, Triangle 0xEFFF, Circle 0xDFFF,
   Start 0xFFF7, Up 0xFFEF, Down 0xFFBF, Left 0xFF7F, Right 0xFFDF.
+- During the first game after a build the engine compiles two overlays (0x00002000 and 0x0011E000) into
+  `build-release/cache`. Before and after that, a few sound effects differ slightly on the same recorded
+  drive (35 dB under the whole; the pictures are the same). It is the same in 0.5.0 and 0.6.0. Compare two
+  builds in the same state: both before their first game, or both after it.
+- Asking the debug server for a value every few ms misses changes: it counted 47 new pictures a second where
+  there were 50. Count with the write trace (`wtrace_add`, `wtrace_dump`) on the word of the last flip,
+  0x8003C55C.
 
 ## Boot path (verified 2026-12-20)
 
