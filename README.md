@@ -248,7 +248,8 @@ art, not new art. The pack cannot be downloaded, because it is made from the gam
    difference is hard to see. The renderer must be OpenGL (the default).
 3. Press Play.
 
-A pack made with version 0.4.0 or 0.4.1 is used as it is. The pack is in `build-release/mods/texture-packs/SLES-00032`; a
+A pack made with a version before 0.6.1 is made again once. Damaged cars and open doors are not in the pack: the game
+puts these pictures together while it runs, and this switch makes them in HD at that moment. The pack is in `build-release/mods/texture-packs/SLES-00032`; a
 pack made by another tool in that folder is never touched. The switch uses the Python that built the game.
 If you turn on the framework's own **HD Texture Packs** switch as well, the folder chosen there is used instead.
 
