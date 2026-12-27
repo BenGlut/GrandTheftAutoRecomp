@@ -11,6 +11,10 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
   (`tools/test_hd_sprite.py` compares the two, byte by byte).
 - HD textures: the legal text of the start and the empty boxes of the "load game" page are in the pack.
 
+### Known limits
+
+- Memory grows by about 4 MB for each minute of the game, as in 0.6.0 (same drive, player builds). The cause is not known yet.
+
 ### Changed
 
 - The HD pack is made again once, about a minute, when the launcher opens with HD textures on.
