@@ -2,6 +2,19 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.6.2 - unreleased
+
+### Fixed
+
+- Updating: a new version unzipped over an older folder now says so and asks for Generate & rebuild (`codegen_setup.c`). Before, the old
+  game still started and nothing said it. Saves, settings, mods and the HD pack stay.
+- Setup on macOS with a Python from python.org: this Python has no root certificates, so a download failed, only a log said it, and a part
+  of the game's code ran interpreted, slower. The engine now finds the system's certificates.
+
+### Changed
+
+- Newer framework, the same branch: see `framework_pins.txt`. A drawing that crosses several uploads of one texture page can have its HD picture.
+
 ## 0.6.1 - 2026-12-27
 
 ### Fixed
