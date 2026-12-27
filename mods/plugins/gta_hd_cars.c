@@ -20,6 +20,7 @@ enum {
     PLACES_AT = 0x1338,
     PLACES = 22,
     PLACE_SPRITE = 0x14,         /* width, height, u, v (bytes), texture page, palette (halves) */
+    HEIGHT = 0x7F,               /* of the height byte; bit 7: a narrow vehicle, drawn at twice its size (0x800E8954) */
     PLACE_USED = 0x1C,           /* 1 while a car has the place */
     PLACE_RECT = 0x20,           /* pointer to the record that knows where the place is in video memory */
     WORDS_MOST = 16 * 128,
@@ -28,12 +29,12 @@ enum {
 };
 
 static uint32_t s_seen[SEEN];
-static uint32_t s_made, s_known, s_refused, s_frames, s_turn;
+static uint32_t s_made, s_known, s_refused, s_frames, s_turn, s_doubled, s_other;
 
 /* The engine forgets the added pictures when a pack is loaded: called by gta_hd_textures.cpp. */
 void gta_hd_cars_reset(void) {
     memset(s_seen, 0, sizeof s_seen);
-    s_made = s_known = s_refused = 0;
+    s_made = s_known = s_refused = s_doubled = s_other = 0;
 }
 
 /* FNV-1a, only to know a picture again. */
@@ -48,7 +49,7 @@ static void give(const uint16_t* words, int width_words, int h, uint32_t place, 
     const int w = psx_mod_read_byte(place + PLACE_SPRITE), kind = psx_mod_read_byte(place + PLACE_SPRITE + 1);
     const uint16_t clut = psx_mod_read_half(place + PLACE_SPRITE + 6);
     const uint32_t x = (clut & 63u) * 16, y = clut >> 6 & 511u;
-    if (kind != h || w > width_words * 4 || w <= (width_words - 1) * 4) return; /* bit 7: a sprite of another kind */
+    if ((kind & HEIGHT) != h || w > width_words * 4 || w <= (width_words - 1) * 4) { ++s_other; return; } /* not the sprite of this place */
     const uint32_t name = name_of(words, width_words * h, w, h);
     uint32_t at = name & (SEEN - 1), tries = 0;
     while (s_seen[at] && s_seen[at] != name && ++tries < SEEN) at = (at + 1) & (SEEN - 1);
@@ -60,7 +61,7 @@ static void give(const uint16_t* words, int width_words, int h, uint32_t place, 
     /* 0xFFFFFFFF: a picture of palette indices, good for every colour of the car. */
     const int there = gpu_hd_textures_add_picture(words, width_words, h, 0xFFFFFFFFu, rgba, (uint32_t)width_words * 16, (uint32_t)h * 4);
     s_seen[at] = name; /* a refused one too: it gets its next try from look_again */
-    if (!known) ++*(there ? &s_made : &s_refused);
+    if (!known) { ++*(there ? &s_made : &s_refused); s_doubled += there && kind > HEIGHT; }
 }
 
 static void before_upload(struct CPUState* cpu, uint32_t address) {
@@ -86,7 +87,7 @@ static void look_again(void) {
         if (!in_ram(place) || psx_mod_read_byte(place + PLACE_USED) != 1) continue;
         const uint32_t rect = psx_mod_read_word(place + PLACE_RECT);
         if (!in_ram(rect)) continue;
-        const int w = psx_mod_read_byte(place + PLACE_SPRITE), h = psx_mod_read_byte(place + PLACE_SPRITE + 1);
+        const int w = psx_mod_read_byte(place + PLACE_SPRITE), h = psx_mod_read_byte(place + PLACE_SPRITE + 1) & HEIGHT;
         const uint32_t x = (uint32_t)psx_mod_read_half(rect + 0x18) + psx_mod_read_half(rect + 0x3C);
         const uint32_t y = (uint32_t)psx_mod_read_half(rect + 0x1A) + psx_mod_read_half(rect + 0x3E);
         const int width_words = (w + 3) / 4;
@@ -100,7 +101,8 @@ static void look_again(void) {
 
 static int stats(const char* args, char* reply, int cap) {
     (void)args;
-    return snprintf(reply, (size_t)cap, "{\"made\":%u,\"known\":%u,\"refused\":%u}", s_made, s_known, s_refused) > 0;
+    return snprintf(reply, (size_t)cap, "{\"made\":%u,\"known\":%u,\"refused\":%u,\"doubled\":%u,\"other\":%u}", s_made, s_known, s_refused,
+                    s_doubled, s_other) > 0;
 }
 
 PSX_MOD_CONSTRUCTOR(gta_hd_cars_register) {
