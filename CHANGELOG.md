@@ -7,7 +7,8 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 ### Fixed
 
 - Updating: a new version unzipped over an older folder now says so and asks for Generate & rebuild (`codegen_setup.c`). Before, the old
-  game still started and nothing said it. Saves, settings, mods and the HD pack stay.
+  game still started and nothing said it. Saves, settings, mods and the HD pack stay. The update compiles everything again, whatever the
+  dates of the files are.
 - Setup on macOS with a Python from python.org: this Python has no root certificates, so a download failed, only a log said it, and a part
   of the game's code ran interpreted, slower. The engine now finds the system's certificates.
 - HD textures: every drawing of the French menus has its HD picture (a few tiny ones kept the original). They cross two uploads of one texture
