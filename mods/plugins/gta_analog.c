@@ -11,8 +11,8 @@
  *   held for a share of the game frames. On foot, up walks and down backs up.
  *
  * Accelerating, braking and everything else stay on their buttons. Only the pad
- * is changed, never the game's state. Menus, the map and the pause menu keep
- * the framework's stock stick handling.
+ * is changed, never the game's state. In menus, on the map and in the pause menu
+ * the stick is the direction buttons.
  *
  * Headings run 0..1023; heading a moves along (sin a, cos a) with x to the
  * right and y down the screen, and "left" increases it. */
@@ -121,12 +121,29 @@ static int foot_turn(int32_t error)
     return error > 8 ? 1 : error < -8 ? -1 : 0;
 }
 
+/* Outside the city: the player's own buttons, always as a digital pad. The
+ * launcher saves its pads as "analog", and the game does not read the buttons of
+ * a pad that shows itself as analog, so passing the stock pad through left every
+ * menu without an answer. A stock digital pad already has the stick folded in. */
+static int menu_pad(const PSXModPadFrame* in, PSXModPadOutput* out)
+{
+    if (out->type != PSX_MOD_PAD_DIGITAL) {
+        if (in->ly < 64u) out->buttons &= ~0x0010u;     /* up */
+        if (in->lx > 192u) out->buttons &= ~0x0020u;    /* right */
+        if (in->ly > 192u) out->buttons &= ~0x0040u;    /* down */
+        if (in->lx < 64u) out->buttons &= ~0x0080u;     /* left */
+    }
+    out->lx = out->ly = out->rx = out->ry = 0x80;
+    out->type = PSX_MOD_PAD_DIGITAL;
+    return 1;
+}
+
 static int transform(const PSXModPadFrame* in, PSXModPadOutput* out)
 {
     const float x = ((float)in->lx - 128.0f) / 127.0f;
     const float y = ((float)in->ly - 128.0f) / 127.0f;
     const float size = sqrtf(x * x + y * y);
-    if (!s_seen || s_vblanks - s_target_vblank > IN_GAME_VBLANKS) return 0;
+    if (!s_seen || s_vblanks - s_target_vblank > IN_GAME_VBLANKS) return menu_pad(in, out);
 
     if (s_turn_frame != s_frames) {
         s_held = s_frames - s_turn_frame == 1u ? s_turn : 0;
