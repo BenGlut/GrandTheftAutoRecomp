@@ -200,9 +200,6 @@ area = "A real controller with the Analog Stick mod"
 state = "Not tested yet"
 
 [[known_issues]]
-text = "With the Analog Stick mod on, the first menus can ignore the buttons for about a minute after the start, and START may not pause the game in the city. Until the next version, turn this mod off under Mods if it happens to you. The mod is off by default."
-
-[[known_issues]]
 text = "The installed game takes about 1.4 GB, because the setup keeps a copy of your disc image."
 
 [[known_issues]]

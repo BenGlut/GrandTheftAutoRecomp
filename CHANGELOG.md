@@ -6,15 +6,19 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 
 ### Fixed
 
+- Analog Stick mod (off by default): the menus answer from the start, and START pauses the game in the city. Since 0.3.0, with this mod on
+  and the launcher's usual settings, the menus ignored the buttons for about the first minute: the mod let an analog pad through where
+  the game reads only a digital one (`mods/plugins/gta_analog.c`). Measured in 0.6.0; the older versions carry the same code.
 - HD textures: a damaged car, and a car with an open door, keep their HD picture. The game puts these pictures together while it
   runs, so no pack made ahead can hold them: `mods/plugins/gta_hd_cars.c` makes them at that moment, with the method of the pack tool
   (`tools/test_hd_sprite.py` compares the two, byte by byte).
 - HD textures: the legal text of the start and the empty boxes of the "load game" page are in the pack.
-
 - Memory: the player's program no longer carries the engine's diagnostic recorders (`PSX_BUILD_MODE=release` in `CMakeLists.txt`).
   Two drives of ten minutes on a Mac mini: 358 and 396 MB at the start, 360 and 361 MB at the end, level from the fourth minute. The same
   source with the recorders: about 740 MB at the start, 843 MB at the end and still growing (561 MB in the other drive, after a sudden fall
   that macOS probably made).
+- Speed: without these recorders the game keeps its pace with every mod on. Fifteen seconds of driving in Liberty City on an M1 MacBook, HD
+  textures at 4x: 49.7 to 49.8 Hz and no sound gap (four runs); the same source with the recorders: 30.5 and 33.5 Hz, 17 to 20 gaps.
 
 ### Changed
 
