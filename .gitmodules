@@ -1,7 +1,7 @@
 [submodule "psxrecomp"]
 	path = psxrecomp
 	url = https://github.com/BenGlut/psxrecomp.git
-	branch = grand-theft-auto-kit
+	branch = kit-common-next
 [submodule "recomp-ui"]
 	path = recomp-ui
-	url = https://github.com/RetroPortingToolKit/recomp-ui.git
+	url = https://github.com/BenGlut/recomp-ui.git

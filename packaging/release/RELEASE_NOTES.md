@@ -2,22 +2,18 @@ Grand Theft Auto Recompiled: a self-compile kit for macOS (Apple Silicon), Windo
 
 **No game code, no disc.** On first start, choose your own Grand Theft Auto PAL disc (SLES-00032, CUE/BIN with its eleven tracks). The kit builds the game on your machine.
 
-## New in 0.6.0
+## New in 0.6.1
 
-**50 pictures a second, a mod that is off by default.** On the PlayStation the city shows about 17 new pictures a second. Turn on **50 pictures a second** in **Mods** and the game draws two more between them: everything moves in smaller steps, at the same game speed.
+**HD textures: damaged cars are in HD too.** Until now, a car lost its HD picture at the first dent or open door. The game puts these pictures together while you play, so the HD switch now makes them at that moment.
 
-- It works in the city. Menus, the map and the movies do not change.
-- It needs a faster computer: about half as much processor again (measured on an Apple M1).
-- If the game slows down, turn **VSync** off in the video settings.
-
-Nothing else has changed.
+- The legal text at the start and the empty boxes of the "load game" page are in HD as well.
+- The HD pack is made again once, about a minute, the first time you open the launcher with HD textures on. A pack copied from an older version is replaced the same way.
+- **Playable Replays** is now off by default (Mods). Files already in `saves/replays` can be deleted.
+- Known limit: in the French menus, a few draws keep their original picture.
 
 ## Coming from an older version
 
-Unzip 0.6.0 into a new folder, do the first start again with your disc, start the game once and quit. Then copy from the old folder:
-
-- `card1.mcd` and `card2.mcd`, over the new ones. They are in `saves`, or in `build-release/saves` if you changed settings in the setup window;
-- your HD pack, `build-release/mods/texture-packs`, to the same place.
+Unzip 0.6.1 into a new folder, do the first start again with your disc, start the game once and quit. Then copy `card1.mcd` and `card2.mcd` from the old folder over the new ones. They are in `saves`, or in `build-release/saves` if you changed settings in the setup window.
 
 Keep the old folder until you see your saves in the new game.
 

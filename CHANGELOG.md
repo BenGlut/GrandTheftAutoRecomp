@@ -2,7 +2,7 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
-## 0.6.1 - not published yet
+## 0.6.1 - 2026-12-27
 
 ### Fixed
 
@@ -13,7 +13,9 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 
 ### Changed
 
-- The HD pack is made again once, about a minute, at the first start with HD textures on.
+- The HD pack is made again once, about a minute, when the launcher opens with HD textures on.
+- The framework's Playable Replays are off by default (Mods). Files already in `saves/replays` can be deleted.
+- Newer framework: the engine branch our games share (`kit-common`), see `framework_pins.txt`.
 
 ## 0.6.0 - 2026-12-26
 

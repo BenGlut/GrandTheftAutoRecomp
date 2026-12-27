@@ -404,14 +404,15 @@ runtime treats `GTA.EXE` as loaded code.
 | [psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp) | upstream `master` (see [framework_pins.txt](framework_pins.txt)) |
 | [recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui) | upstream `master` |
 
-`main` runs on plain upstream psxrecomp. The release kits add one correction for HD textures, proposed upstream as
-[psxrecomp #1183](https://github.com/RetroPortingToolKit/psxrecomp/pull/1183).
+`main` runs on plain upstream psxrecomp, which has our correction for HD textures since
+[psxrecomp #1183](https://github.com/RetroPortingToolKit/psxrecomp/pull/1183). HD pictures of damaged cars are in the release kits only: they need
+one more function of the engine.
 
 **Release kits** are built from the [`release`](https://github.com/BenGlut/GrandTheftAutoRecomp/tree/release) branch,
 whose submodule points to
-[BenGlut/psxrecomp, branch `grand-theft-auto-kit`](https://github.com/BenGlut/psxrecomp/tree/grand-theft-auto-kit).
+[BenGlut/psxrecomp, branch `kit-common-next`](https://github.com/BenGlut/psxrecomp/tree/kit-common-next), the engine our games share.
 Upstream psxrecomp retired self-compile kits on 2026-12-05 (players now get a compiled game,
-which would ship game code), so the kits use the last framework that still builds them, shared
+which would ship game code), so this branch keeps the part that builds them. It is shared
 with [Micro Machines V3 Recompiled](https://github.com/BenGlut/MicroMachinesV3Recomp).
 
 ## Repository layout
