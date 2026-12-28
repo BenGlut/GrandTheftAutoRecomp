@@ -125,10 +125,15 @@ brew install cmake ninja python
    goes straight to the launcher.
 
 Your saves are the memory cards `card1.mcd` and `card2.mcd`, inside the folder you unzipped: in **`saves`**,
-or in **`build-release/saves`** if you changed settings in the setup window. For a new version, unzip it into a new
-folder, run the setup again with your disc, start the game once and quit. Then copy your two old card files over the
-new ones, in the folder where the new version made them. Keep the old folder until you have seen your saves in the
-new version.
+or in **`build-release/saves`** if you changed settings in the setup window.
+
+**A new version:** from 0.6.1 on, close the game and unzip the new version over your folder. Start `Grand_Theft_Auto`: it says
+which version the folder holds. Click **Generate & rebuild…**; saves, settings, mods and the HD pack stay. This was tried on macOS,
+not yet on Windows or Linux.
+
+Coming from a version before 0.6.1, or if you moved the folder after the installation: unzip into a new folder, run the setup with
+your disc, start the game once and quit. Then copy your two old card files over the new ones, in the folder where the new version
+made them. Keep the old folder until you have seen your saves in the new version.
 
 > [!TIP]
 > **macOS says the app "cannot be opened" or "is damaged"?** The download is not signed by
@@ -319,7 +324,7 @@ Tested on macOS 26 (Apple Silicon), OpenGL renderer:
 | Attract-mode demos | Work |
 | Liberty City, mission 1: walking, entering a car, driving, traffic, pedestrians | Works |
 | Radio (CD audio) and sound effects | Work, no audio underruns |
-| Speed | The pace of a PAL console (49.7 to 49.8 Hz), no sound gap: measured over 15 seconds of driving in the first level of each of the three cities, HD textures on, 4x, on a MacBook with an M1. The city draws about 17 new pictures a second, as on the PlayStation, or 50 with the [50 pictures a second](#50-pictures-a-second) mod. The whole game is compiled ahead of time |
+| Speed | The pace of a PAL console (49.7 to 49.8 Hz), no sound gap: measured over a minute of driving in the first level of each of the three cities, HD textures on, 4x, on a MacBook with an M1. The city draws about 17 new pictures a second, as on the PlayStation, or 50 with the [50 pictures a second](#50-pictures-a-second) mod. The whole game is compiled ahead of time |
 | Vice City and San Andreas, first level of each: walking, taking a car, driving | Works |
 | Memory card: save, quit, restart, load (name and scores come back) | Works |
 | English, French, German, Italian: menus and first mission text | Work |
