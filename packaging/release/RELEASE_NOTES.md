@@ -4,15 +4,15 @@ Grand Theft Auto Recompiled: a self-compile kit for macOS (Apple Silicon), Windo
 
 ## New in 0.6.2
 
-- **Updating is simpler.** Unzip over your old folder and start the game: it asks for **Generate & rebuild**. Before, the old game started again without a word.
+- **Updating is simpler.** Unzip over your old folder and start the game: it asks for **Generate & rebuild**. Before, the old game started without a word.
 - **HD textures:** the French menus are now wholly in HD. A few tiny pictures had kept the original.
 - **Setup on macOS with the Python from python.org:** a download could fail without a message, and part of the game ran slower. Corrected.
 
 ## Coming from an older version
 
-**From 0.6.1:** close the game and unzip 0.6.2 over your folder. Start `Grand_Theft_Auto`, click **Generate & rebuild** and wait. Saves, settings, mods and the HD pack stay. If you moved the folder after the installation, unzip into a new one instead.
+**From 0.6.1:** close the game and unzip 0.6.2 over your folder. Start `Grand_Theft_Auto`, click **Generate & rebuild** and wait: the whole game is compiled again (two to three minutes on a Mac mini). Saves, settings, mods and the HD pack stay. If you moved the folder after the installation, unzip into a new one instead.
 
-**From an older version, or into a new folder:** do the first start with your disc, run the game once and quit. Then copy `card1.mcd` and `card2.mcd` from the old folder over the new ones. They are in `saves`, or in `build-release/saves` if you changed settings in the setup window. Keep the old folder until you see your saves.
+**From an older version, or into a new folder:** start it with your disc, run the game once and quit. Then copy `card1.mcd` and `card2.mcd` from the old folder over the new ones. They are in `saves`, or in `build-release/saves` if you changed settings in the setup window.
 
 ## What you need
 

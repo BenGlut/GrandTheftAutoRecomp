@@ -128,8 +128,8 @@ Your saves are the memory cards `card1.mcd` and `card2.mcd`, inside the folder y
 or in **`build-release/saves`** if you changed settings in the setup window.
 
 **A new version:** from 0.6.1 on, close the game and unzip the new version over your folder. Start `Grand_Theft_Auto`: it says
-which version the folder holds. Click **Generate & rebuild…**; saves, settings, mods and the HD pack stay. This was tried on macOS,
-not yet on Windows or Linux.
+which version the folder holds. Click **Generate & rebuild…**: the whole game is compiled again (two to three minutes on a Mac mini).
+Saves, settings, mods and the HD pack stay. This was tried on macOS, not yet on Windows or Linux.
 
 Coming from a version before 0.6.1, or if you moved the folder after the installation: unzip into a new folder, run the setup with
 your disc, start the game once and quit. Then copy your two old card files over the new ones, in the folder where the new version
