@@ -402,11 +402,6 @@ def first_pass(a):
     return [bytes(part[r * w * SCALE:(r + 1) * w * SCALE]) for r in range(h * SCALE)]
 
 
-def plain(a):
-    """dualpass.py asks every drawing for its pass 1: it gets ours."""
-    return d.Kept(a, first_pass(a))
-
-
 def distance(a, rows):
     """how far a picture x4 is from the drawing, once brought back to its size: the mean difference of its dots"""
     w, h, colours = a.w, a.h, a.pal
@@ -512,8 +507,7 @@ def read(source, only, say):
     return arts, sheets
 
 
-d.plain = plain
-TOOL = d.Tool('Grand Theft Auto', 'gta_hdpack.py', VERSION, PACK_DIR, read, __doc__, blend=keep_first,
+TOOL = d.Tool('Grand Theft Auto', 'gta_hdpack.py', VERSION, PACK_DIR, read, __doc__, blend=keep_first, first=first_pass,
               only=('--only', 'archives to read, for tests: NYC,GAMEFONT'))
 TOOL.ours = r'[0-9a-f]{8}-([0-9a-f]{8}|index|0)\.png'
 

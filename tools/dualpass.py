@@ -12,7 +12,7 @@ only reads its disc, and says what it found:
 Pass 2 runs on Vulkan (or Metal). On Windows with an NVIDIA card it can also run on DirectML: dualpass_dml.py, by levraigreg's way; see directml().
 
 Correct a fault HERE, never in a copy: every game takes this file and dualpass_dml.py from the framework."""
-import argparse, collections, itertools, math, os, re, struct, zlib, hashlib, multiprocessing, platform, shutil, subprocess, sys, tempfile, threading, time, zipfile
+import argparse, collections, functools, itertools, math, os, re, struct, zlib, hashlib, multiprocessing, platform, shutil, subprocess, sys, tempfile, threading, time, zipfile
 
 def png(path, w, h, rgba):
     raw = b''.join(b'\0' + rgba[y * w * 4:(y + 1) * w * 4] for y in range(h))
@@ -418,14 +418,15 @@ class Tool:
       away = {mode: bytes}: see other_kind(); optional,
       finish = a function(path) called on each picture of this sheet once it is written, in the worker that wrote it: a smaller file, for one.
         Defined at the top of a module; optional)}
+    first: the game's own pass 1, a function(art) -> its picture x4 as rows of palette indices, used in place of plain(). Defined at the top of a module.
     only: (option, help) to make a part of the pack, for a test. blend(arts, hd, say, pool, p0, p1): last touch on the AI's pictures, in place.
     shades: 256 bytes, the levels that the AI's pictures keep: fewer take less memory in the game. few: fewer arts than this = not this game
     config: for an engine pack with one picture a texture (replacements/texupload-...): the text of its config.yaml. sheets is then a list of
       (file name, number of the art, palette or None for the art's own, see-through): several names may take one art, each with its palette (see texture() and holes())
     thin: pass 1 keeps the thin slanting lines that fade along their way, see thin(). It changes the pictures: look at them, then raise version"""
-    def __init__(self, name, file, version, images, read, doc='', only=None, blend=None, shades=None, few=1, config=None, thin=False):
+    def __init__(self, name, file, version, images, read, doc='', only=None, blend=None, shades=None, few=1, config=None, thin=False, first=None):
         self.name, self.file, self.version, self.images, self.read, self.doc, self.only, self.blend, self.shades, self.few = name, file, version, images, read, doc, only, blend, shades, few
-        self.short, self.config, self.thin = file.split('_')[0], config, thin
+        self.short, self.config, self.thin, self.first = file.split('_')[0], config, thin, first
         self.made, self.ours = ('Hashes.ini', r'[0-9a-f]{8}-([0-9a-f]{8}|index)\.png') if config is None else ('made.txt', r'texupload-.*\.png')
 
 def edge(a):
@@ -723,14 +724,17 @@ def dyed(rows, pal):
 def laid(index, rows): return [(k, rows[n]) for k, n in index[1].items()] + [(k, rows[n], 'over') for over in index[2:] for k, n in over.items()]
 def sheet_job(out, crc, s, mode, pal, put): return os.path.join(out, '%08x-%s.png' % (crc, '00000000' if mode == 2 else 'index' if pal is None else '%08x' % crc_words(pal))), s['w'], s['h'], s['data'], mode, pal, put, pal and s.get('away', {}).get(mode)
 
-def pack_1(arts, sheets, out, say, pool, p0, p1, last=True):
+def own_pass_1(first, a):
+    rows = first(a); return Kept(a, rows) if a.follow else rows
+
+def pack_1(arts, sheets, out, say, pool, p0, p1, last=True, first=None):
     """the index pictures, and one picture for each palette that no index picture serves -> the drawings, as rows of palette indices.
     One picture a texture: the pictures -> for each art, (its names, their alphas)"""
     if isinstance(sheets, list):
         names = [[] for _ in arts]
         for name, n, pal, semi in sheets: names[n].append((name, pal, semi))
         return list(zip(names, say.pool(pool.imap(texture_1, [(a, out, m) for a, m in zip(arts, names)]), len(arts), p0, p1, 'Pass 1: clean-up')))
-    rows = say.pool(pool.imap(plain, arts), len(arts), p0, p0 + (p1 - p0) * .8, 'Pass 1: clean-up'); jobs = []
+    rows = say.pool(pool.imap(functools.partial(own_pass_1, first) if first else plain, arts), len(arts), p0, p0 + (p1 - p0) * .8, 'Pass 1: clean-up'); jobs = []
     for crc, s in sheets.items():
         index = s.get('index'); finish = s.get('finish') if last else None       # pass 2 writes these pictures again
         if index: jobs.append((finish, sheet_job(out, crc, s, index[0], None, laid(index, rows))))
@@ -833,7 +837,7 @@ def build(tool, a, say, tmp, pool):
         for x in arts: x.thin = tool.thin
     except (OSError, ValueError, struct.error) as e: sys.exit(str(e))
     if len(arts) < tool.few and not a.only: sys.exit('only %d drawings found: is this %s (Europe)?' % (len(arts), tool.name))
-    rows = pack_1(arts, sheets, new, say, pool, .12, .4 if exe else .97, not exe)
+    rows = pack_1(arts, sheets, new, say, pool, .12, .4 if exe else .97, not exe, tool.first)
     if not exe: return 1, why, again
     n, bad, err, note = pack_2(tool, exe, arts, sheets, rows, new, say, tmp, pool, .4, .5, .75, a.gpu, way)
     if err:                                           # the pictures of pass 1 are the pack: give them their last step
