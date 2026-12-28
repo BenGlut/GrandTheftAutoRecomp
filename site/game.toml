@@ -38,12 +38,12 @@ linux = "built"
 
 [hd]
 method = "switch"
-switch = "HD textures (from your disc)"
-command = "python3 tools/gta_hdpack.py"
-ai_pass = false
-time = "about a minute"
-size = "about 9 MB"
-needs = ["OpenGL", "internal resolution 4x or more"]
+switch = "DualPass HD textures (from your disc)"
+command = "python3 tools/gta_hdpack.py --ai"
+ai_pass = true
+time = "1.5 to 2 minutes on a Mac mini (M6)"
+size = "about 11 MB"
+needs = ["OpenGL", "internal resolution 4x or more", "a graphics card with Vulkan or Metal for the second pass", "about 3 GB of free memory while the pack is made"]
 
 [[adds]]
 id = "widescreen"
@@ -67,7 +67,7 @@ text = "50 new pictures a second in the city instead of about 17"
 
 [[adds]]
 id = "hd"
-text = "HD textures made from your own disc"
+text = "DualPass HD textures made from your own disc"
 
 [[mods]]
 id = "gta.widescreen"
@@ -116,8 +116,8 @@ offline_only = false
 
 [[mods]]
 id = "gta.hd-textures"
-name = "HD textures (from your disc)"
-text = "Makes HD textures from your own disc, once, then uses them"
+name = "DualPass HD textures (from your disc)"
+text = "Makes HD textures from your own disc in two passes, a clean-up and then an AI, once, then uses them; roads and vehicles keep the first pass"
 since = "0.5.0"
 tested = "First level of the three cities, on macOS"
 experimental = false
@@ -180,7 +180,7 @@ area = "Menus and first mission text in English, French, German and Italian"
 state = "Works"
 
 [[status]]
-area = "HD textures, first level of the three cities"
+area = "DualPass HD textures, first level of the three cities, on macOS"
 state = "Works"
 
 [[status]]
@@ -201,6 +201,12 @@ state = "Not tested yet"
 
 [[known_issues]]
 text = "The installed game takes about 1.4 GB, because the setup keeps a copy of your disc image."
+
+[[known_issues]]
+text = "The AI pass of the HD textures needs a graphics card with Vulkan or Metal, and downloads the AI (about 50 MB) once; without them you get the first pass only."
+
+[[known_issues]]
+text = "Turning the AI off keeps an HD pack already made with both passes: delete its folder to make the first pass alone."
 
 [[known_issues]]
 text = "The controls above are layout One. The game has five; choose yours in its options."
