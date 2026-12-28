@@ -415,7 +415,9 @@ class Tool:
       put = {(mode, palette): {(x, y, w, h): number of the art}}, mode 0: 16 colours, 1: 256, 2: 16 bits a dot, palette None (see direct()),
       index = (mode, {place: number}): the picture that follows every palette, or None. A large drawing covers the small ones; a third value, {place: number}
         too, is laid over all of them (what one skin changes on a drawing that several share),
-      away = {mode: bytes}: see other_kind(); optional)}
+      away = {mode: bytes}: see other_kind(); optional,
+      finish = a function(path) called on each picture of this sheet once it is written, in the worker that wrote it: a smaller file, for one.
+        Defined at the top of a module; optional)}
     only: (option, help) to make a part of the pack, for a test. blend(arts, hd, say, pool, p0, p1): last touch on the AI's pictures, in place.
     shades: 256 bytes, the levels that the AI's pictures keep: fewer take less memory in the game. few: fewer arts than this = not this game
     config: for an engine pack with one picture a texture (replacements/texupload-...): the text of its config.yaml. sheets is then a list of
@@ -579,7 +581,10 @@ def read_page(job):
         w, h = (a.w + 2 * edge(a)) * 2, (a.h + 2 * edge(a)) * 2
         cut = lambda d, S, c, m: b''.join(d[((y * m + r) * S + x * m) * c:((y * m + r) * S + (x + w) * m) * c] for r in range(h * m))
         big, small = cut(b, W, c, 2), cut(sb, sw, sc, 1)
-        if c == 4: big = b''.join(big[i:i + 3] for i in range(0, len(big), 4))
+        if c == 4:                                                           # a slice for each colour: one object a dot held 300 MB for one large screen
+            o = bytearray(len(big) // 4 * 3)
+            for k in range(3): o[k::3] = big[k::4]
+            big = bytes(o)
         out.append((n, None if damaged([big[k::3] for k in range(3)], w * 2, (w, h, sc, small), 2 * edge(a)) else Kept(a, back(a, after((a, big)))) if a.follow else after((a, big))))
     return out
 
@@ -706,13 +711,19 @@ def write_sheet(job):
     if size == 1: v = bytearray(b'\0\0\0\xff' * len(b)); v[::4] = b; b = bytes(v)
     png(path, W, h * 4, b); return 1
 
+def finished(job):
+    """write_sheet, then the sheet's own last step on the file it wrote (a smaller picture, for one)"""
+    finish, sheet = job; made = write_sheet(sheet)
+    if finish: finish(sheet[0])
+    return made
+
 def dyed(rows, pal):
     if isinstance(rows, Kept): return rows         # its colours are given when the sheet is written
     tab = [c16(c) for c in pal]; return [b''.join([tab[v] for v in r]) for r in rows]
 def laid(index, rows): return [(k, rows[n]) for k, n in index[1].items()] + [(k, rows[n], 'over') for over in index[2:] for k, n in over.items()]
 def sheet_job(out, crc, s, mode, pal, put): return os.path.join(out, '%08x-%s.png' % (crc, '00000000' if mode == 2 else 'index' if pal is None else '%08x' % crc_words(pal))), s['w'], s['h'], s['data'], mode, pal, put, pal and s.get('away', {}).get(mode)
 
-def pack_1(arts, sheets, out, say, pool, p0, p1):
+def pack_1(arts, sheets, out, say, pool, p0, p1, last=True):
     """the index pictures, and one picture for each palette that no index picture serves -> the drawings, as rows of palette indices.
     One picture a texture: the pictures -> for each art, (its names, their alphas)"""
     if isinstance(sheets, list):
@@ -721,10 +732,10 @@ def pack_1(arts, sheets, out, say, pool, p0, p1):
         return list(zip(names, say.pool(pool.imap(texture_1, [(a, out, m) for a, m in zip(arts, names)]), len(arts), p0, p1, 'Pass 1: clean-up')))
     rows = say.pool(pool.imap(plain, arts), len(arts), p0, p0 + (p1 - p0) * .8, 'Pass 1: clean-up'); jobs = []
     for crc, s in sheets.items():
-        index = s.get('index')
-        if index: jobs.append(sheet_job(out, crc, s, index[0], None, laid(index, rows)))
-        jobs += [sheet_job(out, crc, s, m, pal, [(k, dyed(rows[n], pal or arts[n].pal)) for k, n in put.items()]) for (m, pal), put in s['put'].items() if not index or m != index[0]]
-    say.pool(pool.imap_unordered(write_sheet, jobs), len(jobs), p0 + (p1 - p0) * .8, p1, 'Pass 1: pictures'); return rows
+        index = s.get('index'); finish = s.get('finish') if last else None       # pass 2 writes these pictures again
+        if index: jobs.append((finish, sheet_job(out, crc, s, index[0], None, laid(index, rows))))
+        jobs += [(finish, sheet_job(out, crc, s, m, pal, [(k, dyed(rows[n], pal or arts[n].pal)) for k, n in put.items()])) for (m, pal), put in s['put'].items() if not index or m != index[0]]
+    say.pool(pool.imap_unordered(finished, jobs), len(jobs), p0 + (p1 - p0) * .8, p1, 'Pass 1: pictures'); return rows
 
 def whole(path):
     """a PNG that was written to its end"""
@@ -769,7 +780,6 @@ def pack_2(tool, exe, arts, sheets, rows, out, say, tmp, pool, p0, p1, p2, gpu=N
         if not why: break
         what.append((title, why)); print('pass 2 on %s: %s' % (title, why), file=sys.stderr, flush=True)
     else: shutil.rmtree(stay, ignore_errors=True); return 0, 0, '. '.join('%s: %s' % w for w in what) + ('' if way else '. Pass 2 needs a graphics card with Vulkan or Metal'), None
-    shutil.rmtree(stay, ignore_errors=True)
     if tool.blend: tool.blend(arts, hd, say, pool, p2 + (.95 - p2) * .6, p2 + (.95 - p2) * .7)
     note = '%s was used, because %s failed: %s' % (title, what[0][0], what[0][1]) if what else None
     if isinstance(sheets, list):
@@ -780,10 +790,10 @@ def pack_2(tool, exe, arts, sheets, rows, out, say, tmp, pool, p0, p1, p2, gpu=N
     def art(k, pal):
         if hd.get(k): return [r.translate(tool.shades) for r in hd[k]] if tool.shades else hd[k]
         return dyed(rows[k], pal or arts[k].pal)
-    jobs = (sheet_job(out, crc, s, m, pal, [(k, art(q, pal)) for k, q in put.items()]) for crc, s in sheets.items() for (m, pal), put in s['put'].items())
+    jobs = ((s.get('finish'), sheet_job(out, crc, s, m, pal, [(k, art(q, pal)) for k, q in put.items()])) for crc, s in sheets.items() for (m, pal), put in s['put'].items())
     again = [(crc, s) for crc, s in sheets.items() if s.get('index') and any(isinstance(rows[n], Kept) for places in s['index'][1:] for n in places.values())]   # their index picture is made from the AI's
-    jobs = itertools.chain(jobs, (sheet_job(out, crc, s, s['index'][0], None, laid(s['index'], rows)) for crc, s in again))
-    total = sum(len(s['put']) for s in sheets.values()) + len(again); say.pool(pool.imap_unordered(write_sheet, jobs), total, p2 + (.95 - p2) * .7, .98, 'Pass 2: pictures'); say.card = title
+    jobs = itertools.chain(jobs, ((s.get('finish'), sheet_job(out, crc, s, s['index'][0], None, laid(s['index'], rows))) for crc, s in again))
+    total = sum(len(s['put']) for s in sheets.values()) + len(again); say.pool(pool.imap_unordered(finished, jobs), total, p2 + (.95 - p2) * .7, .98, 'Pass 2: pictures'); say.card = title
     return total, bad, None, note
 
 def head(tool, out):
@@ -823,9 +833,12 @@ def build(tool, a, say, tmp, pool):
         for x in arts: x.thin = tool.thin
     except (OSError, ValueError, struct.error) as e: sys.exit(str(e))
     if len(arts) < tool.few and not a.only: sys.exit('only %d drawings found: is this %s (Europe)?' % (len(arts), tool.name))
-    rows = pack_1(arts, sheets, new, say, pool, .12, .4 if exe else .97)
+    rows = pack_1(arts, sheets, new, say, pool, .12, .4 if exe else .97, not exe)
     if not exe: return 1, why, again
     n, bad, err, note = pack_2(tool, exe, arts, sheets, rows, new, say, tmp, pool, .4, .5, .75, a.gpu, way)
+    if err:                                           # the pictures of pass 1 are the pack: give them their last step
+        if not isinstance(sheets, list):
+            for f in os.listdir(new): say.check(); finish = sheets[int(f[:8], 16)].get('finish'); finish and finish(os.path.join(new, f))
     if err: return 1, (dml.OFFER if dml and not way and dml.nvidia() else '') + err, False
     note = [note] if note else []
     if bad: note.append('%d of %d drawings came back damaged from the graphics card and keep pass 1' % (bad, len(arts)))
@@ -853,6 +866,7 @@ def main(tool):
             if os.path.isdir(out):                    # pictures that the player changed are kept aside
                 os.rename(out, os.path.join(tmp, 'old') if untouched(tool, a.out) else os.path.join(a.out, 'your-pictures-%d' % time.time()))
             os.rename(new, out); write_ini(tool, a.out, passes, why and passes < 2 and not again, a.gpu, say.card)
+            if passes == 2: shutil.rmtree(os.path.join(a.out, 'tools', 'unfinished'), ignore_errors=True)   # the AI's pages: kept until here, for a run that is stopped
     n = len(os.listdir(out)); text = '%d HD pictures, %s' % (n, 'pass 1 and pass 2 (AI)' + (' on ' + say.card if say.card else '') if passes == 2 else 'pass 1 only')
     if why: text += '. ' + why[:240]
     with open(os.path.join(a.out, 'status.txt'), 'w') as f: f.write(text + '\n')
