@@ -4,7 +4,7 @@ Grand Theft Auto Recompiled: a self-compile kit for macOS (Apple Silicon), Windo
 
 ## New in 0.6.2
 
-- **Updating is simpler.** unzip over your old folder and start the game: it asks for **Generate & rebuild**. Before, the old game started again without a word.
+- **Updating is simpler.** Unzip over your old folder and start the game: it asks for **Generate & rebuild**. Before, the old game started again without a word.
 - **HD textures:** the French menus are now wholly in HD. A few tiny pictures had kept the original.
 - **Setup on macOS with the Python from python.org:** a download could fail without a message, and part of the game ran slower. Corrected.
 
