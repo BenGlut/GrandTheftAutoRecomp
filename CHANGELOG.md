@@ -6,6 +6,10 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 
 ### Fixed
 
+- Setup refused one of the two European pressings ("disc digests not in prepare_disc.known_*" at Generate & rebuild): the disc whose
+  Redump name has no "(EDC)" is now accepted. Same program and same tracks as the other one (issue 1).
+- Newer framework: a short gap in the sound in a first play on macOS, a game folder moved or copied then built again, and saves deleted
+  when the CMake generator changed.
 - Updating: a new version unzipped over an older folder now says so and asks for Generate & rebuild (`codegen_setup.c`). Before, the old
   game still started and nothing said it. Saves, settings, mods and the HD pack stay. The update compiles everything again, whatever the
   dates of the files are.

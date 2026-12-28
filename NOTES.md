@@ -15,6 +15,9 @@ Redump-style multi-track BIN/CUE, 11 tracks:
 
 Track 01 digests (also in `game.toml [prepare_disc]`): MD5 `497b4a4ab1488456804ba6fdca91828e`,
 SHA-1 `1ed30c16b3278af68a0ebcc76abbafbf0b5b3761`, CRC32 `4bd3d587`.
+The other European pressing (no "(EDC)" in its Redump name, also accepted since 0.6.2): same size, same boot program and TOC
+fingerprint, MD5 `ec46c789e9db39d1b47f8e2633154a61`, SHA-1 `41eb01a659b69d806d9a592b35cf82a4e2907d44`, CRC32 `37532070`
+(from a user's report and a public catalog; we do not own that disc).
 Netplay disc fingerprint (11 tracks): `d4260c86…d80d5522` (full value in `game.toml`).
 
 ### File system (Track 01, sorted by LBA)

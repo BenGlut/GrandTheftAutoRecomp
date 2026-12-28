@@ -12,7 +12,8 @@ entry_pc = "0x801C29FC"
 text_size = "0x0004B000"
 stack_base = "0x801FFFF0"
 
-# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01). The European disc exists in two pressings (two Redump
+# entries, with and without "(EDC)"): same program (boot_exe sha256) and same tracks, other bytes in the data track.
 [prepare_disc]
 out_dir = "disc"
 bin_name = "Grand Theft Auto (Europe) (En,Fr,De,It) (EDC) (Track 01).bin"
@@ -20,13 +21,16 @@ cue_name = "Grand Theft Auto (Europe) (En,Fr,De,It) (EDC).cue"
 boot_exe = "SLES_000.32"
 known_sizes = [93873024]
 known_md5 = [
-  "497b4a4ab1488456804ba6fdca91828e",
+  "497b4a4ab1488456804ba6fdca91828e",   # (EDC)
+  "ec46c789e9db39d1b47f8e2633154a61",
 ]
 known_sha1 = [
-  "1ed30c16b3278af68a0ebcc76abbafbf0b5b3761",
+  "1ed30c16b3278af68a0ebcc76abbafbf0b5b3761",   # (EDC)
+  "41eb01a659b69d806d9a592b35cf82a4e2907d44",
 ]
 known_crc32 = [
-  "4bd3d587",
+  "4bd3d587",   # (EDC)
+  "37532070",
 ]
 
 [recompiler]

@@ -92,7 +92,8 @@ You need the **European (PAL) disc, SLES-00032** (En, Fr, De, It), as a **CUE + 
 `.cue` and its eleven `.bin` tracks (track 1 is data, tracks 2-11 are the radio stations). Keep
 them all side by side. To make one from your own disc, use
 [redumper](https://github.com/superg/redumper) with a CD drive. Other releases of the game
-(North America, Japan, re-releases) are not supported yet.
+(North America, Japan, re-releases) are not supported yet. Both European pressings are accepted since 0.6.2 (with and
+without "(EDC)" in the Redump name); the game has been played with the "(EDC)" one.
 
 ### 3. Install the build tools (once)
 
