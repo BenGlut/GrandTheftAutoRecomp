@@ -1,64 +1,226 @@
 {
- "version": "0.6.1",
- "where": "The macOS program of 0.6.1, installed from its setup package on two Macs: Mac mini M6 (menus, players, maps, texts, pause, on foot, cities in a car, the two long drives) and Mac mini M4 (load game, credits page, the player's car in each city). OpenGL 4x, normal speed, no window, no sound, a script played; the HD pack was made from the disc there by the tool of 0.6.1. One program gave every count. Each scene adds up all its passages, and holds what was drawn since the scene before it, the menu lines passed on the way included. applied_draws (drawn in HD) and matched_draws (the pack has a picture) are equal in all 47 scenes: 11,449,031 of 11,466,967 draws.",
+ "version": "0.6.2",
+ "where": "The macOS program of 0.6.2 (trial kit of run 52187679360), installed from its setup package on a Mac mini M6; the HD pack was made from the disc there by the tool of 0.6.2 (68 pictures). OpenGL 4x, normal speed, no window, no sound, a script played. Each scene adds up all its passages, and holds what was drawn since the scene before it. applied_draws (drawn in HD), matched_draws (the pack has a picture) and draw_queries are equal in all 47 scenes: 11,467,374 draws.",
  "counter": "applied_draws",
  "scenes": {
-  "start and intro": [5760, 5760],
-  "language screen": [165658, 165658],
-  "menus English": [613504, 613504],
-  "load game English": [55096, 55096],
-  "credits page English": [68700, 68700],
-  "player English": [164920, 164920],
-  "map English": [1034104, 1034104],
-  "loading English": [928560, 928560],
-  "first mission text English": [124658, 124658],
-  "pause English": [18676, 18676],
-  "menus French": [708472, 720096],
-  "load game French": [60372, 62428],
-  "credits page French": [75180, 77772],
-  "player French": [179962, 181626],
-  "map French": [78764, 78764],
-  "loading French": [12412, 12412],
-  "first mission text French": [38292, 38292],
-  "pause French": [17768, 17768],
-  "menus German": [718980, 718980],
-  "load game German": [61124, 61124],
-  "credits page German": [76712, 76712],
-  "player German": [182302, 182302],
-  "map German": [82220, 82220],
-  "loading German": [13032, 13032],
-  "first mission text German": [44508, 44508],
-  "pause German": [19472, 19472],
-  "menus Italian": [727214, 727214],
-  "load game Italian": [66244, 66244],
-  "credits page Italian": [82956, 82956],
-  "player Italian": [191992, 191992],
-  "map Italian": [78028, 78028],
-  "loading Italian": [12040, 12040],
-  "first mission text Italian": [44888, 44888],
-  "pause Italian": [18752, 18752],
-  "on foot": [32588, 32588],
-  "Liberty City in a car": [69992, 69992],
-  "player name": [2039598, 2039598],
-  "loading Vice City": [46896, 46896],
-  "loading San Andreas": [46152, 46152],
-  "Vice City": [47446, 47446],
-  "Vice City in a car": [118678, 118678],
-  "San Andreas": [49588, 49588],
-  "San Andreas in a car": [104306, 104306],
-  "Liberty City, the player's car": [159953, 159953],
-  "Vice City, the player's car": [203016, 203016],
-  "San Andreas, the player's car": [201652, 201652],
-  "Liberty City, two drives of six minutes, many cars": [1557844, 1557844]
+  "start and intro": [
+   5760,
+   5760
+  ],
+  "language screen": [
+   165002,
+   165002
+  ],
+  "menus English": [
+   610666,
+   610666
+  ],
+  "load game English": [
+   55096,
+   55096
+  ],
+  "credits page English": [
+   68912,
+   68912
+  ],
+  "player English": [
+   165132,
+   165132
+  ],
+  "map English": [
+   1033186,
+   1033186
+  ],
+  "loading English": [
+   928806,
+   928806
+  ],
+  "first mission text English": [
+   124982,
+   124982
+  ],
+  "pause English": [
+   17946,
+   17946
+  ],
+  "menus French": [
+   716506,
+   716506
+  ],
+  "load game French": [
+   61948,
+   61948
+  ],
+  "credits page French": [
+   77532,
+   77532
+  ],
+  "player French": [
+   181626,
+   181626
+  ],
+  "map French": [
+   78764,
+   78764
+  ],
+  "loading French": [
+   12412,
+   12412
+  ],
+  "first mission text French": [
+   37980,
+   37980
+  ],
+  "pause French": [
+   18496,
+   18496
+  ],
+  "menus German": [
+   719478,
+   719478
+  ],
+  "load game German": [
+   61124,
+   61124
+  ],
+  "credits page German": [
+   76712,
+   76712
+  ],
+  "player German": [
+   182302,
+   182302
+  ],
+  "map German": [
+   82220,
+   82220
+  ],
+  "loading German": [
+   13032,
+   13032
+  ],
+  "first mission text German": [
+   44508,
+   44508
+  ],
+  "pause German": [
+   19472,
+   19472
+  ],
+  "menus Italian": [
+   725990,
+   725990
+  ],
+  "load game Italian": [
+   66244,
+   66244
+  ],
+  "credits page Italian": [
+   82956,
+   82956
+  ],
+  "player Italian": [
+   191910,
+   191910
+  ],
+  "map Italian": [
+   77372,
+   77372
+  ],
+  "loading Italian": [
+   12040,
+   12040
+  ],
+  "first mission text Italian": [
+   44508,
+   44508
+  ],
+  "pause Italian": [
+   19500,
+   19500
+  ],
+  "on foot": [
+   33348,
+   33348
+  ],
+  "Liberty City in a car": [
+   78748,
+   78748
+  ],
+  "player name": [
+   2039100,
+   2039100
+  ],
+  "loading Vice City": [
+   46896,
+   46896
+  ],
+  "loading San Andreas": [
+   46896,
+   46896
+  ],
+  "Vice City": [
+   47446,
+   47446
+  ],
+  "Vice City in a car": [
+   118382,
+   118382
+  ],
+  "San Andreas": [
+   49588,
+   49588
+  ],
+  "San Andreas in a car": [
+   103310,
+   103310
+  ],
+  "Liberty City, the player's car": [
+   160345,
+   160345
+  ],
+  "Vice City, the player's car": [
+   203190,
+   203190
+  ],
+  "San Andreas, the player's car": [
+   199382,
+   199382
+  ],
+  "Liberty City, two drives of six minutes, many cars": [
+   1560623,
+   1560623
+  ]
  },
  "compared": {
-  "start and intro": [5760, 5760],
-  "menus English": [613504, 613504],
-  "menus French": [708472, 708472],
-  "Liberty City, the player's car": [159953, 159953],
-  "Vice City, the player's car": [203016, 203016],
-  "San Andreas, the player's car": [201652, 201652],
-  "Liberty City, two drives of six minutes, many cars": [1557844, 1557844]
+  "start and intro": [
+   5760,
+   5760
+  ],
+  "menus English": [
+   610666,
+   610666
+  ],
+  "menus French": [
+   716506,
+   716506
+  ],
+  "Liberty City, the player's car": [
+   160345,
+   160345
+  ],
+  "Vice City, the player's car": [
+   203190,
+   203190
+  ],
+  "San Andreas, the player's car": [
+   199382,
+   199382
+  ],
+  "Liberty City, two drives of six minutes, many cars": [
+   1560623,
+   1560623
+  ]
  },
  "files": {
   "looked_at": 33,
@@ -66,8 +228,13 @@
   "read_by_the_tool": 8
  },
  "left_out": [
-  "French menus, load game, credits page and player: in a few draws the menu asks for a whole page of pictures and shows it one to three points large; that page came in two uploads and the engine takes one picture for one draw, so these keep the original",
   "8 films (STR), the credits among them: they stay as they are on the disc",
   "FNT_8X8.VSR: not read; not seen in use in the scenes above"
- ]
+ ],
+ "passes": {
+  "both": 0,
+  "first_only": 68,
+  "original": 1,
+  "why": "This version's tool, gta_hdpack.py, makes one pass (Scale2x and smoothing, no AI). DualPass HD with the common tool is tried for 0.7.0: the version was already in its proofs when the rule was set. The one original entry is FNT_8X8.VSR."
+ }
 }
