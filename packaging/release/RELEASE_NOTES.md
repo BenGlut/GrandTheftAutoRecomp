@@ -4,7 +4,7 @@ Grand Theft Auto Recompiled: a self-compile kit for macOS (Apple Silicon), Windo
 
 ## New in 0.6.2
 
-- **A disc that setup refused is accepted.** The European disc whose Redump name has no "(EDC)" stopped at **Generate & rebuild**. Not tried here with that disc.
+- **Accepts the other European pressing of the disc** (no "(EDC)" in its Redump name): setup refused it at **Generate & rebuild**. We could not play it ourselves.
 - **Updating is simpler.** Unzip over your old folder and start the game: it asks for **Generate & rebuild**.
 - **HD textures:** the French menus are now wholly in HD.
 - Also corrected: with the Python from python.org, part of the game ran slower on macOS; a short sound gap in a first play.
