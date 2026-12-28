@@ -8,9 +8,10 @@
   "entry 0x80118CDC. It lies below the boot EXE, so it is overlay-region code for the runtime",
   "(game.toml [runtime] overlay_region_floor = 0x10000) and is compiled here ahead of time."
  ],
- "disc_hashes": {
-  "sha256": "5c0476dd2a55f19f8fdc4868bfe79152c682d320920d79c6a8b720bbf7d59a0a"
- },
+ "disc_set": [
+  {"name": "(EDC)", "disc_hashes": {"sha256": "5c0476dd2a55f19f8fdc4868bfe79152c682d320920d79c6a8b720bbf7d59a0a"}},
+  {"name": "other pressing", "disc_hashes": {"md5": "ec46c789e9db39d1b47f8e2633154a61", "sha1": "41eb01a659b69d806d9a592b35cf82a4e2907d44"}}
+ ],
  "images": [
   {
    "method": "psx_exe",

@@ -2,16 +2,14 @@ Grand Theft Auto Recompiled: a self-compile kit for macOS (Apple Silicon), Windo
 
 **No game code, no disc.** The kit builds the game on your machine from your own PAL disc (SLES-00032, CUE/BIN).
 
-## New in 0.6.2
+## New in 0.6.3
 
-- **Accepts the other European pressing of the disc** (no "(EDC)" in its Redump name): setup refused it at **Generate & rebuild**. We could not play it ourselves.
-- **Updating is simpler.** Unzip over your old folder and start the game: it asks for **Generate & rebuild**.
-- **HD textures:** the French menus are now wholly in HD.
-- Also corrected: with the Python from python.org, part of the game ran slower on macOS; a short sound gap in a first play.
+- **The other European pressing** (no "(EDC)" in its Redump name): with that disc 0.6.2 could not compile the game ahead. Repaired.
+- Tried with a simulated second disc only; we do not own the real one. Nothing else changes.
 
 ## Coming from an older version
 
-**From 0.6.1:** close the game and unzip 0.6.2 over your folder. Start `Grand_Theft_Auto`, click **Generate & rebuild** and wait: the whole game is compiled again (two to three minutes on a Mac mini). Saves, settings, mods and the HD pack stay.
+**From 0.6.1 or 0.6.2:** close the game and unzip 0.6.3 over your folder. Start `Grand_Theft_Auto`, click **Generate & rebuild** and wait: the whole game is compiled again (two to three minutes on a Mac mini). Saves, settings, mods and the HD pack stay.
 
 **From an older version:** install into a new folder, run the game once and quit. Then copy `card1.mcd` and `card2.mcd` from the old folder over the new ones. They are in `saves`, or in `build-release/saves` if you changed settings in the setup window.
 
@@ -21,6 +19,6 @@ CMake, Ninja, a C/C++ compiler and **Python 3.11 or newer** (the README says how
 
 ## What is tested
 
-- **macOS:** update from 0.6.1: same game as a fresh install, player's files unchanged. A save state made with 0.6.1 loads. A minute of driving in each city's first level on a Mac mini, HD on, 4x: 49.7 Hz (a PAL console: 49.75), no sound gap.
+- **macOS:** with the "(EDC)" disc the compiled-ahead game code is byte for byte that of 0.6.2. With the simulated second disc, setup compiles the game ahead and a minute of driving runs at 49.7 Hz. Update from 0.6.2: saves and settings unchanged.
 - **Windows and Linux: built, not played**, no update tried.
-- Not tested yet: later missions, cut-scenes, a real controller.
+- Not tested yet: the real second disc, later missions, cut-scenes, a real controller.

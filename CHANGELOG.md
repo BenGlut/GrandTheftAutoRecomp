@@ -2,6 +2,14 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.6.3 - 2026-12-28
+
+### Fixed
+
+- The other European pressing of the disc (no "(EDC)" in its Redump name): 0.6.2 accepted it but could not compile the game ahead for
+  it, because `aot/overlays.json` named only the "(EDC)" disc. It now names both (`disc_set`). Tried with a simulated second disc (our
+  data track with four bytes changed in one sector); the real one is still not tried. Nothing changes with the "(EDC)" disc.
+
 ## 0.6.2 - 2026-12-28
 
 ### Fixed
