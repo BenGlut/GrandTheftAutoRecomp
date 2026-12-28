@@ -11,7 +11,7 @@ Grand Theft Auto Recompiled: a self-compile kit for macOS (Apple Silicon), Windo
 
 ## Coming from an older version
 
-**From 0.6.1:** close the game and unzip 0.6.2 over your folder. Start `Grand_Theft_Auto`, click **Generate & rebuild** and wait: the whole game is compiled again (two to three minutes on a Mac mini). Saves, settings, mods and the HD pack stay. If you moved the folder after the installation, unzip into a new one instead.
+**From 0.6.1:** close the game and unzip 0.6.2 over your folder. Start `Grand_Theft_Auto`, click **Generate & rebuild** and wait: the whole game is compiled again (two to three minutes on a Mac mini). Saves, settings, mods and the HD pack stay.
 
 **From an older version:** install into a new folder, run the game once and quit. Then copy `card1.mcd` and `card2.mcd` from the old folder over the new ones. They are in `saves`, or in `build-release/saves` if you changed settings in the setup window.
 
@@ -21,6 +21,6 @@ CMake, Ninja, a C/C++ compiler and **Python 3.11 or newer** (the README says how
 
 ## What is tested
 
-- **macOS:** update from 0.6.1: same game as a fresh install, player's files unchanged. A save made with 0.6.1 loads. A minute of driving in each city's first level on an M1, HD on, 4x: 49.7 Hz or more (a PAL console: 49.75), no sound gap.
+- **macOS:** update from 0.6.1: same game as a fresh install, player's files unchanged. A save state made with 0.6.1 loads. A minute of driving in each city's first level on a Mac mini, HD on, 4x: 49.7 Hz (a PAL console: 49.75), no sound gap.
 - **Windows and Linux: built, not played**, no update tried.
 - Not tested yet: later missions, cut-scenes, a real controller.

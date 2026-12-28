@@ -13,7 +13,6 @@ Your saves are card1.mcd and card2.mcd: in saves, or in build-release/saves if y
 changed settings in the setup window.
 
 Updating from 0.6.1 or newer: unzip over your folder, open Grand_Theft_Auto and click
-Generate & rebuild. Your saves, settings, mods and HD pack stay. From an older version,
-or if you moved the folder after the installation: unzip into a new folder, start the
-new version once, quit, then copy the old card files over the new ones, where the new
-version made them.
+Generate & rebuild. Your saves, settings, mods and HD pack stay. From an older version:
+unzip into a new folder, start the new version once, quit, then copy the old card files
+over the new ones, where the new version made them.
