@@ -1,6 +1,6 @@
 {
- "version": "0.6.3",
- "where": "Not counted again for 0.6.3, whose pack tool and pictures are those of 0.6.2 (only aot/overlays.json changed). Counted for 0.6.2: The macOS program of 0.6.2 (trial kit of run 52187679360), installed from its setup package on a Mac mini M6; the HD pack was made from the disc there by the tool of 0.6.2 (68 pictures). OpenGL 4x, normal speed, no window, no sound, a script played. Each scene adds up all its passages, and holds what was drawn since the scene before it. applied_draws (drawn in HD), matched_draws (the pack has a picture) and draw_queries are equal in all 47 scenes: 11,467,374 draws.",
+ "version": "0.7.0",
+ "where": "The macOS program of 0.7.0 (kit of commit 6a48091), installed from its setup package on a Mac mini M6; the HD pack was made from the disc there by the tool of 0.7.0, both passes (68 pictures). OpenGL 4x, normal speed, no window, no sound, a script played. Each scene adds up all its passages, and holds what was drawn since the scene before it. applied_draws (drawn in HD), matched_draws (the pack has a picture) and draw_queries are equal in all 47 scenes: 11,379,962 draws.",
  "counter": "applied_draws",
  "scenes": {
   "start and intro": [
@@ -8,44 +8,44 @@
    5760
   ],
   "language screen": [
-   165002,
-   165002
+   165084,
+   165084
   ],
   "menus English": [
-   610666,
-   610666
+   611820,
+   611820
   ],
   "load game English": [
-   55096,
-   55096
+   54884,
+   54884
   ],
   "credits page English": [
-   68912,
-   68912
+   68488,
+   68488
   ],
   "player English": [
-   165132,
-   165132
+   164838,
+   164838
   ],
   "map English": [
-   1033186,
-   1033186
+   1033520,
+   1033520
   ],
   "loading English": [
-   928806,
-   928806
+   928936,
+   928936
   ],
   "first mission text English": [
-   124982,
-   124982
+   124328,
+   124328
   ],
   "pause English": [
-   17946,
-   17946
+   19006,
+   19006
   ],
   "menus French": [
-   716506,
-   716506
+   718222,
+   718222
   ],
   "load game French": [
    61948,
@@ -68,48 +68,48 @@
    12412
   ],
   "first mission text French": [
-   37980,
-   37980
+   38292,
+   38292
   ],
   "pause French": [
-   18496,
-   18496
+   17768,
+   17768
   ],
   "menus German": [
-   719478,
-   719478
+   719754,
+   719754
   ],
   "load game German": [
    61124,
    61124
   ],
   "credits page German": [
-   76712,
-   76712
+   76476,
+   76476
   ],
   "player German": [
-   182302,
-   182302
+   182384,
+   182384
   ],
   "map German": [
-   82220,
-   82220
+   81580,
+   81580
   ],
   "loading German": [
    13032,
    13032
   ],
   "first mission text German": [
-   44508,
-   44508
+   44888,
+   44888
   ],
   "pause German": [
-   19472,
-   19472
+   18724,
+   18724
   ],
   "menus Italian": [
-   725990,
-   725990
+   726816,
+   726816
   ],
   "load game Italian": [
    66244,
@@ -120,8 +120,8 @@
    82956
   ],
   "player Italian": [
-   191910,
-   191910
+   191992,
+   191992
   ],
   "map Italian": [
    77372,
@@ -136,60 +136,60 @@
    44508
   ],
   "pause Italian": [
-   19500,
-   19500
+   18752,
+   18752
   ],
   "on foot": [
-   33348,
-   33348
+   32464,
+   32464
   ],
   "Liberty City in a car": [
-   78748,
-   78748
+   70234,
+   70234
   ],
   "player name": [
-   2039100,
-   2039100
+   2040532,
+   2040532
   ],
   "loading Vice City": [
-   46896,
-   46896
+   48408,
+   48408
   ],
   "loading San Andreas": [
-   46896,
-   46896
+   46152,
+   46152
   ],
   "Vice City": [
-   47446,
-   47446
+   47028,
+   47028
   ],
   "Vice City in a car": [
-   118382,
-   118382
+   118162,
+   118162
   ],
   "San Andreas": [
    49588,
    49588
   ],
   "San Andreas in a car": [
-   103310,
-   103310
+   101846,
+   101846
   ],
   "Liberty City, the player's car": [
-   160345,
-   160345
+   167757,
+   167757
   ],
   "Vice City, the player's car": [
-   203190,
-   203190
+   209728,
+   209728
   ],
   "San Andreas, the player's car": [
-   199382,
-   199382
+   192792,
+   192792
   ],
   "Liberty City, two drives of six minutes, many cars": [
-   1560623,
-   1560623
+   1473401,
+   1473401
   ]
  },
  "compared": {
@@ -198,28 +198,28 @@
    5760
   ],
   "menus English": [
-   610666,
-   610666
+   611820,
+   611820
   ],
   "menus French": [
-   716506,
-   716506
+   718222,
+   718222
   ],
   "Liberty City, the player's car": [
-   160345,
-   160345
+   167757,
+   167757
   ],
   "Vice City, the player's car": [
-   203190,
-   203190
+   209728,
+   209728
   ],
   "San Andreas, the player's car": [
-   199382,
-   199382
+   192792,
+   192792
   ],
   "Liberty City, two drives of six minutes, many cars": [
-   1560623,
-   1560623
+   1473401,
+   1473401
   ]
  },
  "files": {
@@ -232,9 +232,9 @@
   "FNT_8X8.VSR: not read; not seen in use in the scenes above"
  ],
  "passes": {
-  "both": 0,
-  "first_only": 68,
+  "both": 4449,
+  "first_only": 767,
   "original": 1,
-  "why": "This version's tool, gta_hdpack.py, makes one pass (Scale2x and smoothing, no AI). DualPass HD with the common tool is tried for 0.7.0: the version was already in its proofs when the rule was set. The one original entry is FNT_8X8.VSR."
+  "why": "227 vehicle drawings: the game draws a damaged car while it runs, from the drawing, so with the AI a hit car would change its style. 109 road tiles (found by the tint of each city's road): the AI made the road surface wavy. 429 other map tiles: the AI picture, brought back to the original size, moves further from the original than pass 1. 2 pictures without a palette (the legal text and a box): pass 1 only. The one original entry is FNT_8X8.VSR."
  }
 }
