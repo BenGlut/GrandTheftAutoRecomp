@@ -2,6 +2,14 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.7.1 - 2026-12-28
+
+### Changed
+
+- Newer framework, the same branch (see `framework_pins.txt`): with HD textures on, a burst of large flat shapes no longer delays
+  pictures (found in another game, not seen in this one); a CD drive answer and the build of the game are corrected.
+  The pictures of the HD pack are those of 0.7.0.
+
 ## 0.7.0 - 2026-12-28
 
 ### Changed
