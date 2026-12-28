@@ -41,7 +41,7 @@ def start(src, out):
 def cancel(src, out):
     p = start(src, out)
     for line in p.stdout:
-        if b'Making the HD pack: ' in line and b': 0 of' not in line: break
+        if b'Pass 1: clean-up: ' in line and b': 0 of' not in line: break
     else: raise SystemExit('the pack was finished before the cancel')
     t = time.time(); p.stdin.close(); rc = p.wait(20); return rc, time.time() - t
 
