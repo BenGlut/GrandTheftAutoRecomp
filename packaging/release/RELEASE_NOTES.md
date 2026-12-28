@@ -4,7 +4,7 @@ Grand Theft Auto Recompiled: a self-compile kit for macOS (Apple Silicon), Windo
 
 ## New in 0.6.3
 
-- **The other European pressing** (no "(EDC)" in its Redump name): with that disc 0.6.2 could not compile the game ahead. Repaired.
+- **The other European pressing** (no "(EDC)" in its Redump name): with that disc 0.6.2 still stopped at **Generate & rebuild**. Repaired.
 - Tried with a simulated second disc only; we do not own the real one. Nothing else changes.
 
 ## Coming from an older version
