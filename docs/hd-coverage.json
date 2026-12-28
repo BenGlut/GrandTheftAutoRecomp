@@ -1,6 +1,6 @@
 {
- "version": "0.7.0",
- "where": "The macOS program of 0.7.0 (kit of commit 6a48091), installed from its setup package on a Mac mini M6; the HD pack was made from the disc there by the tool of 0.7.0, both passes (68 pictures). OpenGL 4x, normal speed, no window, no sound, a script played. Each scene adds up all its passages, and holds what was drawn since the scene before it. applied_draws (drawn in HD), matched_draws (the pack has a picture) and draw_queries are equal in all 47 scenes: 11,379,962 draws.",
+ "version": "0.7.1",
+ "where": "The macOS program of 0.7.1 (kit of commit cb991bd), installed from its setup package on a Mac mini M6; the HD pack was made from the disc there by the tool of 0.7.1, both passes (68 pictures, byte for byte those of 0.7.0). OpenGL 4x, normal speed, no window, no sound, a script played. Each scene adds up all its passages, and holds what was drawn since the scene before it. applied_draws (drawn in HD), matched_draws (the pack has a picture) and draw_queries are equal in all 47 scenes: 11,521,534 draws.",
  "counter": "applied_draws",
  "scenes": {
   "start and intro": [
@@ -12,40 +12,40 @@
    165084
   ],
   "menus English": [
-   611820,
-   611820
+   611656,
+   611656
   ],
   "load game English": [
-   54884,
-   54884
+   54672,
+   54672
   ],
   "credits page English": [
    68488,
    68488
   ],
   "player English": [
-   164838,
-   164838
+   164920,
+   164920
   ],
   "map English": [
-   1033520,
-   1033520
+   1034188,
+   1034188
   ],
   "loading English": [
-   928936,
-   928936
+   928724,
+   928724
   ],
   "first mission text English": [
-   124328,
-   124328
+   124004,
+   124004
   ],
   "pause English": [
-   19006,
-   19006
+   18276,
+   18276
   ],
   "menus French": [
-   718222,
-   718222
+   718698,
+   718698
   ],
   "load game French": [
    61948,
@@ -76,8 +76,8 @@
    17768
   ],
   "menus German": [
-   719754,
-   719754
+   719642,
+   719642
   ],
   "load game German": [
    61124,
@@ -88,28 +88,28 @@
    76476
   ],
   "player German": [
-   182384,
-   182384
+   182302,
+   182302
   ],
   "map German": [
-   81580,
-   81580
+   80940,
+   80940
   ],
   "loading German": [
    13032,
    13032
   ],
   "first mission text German": [
-   44888,
-   44888
+   44508,
+   44508
   ],
   "pause German": [
    18724,
    18724
   ],
   "menus Italian": [
-   726816,
-   726816
+   727466,
+   727466
   ],
   "load game Italian": [
    66244,
@@ -124,36 +124,36 @@
    191992
   ],
   "map Italian": [
-   77372,
-   77372
+   78028,
+   78028
   ],
   "loading Italian": [
-   12040,
-   12040
+   12428,
+   12428
   ],
   "first mission text Italian": [
    44508,
    44508
   ],
   "pause Italian": [
-   18752,
-   18752
+   19500,
+   19500
   ],
   "on foot": [
-   32464,
-   32464
+   33332,
+   33332
   ],
   "Liberty City in a car": [
-   70234,
-   70234
+   78748,
+   78748
   ],
   "player name": [
-   2040532,
-   2040532
+   2039012,
+   2039012
   ],
   "loading Vice City": [
-   48408,
-   48408
+   46896,
+   46896
   ],
   "loading San Andreas": [
    46152,
@@ -164,32 +164,32 @@
    47028
   ],
   "Vice City in a car": [
-   118162,
-   118162
+   117612,
+   117612
   ],
   "San Andreas": [
    49588,
    49588
   ],
   "San Andreas in a car": [
-   101846,
-   101846
+   104188,
+   104188
   ],
   "Liberty City, the player's car": [
-   167757,
-   167757
+   170020,
+   170020
   ],
   "Vice City, the player's car": [
-   209728,
-   209728
+   203440,
+   203440
   ],
   "San Andreas, the player's car": [
-   192792,
-   192792
+   176112,
+   176112
   ],
   "Liberty City, two drives of six minutes, many cars": [
-   1473401,
-   1473401
+   1626724,
+   1626724
   ]
  },
  "compared": {
@@ -198,28 +198,28 @@
    5760
   ],
   "menus English": [
-   611820,
-   611820
+   611656,
+   611656
   ],
   "menus French": [
-   718222,
-   718222
+   718698,
+   718698
   ],
   "Liberty City, the player's car": [
-   167757,
-   167757
+   170020,
+   170020
   ],
   "Vice City, the player's car": [
-   209728,
-   209728
+   203440,
+   203440
   ],
   "San Andreas, the player's car": [
-   192792,
-   192792
+   176112,
+   176112
   ],
   "Liberty City, two drives of six minutes, many cars": [
-   1473401,
-   1473401
+   1626724,
+   1626724
   ]
  },
  "files": {
