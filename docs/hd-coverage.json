@@ -1,6 +1,6 @@
 {
- "version": "0.6.2",
- "where": "The macOS program of 0.6.2 (trial kit of run 52187679360), installed from its setup package on a Mac mini M6; the HD pack was made from the disc there by the tool of 0.6.2 (68 pictures). OpenGL 4x, normal speed, no window, no sound, a script played. Each scene adds up all its passages, and holds what was drawn since the scene before it. applied_draws (drawn in HD), matched_draws (the pack has a picture) and draw_queries are equal in all 47 scenes: 11,467,374 draws.",
+ "version": "0.6.3",
+ "where": "Not counted again for 0.6.3, whose pack tool and pictures are those of 0.6.2 (only aot/overlays.json changed). Counted for 0.6.2: The macOS program of 0.6.2 (trial kit of run 52187679360), installed from its setup package on a Mac mini M6; the HD pack was made from the disc there by the tool of 0.6.2 (68 pictures). OpenGL 4x, normal speed, no window, no sound, a script played. Each scene adds up all its passages, and holds what was drawn since the scene before it. applied_draws (drawn in HD), matched_draws (the pack has a picture) and draw_queries are equal in all 47 scenes: 11,467,374 draws.",
  "counter": "applied_draws",
  "scenes": {
   "start and intro": [
