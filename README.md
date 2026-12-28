@@ -272,7 +272,8 @@ keep it on your computer.
 
 The AI needs a graphics card with Vulkan (Windows, Linux) or Metal (macOS). Without one, or without a network, the pack
 has the first pass only. The switch has two options: **Pass 2: AI** (turn it off to get the first pass only, in under a
-minute, with nothing to download) and the **graphics card** to use when there are several.
+minute, with nothing to download; a pack already made with both passes is kept, so delete its folder first) and the
+**graphics card** to use when there are several.
 
 Damaged cars and open doors are not in the pack: the game puts these pictures together while it runs, and this switch
 makes them in HD at that moment. The pack is in `build-release/mods/texture-packs/SLES-00032-dualpass`; a pack made by
@@ -342,7 +343,7 @@ Tested on macOS 26 (Apple Silicon), OpenGL renderer:
 | Attract-mode demos | Work |
 | Liberty City, mission 1: walking, entering a car, driving, traffic, pedestrians | Works |
 | Radio (CD audio) and sound effects | Work, no audio underruns |
-| Speed | The pace of a PAL console (49.7 to 49.8 Hz), no sound gap: measured over a minute of driving in the first level of each of the three cities, HD textures on, 4x, on a MacBook with an M1 (0.6.1) and on a Mac mini (0.6.2). The city draws about 17 new pictures a second, as on the PlayStation, or 50 with the [50 pictures a second](#50-pictures-a-second) mod. The whole game is compiled ahead of time |
+| Speed | The pace of a PAL console (49.7 to 49.8 Hz), no sound gap: measured over a minute of driving in the first level of each of the three cities, HD textures on, 4x, on a MacBook with an M1 (0.6.1) and on a Mac mini (0.7.0). The city draws about 17 new pictures a second, as on the PlayStation, or 50 with the [50 pictures a second](#50-pictures-a-second) mod. The whole game is compiled ahead of time |
 | Vice City and San Andreas, first level of each: walking, taking a car, driving | Works |
 | Memory card: save, quit, restart, load (name and scores come back) | Works |
 | English, French, German, Italian: menus and first mission text | Work |

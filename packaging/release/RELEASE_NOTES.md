@@ -19,6 +19,6 @@ CMake, Ninja, a C/C++ compiler and **Python 3.11 or newer** (the README says how
 
 ## What is tested
 
-- **macOS:** with the "(EDC)" disc the compiled-ahead game code is byte for byte that of 0.6.2. With the simulated second disc, setup compiles the game ahead and a minute of driving runs at 49.7 Hz. Update from 0.6.2: saves and settings unchanged.
-- **Windows and Linux: built, not played**, no update tried.
-- Not tested yet: the real second disc, later missions, cut-scenes, a real controller.
+- **macOS (Mac mini M6):** fresh install, then update from 0.6.3: saves and settings unchanged, an old save state still loads, the new HD pack is made when the launcher starts. A scripted play draws 11.4 million pictures, all in HD. A minute of driving in each of the three cities, and one with all mods: 49.7 Hz, no sound gap (the real sound device, volume at 0). Turning the AI off keeps a pack already made with both passes; to get the first pass alone, delete `mods/texture-packs/SLES-00032-dualpass` first. The AI was already downloaded on the test machine: its download is not tried.
+- **Windows and Linux: built, not played**, no update tried. The Windows kit passes the automatic start test (no disc there).
+- Not tested yet: the real second disc, later missions, cut-scenes, a real controller, a graphics card from another maker than Apple.
