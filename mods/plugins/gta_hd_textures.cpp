@@ -1,14 +1,15 @@
-/* HD Textures (from your disc): before the game starts, make the texture pack
- * with tools/gta_hdpack.py from the disc the player selected, then load
+/* DualPass HD textures (from your disc): before the game starts, make the texture
+ * pack with tools/gta_hdpack.py from the disc the player selected, then load
  * it. The launcher shows the progress and a Cancel button; a pack that is up to
- * date costs one small file read.
+ * date costs one small file read. Pass 2 (AI) is an option, on by default: see
+ * the manifest.
  *
  * The pack always comes from its own folder, whatever folder the player chose
  * in psx.enhancement.hd-textures. With both switches on, that one is activated
  * after this one and its folder is used.
  *
  * Taken from Micro Machines V3 (BenGlut/MicroMachinesV3Recomp, 0.11.1,
- * mmv3_hd_textures.cpp), without its second pass.
+ * mmv3_hd_textures.cpp); the second pass as in Crash Bash's.
  *
  * The step runs on the launcher's worker thread: SDL's process and IOStream
  * calls used here are documented as safe from any thread. */
@@ -43,32 +44,56 @@ using namespace PSXRecompV4;
 namespace {
 
 constexpr const char* kTool = "gta_hdpack.py";
-constexpr int kToolVersion = 2; /* VERSION in gta_hdpack.py */
+constexpr int kToolVersion = 3; /* VERSION in gta_hdpack.py */
 
-/* Kept for activate(), which gets no context. */
+/* Its own folder (C9a). Kept for activate(), which gets no context. */
 fs::path pack_dir;
 
 const fs::path& pack_folder(const ModPrepareContext& context) {
-    return pack_dir = context.application_dir / "mods" / "texture-packs" / "SLES-00032";
+    return pack_dir = context.application_dir / "mods" / "texture-packs" / "SLES-00032-dualpass";
 }
 
-/* Hashes.ini is written last, so a pack without it was cut short: make it again. A pack that another tool made is never
- * touched. The packs of 0.4.0 and 0.4.1 have no version line: they are version 1. */
-bool up_to_date(const fs::path& dir) {
+struct Pack {
+    bool present = false, ours = false, ai_failed = false;
+    int version = 0, passes = 0;
+    std::string gpu; /* the card chosen for pass 2, or "auto" */
+};
+
+Pack read_pack(const fs::path& dir) {
+    Pack pack;
     std::error_code ec;
     const fs::path images = dir / "gta-texture-replacements";
-    if (!fs::is_directory(images, ec) || fs::is_empty(images, ec)) return false;
+    pack.present = fs::is_directory(images, ec) && !fs::is_empty(images, ec);
     std::ifstream file(dir / "Hashes.ini");
-    if (!file) return false;
-    bool ours = false;
-    int version = 1;
     std::string line;
     while (std::getline(file, line) && !line.empty() && line[0] == ';') {
-        if (line.find("made by gta_hdpack.py") != std::string::npos) ours = true;
-        const size_t at = line.find("version=");
-        if (at != std::string::npos) version = std::atoi(line.c_str() + at + 8);
+        if (line.find("made by gta_hdpack.py") != std::string::npos) pack.ours = true;
+        const size_t version = line.find("version="), passes = line.find("passes=");
+        if (version != std::string::npos) pack.version = std::atoi(line.c_str() + version + 8);
+        if (passes != std::string::npos) pack.passes = std::atoi(line.c_str() + passes + 7);
+        if (line.find("ai=failed") != std::string::npos) pack.ai_failed = true;
+        const size_t gpu = line.find("gpu=");
+        if (gpu != std::string::npos) pack.gpu = line.substr(gpu + 4, line.find_first_of(" \r", gpu + 4) - gpu - 4);
     }
-    return !ours || version == kToolVersion;
+    return pack;
+}
+
+/* The graphics card chosen for pass 2: each choice is a hidden input (see the manifest). */
+std::string wanted_gpu(const ModPrepareContext& context) {
+    for (const char* n : {"0", "1", "2", "3"})
+        if (context.inputs.count(std::string("gpu") + n)) return n;
+    return "auto";
+}
+
+/* A pack that another tool made is never touched. A pass 2 that could not be
+ * downloaded is tried again at the next start; one that the card failed is not. */
+bool up_to_date(const Pack& pack, bool want_ai, const std::string& gpu) {
+    if (!pack.present) return false;
+    if (!pack.ours) return true;
+    if (pack.version != kToolVersion) return false;
+    if (!want_ai) return true;
+    if (pack.gpu == gpu) return pack.passes == 2 || pack.ai_failed;
+    return pack.passes == 2 && gpu == "auto";
 }
 
 fs::path find_tool(const fs::path& app) {
@@ -159,7 +184,10 @@ bool run_tool(SDL_Process* process, const ModPrepareProgress& progress, std::str
 
 bool prepare(const ModPrepareContext& context, std::map<std::string, fs::path>&, std::string& reason) {
     const fs::path pack = pack_folder(context);
-    if (up_to_date(pack)) return true;
+    /* The hidden "ai" input exists only while the option is on (see the manifest). */
+    const bool want_ai = context.inputs.count("ai") != 0;
+    const std::string gpu = wanted_gpu(context);
+    if (up_to_date(read_pack(pack), want_ai, gpu)) return true;
     if (!context.progress) { /* no launcher: never hold the start without a progress view */
         std::fprintf(stderr, "gta.hd-textures: the pack is not ready; start once from the launcher to make it\n");
         return true;
@@ -169,8 +197,11 @@ bool prepare(const ModPrepareContext& context, std::map<std::string, fs::path>&,
         reason = "tools/gta_hdpack.py is missing. Turn HD Textures off to play without it.";
         return false;
     }
-    SDL_Process* process = start_tool({"", "-I", "-B", psx_path::utf8(tool), psx_path::utf8(context.disc_path),
-                                       "--out", psx_path::utf8(pack), "--launcher"});
+    std::vector<std::string> args = {"", "-I", "-B", psx_path::utf8(tool), psx_path::utf8(context.disc_path),
+                                     "--out", psx_path::utf8(pack), "--launcher"};
+    if (want_ai) args.insert(args.end(), {"--ai", "--ai-cache", psx_path::utf8(context.cache_root / "gta-hd")});
+    if (want_ai && gpu != "auto") args.insert(args.end(), {"--gpu", gpu});
+    SDL_Process* process = start_tool(std::move(args));
     if (!process) {
         reason = "Python 3 was not found. Install it, or turn HD Textures off to play without it.";
         return false;
@@ -181,7 +212,7 @@ bool prepare(const ModPrepareContext& context, std::map<std::string, fs::path>&,
 }
 
 bool cached(const ModPrepareContext& context, std::map<std::string, fs::path>&, std::string& reason) {
-    if (up_to_date(pack_folder(context))) return true;
+    if (up_to_date(read_pack(pack_folder(context)), context.inputs.count("ai") != 0, wanted_gpu(context))) return true;
     reason = "the HD pack is not ready";
     return false;
 }
@@ -189,7 +220,8 @@ bool cached(const ModPrepareContext& context, std::map<std::string, fs::path>&, 
 void activate() {
     char error[512] = "";
     gta_hd_cars_reset();
-    if (pack_dir.empty() || !up_to_date(pack_dir)) return;
+    /* A pack that pass 2 could not finish is still a pack. */
+    if (pack_dir.empty() || !read_pack(pack_dir).present) return;
     const std::string root = psx_path::utf8(pack_dir);
     if (gpu_hd_textures_configure(root.c_str(), 1, 0, error, sizeof error))
         std::fprintf(stdout, "gta.hd-textures: %s\n", root.c_str());

@@ -1,37 +1,48 @@
 #!/usr/bin/env python3
 """gta_hdpack.py - make an HD texture pack for Grand Theft Auto (Europe, SLES-00032) from your own disc.
 
-  python3 tools/gta_hdpack.py [disc .cue or .bin] [--out PACK FOLDER] [--jobs N] [--only ARCHIVE,...] [--replace]
+  python3 tools/gta_hdpack.py [disc .cue or .bin] [--out PACK FOLDER] [--ai] [--jobs N] [--only ARCHIVE,...]
 
 Run from a set-up kit it needs no argument: it reads the disc in disc/ and writes the pack where the launcher looks for
-it, build-release/mods/texture-packs/SLES-00032. The launcher runs it for you when you turn on "HD textures (from your
-disc)" in its Mods page (OpenGL); this is the command line version.
+it, build-release/mods/texture-packs/SLES-00032-dualpass. The launcher runs it for you when you turn on "DualPass HD
+textures (from your disc)" in its Mods page (OpenGL); this is the command line version.
 Python 3.9 or newer, standard library only. Keep the pack on your machine: it is made from the game's artwork.
 
 The game's textures are pages of 256 x 256 texels with 16 or 256 colours, in .VSR archives. An index gives the rectangle
 and the palette of each tile, sprite and letter. Each one is enlarged 4 times on its own, so nothing bleeds between
 neighbours. The result is stored as palette indices (one image per page, named after the CRC-32 of the page): it follows
 every palette the game uses with it, such as the car and clothing colours.
+
+Two passes ("DualPass HD"), shared with other games in dualpass.py: pass 1 is ours, made for these pictures; with --ai,
+pass 2 (Real-ESRGAN, downloaded once, a graphics card with Vulkan or Metal) redraws them, and the result goes back to the
+palette. These keep pass 1: the vehicles (the game draws a damaged one while it runs, with pass 1 only, so a hit car
+would change its style); the roads (the tiles with the tint of the road surface, measured on the tiles that each city's
+map lays on roads); any other tile that pass 2 moves further from the original (measured, tile by tile); and the pictures
+that have no palette, such as the legal text.
 """
-import argparse
-import multiprocessing
 import os
-import re
-import shutil
 import struct
 import sys
-import tempfile
-import threading
-import time
 import zlib
 
-VERSION = 2                                              # raise it when the pictures change: the launcher then makes the pack again
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import dualpass as d
+
+VERSION = 3                                              # raise it when the pictures change: the launcher then makes the pack again
 SCALE = 4
 PAGE_WIDTH = 256
 # Pictures without a palette that stand in the programs: file, offset, width, height, CRC-32 (that is also their name in the pack).
 STRAIGHT = [('SLES_000.32', 0x1088, 512, 240, 0x07bdda4e),   # the legal text of the start
             ('GTA.EXE', 0x2b030, 16, 16, 0xe4cb9653)]        # the empty box of the "load game" page
 KIND_FOLDER, KIND_PAGE, KIND_INDEX, KIND_PALETTES = 22, 25, 26, 27
+# The sprites of a city stand one kind after the other; the block SPRITE_NUMBERS says how many of each.
+SPRITE_KINDS = ('arrow', 'digits', 'boat', 'box', 'bus', 'car', 'object', 'ped', 'speedo', 'tank', 'traffic_lights', 'train',
+                'trdoors', 'bike', 'tram', 'wbus', 'wcar', 'ex', 'tumcar', 'tumtruck', 'ferry')
+VEHICLES = {'boat', 'bus', 'car', 'tank', 'train', 'trdoors', 'bike', 'tram', 'wbus', 'wcar'}
+# A road tile: this share of its dots has the tint of the road surface, within this distance (share of red and of blue).
+ROAD_SHARE, ROAD_TINT = 0.3, 0.03
+# A tile keeps pass 1 when pass 2, brought back to the original size, is this much further from the original than pass 1.
+AWAY = (float(os.environ.get('GTA_HD_AWAY', '1.0')), float(os.environ.get('GTA_HD_AWAY_PLUS', '0.0')))
 PACK_DIR = 'gta-texture-replacements'
 GAME_ID = 'SLES-00032'
 
@@ -95,7 +106,8 @@ class Disc:
 # ---------------------------------------------------------------- .VSR archives
 
 def pages(archive):
-    """Yields (bits per texel, height, page bytes, [(x, y, w, h, palette, is_tile)]) for each texture page."""
+    """Yields (bits per texel, height, page bytes, [(x, y, w, h, palette, is_tile, is_vehicle, ground)]) for each
+    texture page. ground: 0 = not a top tile, 1 = a top tile, 2 = one that the city's map lays on a road block."""
     count = struct.unpack_from('<I', archive, 0x18)[0]
     if 0x38 + 40 * count > len(archive):
         return                                           # GTAMOG.VSR has another layout and no textures
@@ -113,10 +125,25 @@ def pages(archive):
         at = names_at + struct.unpack_from('<I', archive, names_at + 4 + 4 * name)[0]
         return archive[at:archive.index(b'\0', at)]
 
-    parts, tiles = {}, False
+    vehicles, at = set(), 0                              # the numbers of the sprites that are vehicles
+    for offset, size, name, _, _, _, _ in entries:
+        if text(name) == b'SPRITE_NUMBERS':
+            for kind, n in zip(SPRITE_KINDS, struct.unpack_from('<%dH' % (size // 2), archive, offset)):
+                if kind in VEHICLES:
+                    vehicles.update(range(at, at + n))
+                at += n
+    road, side = set(), None                             # the numbers of the tiles that the map lays on road blocks
+    for offset, size, name, _, _, _, _ in entries:       # the style's HEADER (28 bytes) counts the wall tiles first
+        if size == 28 and text(name) == b'HEADER':
+            side = struct.unpack_from('<H', archive, offset + 6)[0]
+    for offset, size, name, _, _, _, _ in entries:       # BLOCK_INFO: 8 bytes a block, type in bits 4-6, top tile last
+        if text(name) == b'BLOCK_INFO' and side is not None:
+            road.update(side + archive[i + 7] for i in range(offset, offset + size - 7, 8)
+                        if archive[i] >> 4 & 7 == 2 and archive[i + 7])
+    parts, tiles, sprites = {}, False, False
     for offset, size, name, _, kind, _, _ in entries:
         if kind == KIND_FOLDER:
-            tiles = text(name) == b'TILE_GFX'
+            tiles, sprites = text(name) == b'TILE_GFX', text(name) == b'SPRITE_GFX'
         if kind != KIND_INDEX:
             continue
         for i in range(struct.unpack_from('<I', archive, offset - 4)[0] // 12):
@@ -124,17 +151,20 @@ def pages(archive):
             if page not in by_index or palette not in by_index:
                 continue                                 # an empty glyph
             rect = (x, y, w or 256, h or 256)
-            parts.setdefault(page, {}).setdefault(rect, (palette, colour, tiles))
+            seen = parts.setdefault(page, {}).setdefault(rect, [palette, colour, tiles, False, 0])
+            seen[3] |= sprites and i in vehicles
+            if tiles and side is not None and i >= side:     # the walls come first, then the tops
+                seen[4] = max(seen[4], 2 if i in road else 1)
     for page, rects in parts.items():
         offset, size, _, _, _, height, bits = by_index[page]
         if bits not in (4, 8):
             continue
         todo = []
-        for (x, y, w, h), (palette, colour, tile) in sorted(rects.items()):
+        for (x, y, w, h), (palette, colour, tile, vehicle, ground) in sorted(rects.items()):
             start, length = by_index[palette][0] + 2 * colour, by_index[palette][1] - 2 * colour
             n = min(1 << bits, length // 2)
             colours = struct.unpack_from('<%dH' % n, archive, start) + (0,) * ((1 << bits) - n)
-            todo.append((x, y, min(w, 256 - x), min(h, height - y), colours, tile))
+            todo.append((x, y, min(w, 256 - x), min(h, height - y), colours, tile, vehicle, ground))
         yield bits, height, archive[offset:offset + size], todo
 
 
@@ -360,170 +390,179 @@ def write_png(path, w, h, rgba):
                 chunk(b'IDAT', zlib.compress(raw, 6)) + chunk(b'IEND', b''))
 
 
-def make_page(job):
-    path, bits, height, data, rects = job
-    if bits == 16:
-        wide = rects[0][2]
-        write_png(path, wide * SCALE, height * SCALE, straight(struct.unpack('<%dH' % (wide * height), data), wide, height))
+def first_pass(a):
+    """pass 1 of this game, x4 -> rows of palette indices. Tiles and 256-colour pictures are smoothed; sprites and letters
+    keep their outlines crisp. A car that the game damages while it runs is enlarged the same way (gta_hd_sprite.c)."""
+    w, h, colours, part = a.w, a.h, a.pal, list(a.px)
+    tile, bits = a.more
+    if tile or bits == 8:
+        part = smooth(part, w, h, colours, SCALE, undither(part, w, h, colours))
+    else:
+        part = smooth(scale2x(part, w, h, looks_like(colours)), w * 2, h * 2, colours, SCALE // 2)
+    return [bytes(part[r * w * SCALE:(r + 1) * w * SCALE]) for r in range(h * SCALE)]
+
+
+def plain(a):
+    """dualpass.py asks every drawing for its pass 1: it gets ours."""
+    return d.Kept(a, first_pass(a))
+
+
+def distance(a, rows):
+    """how far a picture x4 is from the drawing, once brought back to its size: the mean difference of its dots"""
+    w, h, colours = a.w, a.h, a.pal
+    rgb = [(v & 31, v >> 5 & 31, v >> 10 & 31) if v else None for v in colours]
+    total = 0.0
+    for y in range(h):
+        for x in range(w):
+            seen = [rgb[rows[y * SCALE + j][x * SCALE + i]] for j in range(SCALE) for i in range(SCALE)]
+            seen = [c for c in seen if c]
+            own = rgb[a.px[y * w + x]]
+            if own is None or len(seen) * 2 < SCALE * SCALE:
+                total += 0.0 if (own is None) == (len(seen) * 2 < SCALE * SCALE) else 16.0
+                continue
+            r, g, b = (sum(c[k] for c in seen) / len(seen) - own[k] for k in range(3))
+            total += abs(.299 * r + .587 * g + .114 * b) + (abs(r - g) + abs(b - g)) / 2
+    return total / (w * h)
+
+
+def mark_roads(tiles, laid):
+    """sets a.road on the tiles of a city that have the tint of its road surface (NYC blue-grey, the two others olive and
+    green-blue). The tint is measured on the plain tiles that the city's map lays on road blocks."""
+    def tint(v):
+        r, g, b = v & 31, v >> 5 & 31, v >> 10 & 31
+        total = r + g + b
+        return (r / total, b / total, total) if total else (9.0, 9.0, 0)
+    means = []
+    for a in laid:
+        if all(a.pal[v] for v in a.px):
+            seen = [tint(a.pal[v]) for v in a.px]
+            means.append((sum(t[0] for t in seen) / len(seen), sum(t[1] for t in seen) / len(seen)))
+    if not means:
         return
-    px = [v for b in data for v in (b & 15, b >> 4)] if bits == 4 else list(data)
-    wide = PAGE_WIDTH * SCALE
-    # Texels outside every rectangle keep their value, simply enlarged.
-    image = bytearray()
-    for y in range(height):
-        line = b''.join(bytes((v, 0, 0, 255 if v else 0)) * SCALE for v in px[y * PAGE_WIDTH:(y + 1) * PAGE_WIDTH])
-        image += line * SCALE
-    for x, y, w, h, colours, tile in rects:
-        part = [v for r in range(y, y + h) for v in px[r * PAGE_WIDTH + x:r * PAGE_WIDTH + x + w]]
-        if tile or bits == 8:
-            part = fill_pinholes(part, w, h, colours) if tile else part
-            part = smooth(part, w, h, colours, SCALE, undither(part, w, h, colours))
-        else:                                            # sprites and letters: keep the outlines crisp
-            part = smooth(scale2x(part, w, h, looks_like(colours)), w * 2, h * 2, colours, SCALE // 2)
-        texel = [bytes((i, 0, 0, 255 if v else 0)) for i, v in enumerate(colours)]
-        for r in range(h * SCALE):
-            at = ((y * SCALE + r) * wide + x * SCALE) * 4
-            image[at:at + w * SCALE * 4] = b''.join([texel[v] for v in part[r * w * SCALE:(r + 1) * w * SCALE]])
-    write_png(path, wide, height * SCALE, bytes(image))
+    red, blue = (sorted(m[k] for m in means)[len(means) // 2] for k in (0, 1))
+    for a in tiles:
+        near = 0
+        for v in a.px:
+            r, b, total = tint(a.pal[v])
+            near += 6 <= total <= 66 and abs(r - red) <= ROAD_TINT and abs(b - blue) <= ROAD_TINT
+        a.road = near >= ROAD_SHARE * len(a.px)
 
 
-class Report:
-    """Progress on the terminal or, with --launcher, one "@fraction text" line at a time; the launcher closes our stdin to
-    cancel. From Micro Machines V3 (mmv3_hdpack.py); its fix for Windows is by Gregware-p."""
-
-    def __init__(self, launcher):
-        self.launcher, self.last, self.stop = launcher, 0.0, False
-        if launcher:
-            self.cancel_fd = 0
-            if os.name == 'nt':
-                # A pending read on the launcher's pipe can stall the workers when they start on Windows: keep the pipe
-                # for the cancel and let the workers inherit NUL.
-                self.cancel_fd = os.dup(0)
-                with open(os.devnull, 'rb') as devnull:
-                    os.dup2(devnull.fileno(), 0)
-            threading.Thread(target=self.watch, daemon=True).start()
-
-    def watch(self):
-        while os.read(self.cancel_fd, 64):
-            pass
-        self.stop = True
-
-    def __call__(self, part, text, first=False):
-        if self.stop:
-            raise KeyboardInterrupt
-        if self.launcher:
-            if first or time.time() - self.last > .25:
-                self.last = time.time()
-                print('@%.3f %s' % (part, text), flush=True)
-        elif first:
-            print(text, flush=True)
-        else:
-            print('\r' + text, end='', flush=True)
+def compare(job):
+    """-> (number, distance of pass 1, distance of pass 2, rows of pass 1, rows of pass 2)"""
+    k, a, kept = job
+    one, two = first_pass(a), kept.rows()
+    return k, distance(a, one), distance(a, two), one, two
 
 
-def is_ours(out):
-    """True for a pack of this tool, whole or cut short; False when anything else is there."""
-    try:
-        with open(os.path.join(out, 'Hashes.ini'), encoding='utf-8', errors='replace') as f:
-            return 'made by gta_hdpack.py' in f.read(400)
-    except OSError:
-        folder = os.path.join(out, PACK_DIR)
-        return all(re.fullmatch(r'[0-9a-f]{8}-(index|0)\.png(\.part)?', n) for n in os.listdir(folder))
+def keep_first(arts, hd, say, pool, p0, p1):
+    """the last word on pass 2: the roads keep pass 1, and so does a tile that pass 2 moves further from the original"""
+    jobs = [(k, arts[k], v) for k, v in hd.items() if v is not None and arts[k].more[0]]
+    report = []
+    for k, one, two, first, second in say.pool(pool.imap_unordered(compare, jobs), len(jobs), p0, p1, 'Comparing the two passes'):
+        kept = arts[k].road or two > one * AWAY[0] + AWAY[1]
+        if kept:
+            hd[k] = None                                 # dualpass.py then takes pass 1
+        if os.environ.get('GTA_HD_REPORT'):
+            a = arts[k]
+            report.append((k, a.w, a.h, a.pal, bytes(a.px), one, two, first, second, kept, a.road))
+    both = sum(v is not None for v in hd.values())
+    print('gta_hdpack: %d drawings with both passes, %d with pass 1 only' % (both, len(arts) - both), file=sys.stderr)
+    if os.environ.get('GTA_HD_REPORT'):
+        import pickle
+        with open(os.environ['GTA_HD_REPORT'], 'wb') as f:
+            pickle.dump(sorted(report), f)
+
+
+def read(source, only, say):
+    disc = Disc(source)
+    if 'SLES_000.32' not in disc.files:
+        raise ValueError('This is not Grand Theft Auto (Europe), SLES-00032.')
+    only = {n.strip().upper() for n in (only or '').split(',') if n.strip()}
+    arts, sheets = [], {}
+    for name, (sector, size) in sorted(disc.files.items()):
+        if not name.endswith('.VSR') or (only and name[:-4] not in only):
+            continue
+        archive = disc.read(sector, size)
+        if archive[:4] != b'3RSV':
+            continue
+        tiles, laid = [], []
+        for bits, height, data, rects in pages(archive):
+            crc = zlib.crc32(data)
+            if crc in sheets:
+                continue
+            px = [v for b in data for v in (b & 15, b >> 4)] if bits == 4 else list(data)
+            places = {}
+            for x, y, w, h, colours, tile, vehicle, ground in rects:
+                part = [v for r in range(y, y + h) for v in px[r * PAGE_WIDTH + x:r * PAGE_WIDTH + x + w]]
+                if tile:
+                    part = fill_pinholes(part, w, h, colours)
+                places[x, y, w, h] = len(arts)
+                # follow: pass 2 goes back to the palette; small: pass 1 only
+                arts.append(d.Art(w, h, bytes(part), tuple(colours), flat=not tile, follow=1, small=vehicle, more=(tile, bits)))
+                arts[-1].road = False
+                if ground:
+                    tiles.append(arts[-1])                  # only a top tile can be a road
+                    if ground == 2:
+                        laid.append(arts[-1])
+            sheets[crc] = dict(w=64 if bits == 4 else 128, h=height, data=data, put={}, index=(0 if bits == 4 else 1, places))
+        mark_roads(tiles, laid)
+    if not arts:
+        raise ValueError('No textures found on this disc.')
+    return arts, sheets
+
+
+d.plain = plain
+TOOL = d.Tool('Grand Theft Auto', 'gta_hdpack.py', VERSION, PACK_DIR, read, __doc__, blend=keep_first,
+              only=('--only', 'archives to read, for tests: NYC,GAMEFONT'))
+TOOL.ours = r'[0-9a-f]{8}-([0-9a-f]{8}|index|0)\.png'
+
+
+def add_straight(disc, out):
+    """the pictures without a palette (pass 1 only), written beside the pack that dualpass.py made"""
+    folder, made = os.path.join(out, PACK_DIR), os.path.join(out, TOOL.made)
+    if d.info(TOOL, out)[0] != VERSION:                  # no pack of this version was made: nothing to add to
+        return
+    stamp = os.path.getmtime(made)
+    image = Disc(disc)
+    for name, offset, w, h, crc in STRAIGHT:
+        path = os.path.join(folder, '%08x-0.png' % crc)
+        data = image.read(*image.files[name])[offset:offset + w * h * 2] if name in image.files else b''
+        if zlib.crc32(data) != crc or os.path.exists(path):
+            continue
+        write_png(path + '.part', w * SCALE, h * SCALE, straight(struct.unpack('<%dH' % (w * h), data), w, h))
+        os.utime(path + '.part', (stamp, stamp))         # as old as the pack: not a picture that the player changed
+        os.replace(path + '.part', path)
 
 
 def main():
+    # Run from a set-up kit it needs no argument.
     kit = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('disc', nargs='?', help='your disc image: the .cue, or the first .bin track')
-    p.add_argument('--out', help='pack folder')
-    p.add_argument('--jobs', type=int, default=max(1, (os.cpu_count() or 2) // 2))
-    p.add_argument('--only', default='', help='archives to read, for tests: NYC,GAMEFONT')
-    p.add_argument('--replace', action='store_true', help='write over a pack made before')
-    p.add_argument('--launcher', action='store_true', help=argparse.SUPPRESS)
-    a = p.parse_args()
-    disc = a.disc
-    if not disc:
-        folder = os.path.join(kit, 'disc')
-        cues = sorted(f for f in (os.listdir(folder) if os.path.isdir(folder) else []) if f.lower().endswith('.cue'))
-        if len(cues) != 1:
-            p.error('give the path of your disc image (.cue)')
-        disc = os.path.join(folder, cues[0])
-    out = a.out
-    if not out:
-        if not os.path.isdir(os.path.join(kit, 'build-release')):
-            p.error('no build-release folder here: finish the first start of the kit, or give --out')
-        out = os.path.join(kit, 'build-release', 'mods', 'texture-packs', GAME_ID)
-    if not os.path.isfile(disc):
-        p.error('%s: no such file' % disc)
-    say = Report(a.launcher)
-    if a.launcher:
-        say(0, 'Reading the disc', True)
-    image = Disc(disc)
-    if 'SLES_000.32' not in image.files:
-        sys.exit('This is not Grand Theft Auto (Europe), SLES-00032.')
-    folder = os.path.join(out, PACK_DIR)
-    if os.path.isdir(folder) and os.listdir(folder):
-        if not is_ours(out):
-            sys.exit('%s holds a pack that this tool did not make: move it away, or choose another folder.' % folder)
-        if not a.replace and not a.launcher:
-            sys.exit('%s already holds a pack. Add --replace to make it again.' % folder)
-    only = {n.strip().upper() for n in a.only.split(',') if n.strip()}
-    jobs = {}
-    for name, (sector, size) in sorted(image.files.items()):
-        if not name.endswith('.VSR') or (only and name[:-4] not in only):
-            continue
-        archive = image.read(sector, size)
-        if archive[:4] != b'3RSV':
-            continue
-        for bits, height, data, rects in pages(archive):
-            name = '%08x-index.png' % zlib.crc32(data)
-            jobs.setdefault(name, (name, bits, height, data, rects))
-    if not jobs:
-        sys.exit('No textures found.')
-    for name, offset, w, h, crc in [] if only else STRAIGHT:
-        data = image.read(*image.files[name])[offset:offset + w * h * 2] if name in image.files else b''
-        if zlib.crc32(data) == crc:
-            name = '%08x-0.png' % crc
-            jobs[name] = (name, 16, h, data, [(0, 0, w, h)])
-    os.makedirs(out, exist_ok=True)
-    for name in os.listdir(out):                         # left by a run that was cut short
-        if name.startswith('gta-hd-'):
-            shutil.rmtree(os.path.join(out, name), ignore_errors=True)
-    todo = sorted(jobs.values(), key=lambda j: -sum(r[2] * r[3] for r in j[4]))
-    start = time.time()
-    if not a.launcher:
-        say(0, '%d texture pages, about a minute with %d processes' % (len(todo), a.jobs), True)
-    # Everything is made in a folder of its own and put in place at the end: a run that stops leaves the old pack as it was.
-    with tempfile.TemporaryDirectory(prefix='gta-hd-', dir=out) as tmp, multiprocessing.Pool(a.jobs) as pool:
-        new, done = os.path.join(tmp, 'new'), 0
-        os.mkdir(new)
-        results = pool.imap_unordered(make_page, [(os.path.join(new, j[0]),) + j[1:] for j in todo])
-        while done < len(todo):
-            try:
-                results.next(timeout=.3)
-                done += 1
-            except multiprocessing.TimeoutError:
-                pass
-            say(.02 + .97 * done / len(todo), 'Making the HD pack: %d of %d' % (done, len(todo)))
-        # Without Hashes.ini the pack counts as unfinished, until the last line below.
-        if os.path.exists(os.path.join(out, 'Hashes.ini')):
-            os.remove(os.path.join(out, 'Hashes.ini'))
-        if os.path.isdir(folder):
-            os.rename(folder, os.path.join(tmp, 'old'))
-        os.rename(new, folder)
-    text = '%d HD pictures' % len(todo)
-    with open(os.path.join(out, 'status.txt'), 'w', encoding='ascii') as f:
-        f.write(text + '\n')
-    with open(os.path.join(out, 'Hashes.ini'), 'w', encoding='ascii') as f:
-        f.write('; Grand Theft Auto HD textures, made by gta_hdpack.py from your own disc\n; version=%d\n' % VERSION)
-    if a.launcher:
-        say(1, text, True)
-    else:
-        print('\nDone in %d s: %s' % (time.time() - start, out))
+    argv = [a for a in sys.argv[1:] if a != '--replace']
+    skip, disc = False, None
+    for a in argv:
+        if skip:
+            skip = False
+        elif a in ('--out', '--jobs', '--only', '--gpu', '--ai-cache'):
+            skip = True
+        elif not a.startswith('-') and os.path.isfile(a) and a.lower().endswith(('.cue', '.bin', '.img', '.iso', '.chd')):
+            disc = a
+    if '-h' not in argv and '--help' not in argv:
+        if not disc:
+            folder = os.path.join(kit, 'disc')
+            cues = sorted(f for f in (os.listdir(folder) if os.path.isdir(folder) else []) if f.lower().endswith('.cue'))
+            if len(cues) != 1:
+                sys.exit('give the path of your disc image (.cue)')
+            disc = os.path.join(folder, cues[0])
+            argv.insert(0, disc)
+        if '--out' not in argv:
+            if not os.path.isdir(os.path.join(kit, 'build-release')):
+                sys.exit('no build-release folder here: finish the first start of the kit, or give --out')
+            argv += ['--out', os.path.join(kit, 'build-release', 'mods', 'texture-packs', GAME_ID + '-dualpass')]
+    sys.argv[1:] = argv
+    d.run(TOOL)
+    add_straight(disc, argv[argv.index('--out') + 1])
 
 
 if __name__ == '__main__':
-    try:
-        main()
-    except KeyboardInterrupt:
-        sys.exit('stopped')
+    main()

@@ -12,6 +12,9 @@ offers to download them. The first build takes about 5 to 10 minutes or more.
 Your saves are card1.mcd and card2.mcd: in saves, or in build-release/saves if you
 changed settings in the setup window.
 
+DualPass HD textures (Mods page, OpenGL): made from your disc on your computer in a
+few minutes, once; the AI (about 50 MB) is downloaded once.
+
 Updating from 0.6.1 or newer: unzip over your folder, open Grand_Theft_Auto and click
 Generate & rebuild. Your saves, settings, mods and HD pack stay. From an older version:
 unzip into a new folder, start the new version once, quit, then copy the old card files

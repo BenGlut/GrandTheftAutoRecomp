@@ -202,7 +202,7 @@ Five of them are marked experimental: later missions and cut-scenes are not test
 | <img src="docs/readme/i-camera.svg" width="24" height="24" alt=""> | [Camera distance](#camera-distance) | The camera looks from higher up | v0.3.0 |
 | <img src="docs/readme/i-controls.svg" width="24" height="24" alt=""> | [Analog stick](#analog-stick) | Go where the left stick points, or steer in proportion | v0.3.0 |
 | <img src="docs/readme/i-loading.svg" width="24" height="24" alt=""> | [Fast loading](#fast-loading) | Levels load in about 5 seconds instead of 17 | v0.3.0 |
-| <img src="docs/readme/hd.svg" width="24" height="24" alt=""> | [HD textures](#hd-textures) | Textures four times larger, made from your disc | v0.4.0, one switch since v0.5.0 |
+| <img src="docs/readme/hd.svg" width="24" height="24" alt=""> | [HD textures](#hd-textures) | Textures four times larger, made from your disc | v0.4.0, one switch since v0.5.0, DualPass HD since v0.7.0 |
 | | [50 pictures a second](#50-pictures-a-second) | Smoother movement in the city | v0.6.0 |
 
 ### Widescreen
@@ -251,37 +251,45 @@ drawn by the game itself. The game keeps its speed, and buttons are read as ofte
 
 ### HD textures
 
-**Grand Theft Auto HD Textures** makes a texture pack, four times larger, **from your own disc**: streets, buildings,
-cars, people, letters and menus get smoother edges and less visible dithering. It is a cleaner version of the original
-art, not new art. The pack cannot be downloaded, because it is made from the game's artwork: keep it on your computer.
+**DualPass HD** makes a texture pack, four times larger, **from your own disc**, in two passes. The first one, made for
+this game, rounds the outlines and removes the dithering. The second one, an AI ([Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN)),
+redraws buildings, pavements, people, objects, letters and menus, and its result is brought back to the game's own colours.
+**Roads and vehicles keep the first pass**: the AI made the road surface wavy, and the game draws a damaged car while it
+runs, so a hit car would change its style. The pack cannot be downloaded, because it is made from the game's artwork:
+keep it on your computer.
 
 <p align="center">
   <img src="docs/screenshots/hd-textures.jpg" alt="The same street in Vice City: original textures on the left, HD textures on the right" width="860">
   <br><i>Original textures on the left, HD textures on the right (the same moment, both at 6x resolution).</i>
 </p>
 
-1. In the launcher's **Mods** page, turn on **HD textures (from your disc)**. The pack is made at once, with a progress
-   bar: about a minute, once. **Cancel** stops it and leaves nothing behind; the switch stays on, so the next start
-   of the launcher makes the pack.
+1. In the launcher's **Mods** page, turn on **DualPass HD textures (from your disc)**. The pack is made at once, with a
+   progress bar: a few minutes, once. The AI (about 50 MB) is downloaded once. **Cancel** stops it and leaves nothing
+   behind; the switch stays on, so the next start of the launcher makes the pack.
 2. In the launcher's settings, set **Internal resolution** to 4x or more: at the original resolution the
    difference is hard to see. The renderer must be OpenGL (the default).
 3. Press Play.
 
-A pack made with a version before 0.6.1 is made again once. Damaged cars and open doors are not in the pack: the game
-puts these pictures together while it runs, and this switch makes them in HD at that moment. The pack is in `build-release/mods/texture-packs/SLES-00032`; a
-pack made by another tool in that folder is never touched. The switch uses the Python that built the game.
+The AI needs a graphics card with Vulkan (Windows, Linux) or Metal (macOS). Without one, or without a network, the pack
+has the first pass only. The switch has two options: **Pass 2: AI** (turn it off to get the first pass only, in under a
+minute, with nothing to download) and the **graphics card** to use when there are several.
+
+Damaged cars and open doors are not in the pack: the game puts these pictures together while it runs, and this switch
+makes them in HD at that moment. The pack is in `build-release/mods/texture-packs/SLES-00032-dualpass`; a pack made by
+another tool in that folder is never touched. Older versions used `SLES-00032`: you can delete that folder. The switch
+uses the Python that built the game.
 If you turn on the framework's own **HD Texture Packs** switch as well, the folder chosen there is used instead.
 
 <details>
 <summary>Make the pack from a terminal instead</summary>
 
 ```bash
-python3 tools/gta_hdpack.py
+python3 tools/gta_hdpack.py --ai
 ```
 
-On Windows, type `python` instead of `python3`. To make the pack again, add `--replace`. When building from source, give
-the disc and the folder: `python3 tools/gta_hdpack.py "path/to/game.cue" --out <folder of the
-executable>/mods/texture-packs/SLES-00032`.
+On Windows, type `python` instead of `python3`. Leave `--ai` out for the first pass only. Running it again makes the pack
+again. When building from source, give the disc and the folder: `python3 tools/gta_hdpack.py "path/to/game.cue" --ai
+--out <folder of the executable>/mods/texture-packs/SLES-00032-dualpass`.
 
 </details>
 
@@ -445,6 +453,7 @@ with [Micro Machines V3 Recompiled](https://github.com/BenGlut/MicroMachinesV3Re
 | `mods/preloaded/` | Mod packages shown in the launcher |
 | `mods/plugins/` | Code of this repository's own mods (widescreen, camera, analog stick, fast loading, 50 pictures a second, HD switch) |
 | `tools/gta_hdpack.py` | Makes the HD texture pack from the player's disc (the launcher runs it) |
+| `tools/dualpass.py`, `tools/dualpass_dml.py` | The two passes, shared by our games (DirectML on Windows: by levraigreg's way) |
 | `packaging/` | Release recipe for psxrecomp's shared packager |
 | `NOTES.md` | Disc inventory and technical notes |
 | `ROADMAP.md` | What works, what is next |

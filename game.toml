@@ -19,6 +19,8 @@ out_dir = "disc"
 bin_name = "Grand Theft Auto (Europe) (En,Fr,De,It) (EDC) (Track 01).bin"
 cue_name = "Grand Theft Auto (Europe) (En,Fr,De,It) (EDC).cue"
 boot_exe = "SLES_000.32"
+# another pressing of the disc with the same game program is accepted
+known_boot_sha256 = ["fe3d9fe6a05c0afa3398e71100001620976a3de631cd35dd9319fbd6ccc56666"]
 known_sizes = [93873024]
 known_md5 = [
   "497b4a4ab1488456804ba6fdca91828e",   # (EDC)

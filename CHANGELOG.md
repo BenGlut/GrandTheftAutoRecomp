@@ -2,6 +2,20 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.7.0 - 2026-12-28
+
+### Changed
+
+- HD textures are now **DualPass HD**: after our clean-up pass, an AI (Real-ESRGAN) redraws buildings, pavements, people,
+  objects, letters and menus. Roads and vehicles keep the first pass: the AI made the road surface wavy, and the game draws
+  a damaged car while it runs, so a hit car would change its style. Road tiles are recognised by the tint of each city's
+  road, measured on its own map.
+- The switch is now **DualPass HD textures (from your disc)**, with an option to leave the AI out. The pack is made again
+  once, in `mods/texture-packs/SLES-00032-dualpass`: a few minutes, and Real-ESRGAN (about 50 MB) is downloaded once. It
+  needs a graphics card with Vulkan or Metal; without one, or without a network, you get the first pass. The old folder
+  `mods/texture-packs/SLES-00032` is no longer used: you can delete it.
+- Newer framework, the same branch: see `framework_pins.txt`.
+
 ## 0.6.2 - 2026-12-28
 
 ### Fixed

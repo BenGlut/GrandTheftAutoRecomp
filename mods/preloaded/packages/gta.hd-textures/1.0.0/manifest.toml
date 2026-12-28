@@ -3,7 +3,7 @@ id = "gta.hd-textures"
 version = "1.0.0"
 name = "Grand Theft Auto HD Textures"
 author = "GrandTheftAutoRecomp"
-description = "Makes the game's textures 4 times larger from your own disc: smoother streets, buildings, cars, letters and menus. The pack is made on this computer as soon as you turn it on (about a minute, once). OpenGL only; choose an internal resolution of 4x or more to see it. No artwork is included."
+description = "Makes the game's textures 4 times larger from your own disc, in two passes: a clean-up that rounds the outlines, then an AI that redraws them (DualPass HD). The pack is made on this computer as soon as you turn it on (a few minutes, once). OpenGL only; choose an internal resolution of 4x or more to see it. No artwork is included."
 license = "PolyForm-Noncommercial-1.0.0"
 resolver = "declarative"
 save_compatibility = "shared"
@@ -14,12 +14,100 @@ game_id = "SLES-00032"
 
 [[feature]]
 id = "hd-textures"
-name = "HD textures (from your disc)"
+name = "DualPass HD textures (from your disc)"
 description = "Turn on: the pack is made once, with a progress bar. Then press Play. If HD Texture Packs is on too, the folder chosen there replaces this pack."
 group = "Visual"
 default_enabled = false
 # Written by tools/gta_hdpack.py when the pack is ready.
-status_file = "mods/texture-packs/SLES-00032/status.txt"
+status_file = "mods/texture-packs/SLES-00032-dualpass/status.txt"
+
+[[option]]
+feature = "hd-textures"
+id = "ai"
+label = "Pass 2: AI (downloads Real-ESRGAN once, about 50 MB)"
+description = "Best result; needs a graphics card with Vulkan or Metal. Off, or when it cannot run: pass 1 only, ready in under a minute, nothing to download."
+type = "boolean"
+default = "true"
+
+[[option]]
+feature = "hd-textures"
+id = "gpu"
+label = "Graphics card for pass 2"
+description = "Automatic: the first card, then another one when that card fails. Choose a number when the result looks wrong or when pass 2 was left out: the pack is then made again on that card."
+type = "choice"
+default = "auto"
+
+[[option.choice]]
+value = "auto"
+label = "Automatic"
+
+[[option.choice]]
+value = "0"
+label = "Card 0"
+
+[[option.choice]]
+value = "1"
+label = "Card 1"
+
+[[option.choice]]
+value = "2"
+label = "Card 2"
+
+[[option.choice]]
+value = "3"
+label = "Card 3"
+
+# Not files to pick: they tell the preparation step what is chosen.
+[[resource]]
+feature = "hd-textures"
+id = "ai"
+label = "Pass 2"
+format = "file"
+required = false
+hidden = true
+input_only = true
+when = { ai = "true" }
+
+[[resource]]
+feature = "hd-textures"
+id = "gpu0"
+label = "Card 0"
+format = "file"
+required = false
+hidden = true
+input_only = true
+when = { gpu = "0" }
+
+[[resource]]
+feature = "hd-textures"
+id = "gpu1"
+label = "Card 1"
+format = "file"
+required = false
+hidden = true
+input_only = true
+when = { gpu = "1" }
+
+[[resource]]
+feature = "hd-textures"
+id = "gpu2"
+label = "Card 2"
+format = "file"
+required = false
+hidden = true
+input_only = true
+when = { gpu = "2" }
+
+[[resource]]
+feature = "hd-textures"
+id = "gpu3"
+label = "Card 3"
+format = "file"
+required = false
+hidden = true
+input_only = true
+when = { gpu = "3" }
+
 
 # Loads the finished pack from its own folder, whatever folder the player chose in "HD Texture Packs". With both switches on,
 # the folder chosen there is the one that is used.
