@@ -1,4 +1,4 @@
-psxrecomp=8271f1c4 (8271f1c4581b491b586aacd590450ef7757744f1) BenGlut/psxrecomp kit-common-next-6 = the engine branch shared by our games, on RetroPortingToolKit/psxrecomp
+psxrecomp=96d2f980 (96d2f9806fa95c97d02ad17830a2447a7186f19b) BenGlut/psxrecomp kit-common-next-7 = the engine branch shared by our games, on RetroPortingToolKit/psxrecomp
 recomp-ui=c40e9d5 (c40e9d59d172b690ccc05fec3c3f59acc91ba279) BenGlut/recomp-ui = upstream 298a4c5 + 1 commit
 recomp-net=c28e239 (c28e2391e2f2cb639c08b2ff24bb030248b8cd4f)
 retcomm-rbengine=28a2a47 (28a2a472986a7d692d0378a22e756b0936413507)

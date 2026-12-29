@@ -2,7 +2,7 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
-## 0.7.2 - 2026-12-29
+## 0.7.2 - 2026-12-30
 
 ### Fixed
 
@@ -10,6 +10,9 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
   off, so one side stepped a dot and the other did not: a car's width jumped by 1.1 console dot while it drove (0.45 at most now, on
   the same kind of drive). The picture now keeps the fractions (mod Steady car size, on by default; only the drawing changes:
   `mods/plugins/gta_steady_cars.c`). People and objects go through the same routine; only a car was measured.
+- Windows: the game builds from a long folder. It stopped past 70 characters; the limit is now 128, and past it the setup window
+  says so instead of failing on a line about CMake. Compiler variables left on the computer (`CFLAGS`...) no longer stop the
+  build, and a failed build names its first error.
 
 ### Changed
 
