@@ -41,7 +41,8 @@ are in [NOTES.md](NOTES.md).
 
 - Completing missions, winning a level, the second level of each city, the cut-scenes as they come in play, credits.
 - Sessions longer than 30 minutes.
-- Playing on Windows and Linux (the kits are built and checked by CI only).
+- Playing on Windows (the 0.7.1 kit was built on a Windows 11 PC and starts up to the language choice) and on Linux (the
+  kit is built and checked by CI only).
 
 ## Known issues
 
@@ -68,6 +69,7 @@ are in [NOTES.md](NOTES.md).
    play longer with them in Vice City, San Andreas and later missions, and test real controllers.
 5. **Packaging**: done since v0.1.0. Self-compile kits (no game code) for macOS, Windows and Linux
    are built by CI from the `release` branch when a `vX.Y.Z` tag is pushed. The macOS kit was
-   installed from the disc and played; the Windows and Linux kits still need a player's test.
+   installed from the disc and played; the Windows kit was built and started on a Windows 11 PC; the Windows and Linux kits
+   still need a player's test.
 6. **Other releases**: The North American and Japanese releases would need their own disc
    identities and AOT profiles.
