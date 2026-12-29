@@ -174,6 +174,6 @@ A line `{1: a, 2: b}[DISC]` gives the address in each edition of the table above
   - 179: - **Buttons**: each pad button has a fixed key code (table around 0x8003BEF0: pad mask, code, 10 bytes per entry).
   - 180: The chosen layout is copied to 0x80044770: 11 codes (left, right, forward, backward, ...). The five
   - 181: layouts are at 0x8002648C, 56 bytes apart. Key events go through a queue at 0x80034840.
-  - 238: - Tried 2026-12-29 (by script, addresses of SLES-00032): score `0x8002B49C`; chosen level `0x80025F48` (0..5, also the
-  - 239: number in `CUT%d.STR`), city `0x80025F44`, opened levels `0x80025F90` (`0x0FC0` = all six, the bits `TURF` sets).
-  - 240: The next screen is word +120 of the object at `0x800186F8`: 7 asks for the cut-scene (player `0x800E1A48`).
+  - 242: - Tried 2026-12-29 (by script, addresses of SLES-00032): score `0x8002B49C`; chosen level `0x80025F48` (0..5, also the
+  - 243: number in `CUT%d.STR`), city `0x80025F44`, opened levels `0x80025F90` (`0x0FC0` = all six, the bits `TURF` sets).
+  - 244: The next screen is word +120 of the object at `0x800186F8`: 7 asks for the cut-scene (player `0x800E1A48`).

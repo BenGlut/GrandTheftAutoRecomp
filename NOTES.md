@@ -218,6 +218,10 @@ works only with `--headless`.
 - In tests, turning `hd_textures replacements` off and on again forgets the uploads already tracked: take
   the HD picture first.
 
+- **Dithering stays at the engine's default.** The game never sets GP0(E1h) bit 9, so the console's pattern is never
+  drawn and the three `[video] dithering` modes give the same picture. Read on 2026-12-30 (`gpu_state`, HD on): 0 of 60
+  reads in each of the front end, standing and walking in Liberty City, and its pause menu.
+
 ## Log
 
 - 2026-12-20: disc inventoried; project scaffolded with `title.py add`; AOT profile for GTA.EXE;
