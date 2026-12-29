@@ -172,7 +172,7 @@ area = "First level of the three cities: walking, driving"
 state = "Works"
 
 [[status]]
-area = "Later missions, cut-scenes, credits"
+area = "Winning a level, later missions, credits"
 state = "Not tested yet"
 
 [[status]]

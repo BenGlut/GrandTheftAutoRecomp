@@ -12,6 +12,10 @@ are in [NOTES.md](NOTES.md).
 - Liberty City, mission 1: walking, entering a car, driving, traffic and pedestrians.
 - Vice City and San Andreas, first level of each: walking, taking a car, driving (2026-12-24).
 - Memory card: save from the map, quit, restart, Load Game; name and scores come back.
+- Save after play, from the screen that follows a level, then restart and load: Liberty City and Vice City (2026-12-29;
+  the score and the access to Vice City set by the test script).
+- The six end cut-scenes (`CUT0..5.STR`) show and move when a test script asks for them (2026-12-29; no level won, not
+  watched to the end, sound not checked).
 - English, French, German and Italian menus and first mission text.
 - 30 minutes of random play in Liberty City at 50 Hz with stable memory (330-420 MB).
 - The released macOS kit installed through its setup window, up to the running game.
@@ -35,7 +39,7 @@ are in [NOTES.md](NOTES.md).
 
 ## Not tested yet
 
-- Completing missions, the second level of each city, cut-scenes (`CUT0..5.STR`) and credits.
+- Completing missions, winning a level, the second level of each city, the cut-scenes as they come in play, credits.
 - Sessions longer than 30 minutes.
 - Playing on Windows and Linux (the kits are built and checked by CI only).
 

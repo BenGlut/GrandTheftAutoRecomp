@@ -235,6 +235,10 @@ works only with `--headless`.
 - Tested 2026-12-24: Vice City / San Andreas (first levels), memory-card saves, the four languages.
   Later missions: not tested. Renaming the player `TURF` opens every level (built-in code), handy
   for tests.
+- Tried 2026-12-29 (by script, addresses of SLES-00032): score `0x8002B49C`; chosen level `0x80025F48` (0..5, also the
+  number in `CUT%d.STR`), city `0x80025F44`, opened levels `0x80025F90` (`0x0FC0` = all six, the bits `TURF` sets).
+  The next screen is word +120 of the object at `0x800186F8`: 7 asks for the cut-scene (player `0x800E1A48`).
+  Open: what the mission engine sets when a level is won. A score of 1000000 only opens the call to the last meeting.
 - Two places for the cards of a kit, whatever its version: `saves/` beside the program (the built game
   writes `../saves` in its settings), or `build-release/saves` when the setup window saved a `settings.toml`,
   which the setup program copies as it is (`dir = "saves"` then counts from `build-release`).

@@ -346,9 +346,11 @@ Tested on macOS 26 (Apple Silicon), OpenGL renderer:
 | Speed | The pace of a PAL console (49.7 to 49.8 Hz), no sound gap: measured over a minute of driving in the first level of each of the three cities, HD textures on, 4x, on a MacBook with an M1 (0.6.1) and on a Mac mini (0.7.0). The city draws about 17 new pictures a second, as on the PlayStation, or 50 with the [50 pictures a second](#50-pictures-a-second) mod. The whole game is compiled ahead of time |
 | Vice City and San Andreas, first level of each: walking, taking a car, driving | Works |
 | Memory card: save, quit, restart, load (name and scores come back) | Works |
+| Memory card after play: "Save current" on the screen that follows a level, restart, load, in Liberty City and in Vice City (0.7.0, Mac mini; the score and the access to Vice City were set by the test script) | Works |
+| The end cut-scenes of the six levels (`CUT0..5.STR`), asked for by a test script, no level won (0.7.0, Mac mini) | Each one shows and moves; not watched to the end, sound not checked |
 | English, French, German, Italian: menus and first mission text | Work |
 | Stability | 30 minutes of random play in Liberty City: 50 Hz throughout, memory stable |
-| Later missions, cut-scenes, credits | Not tested yet |
+| Winning a level, later missions, credits | Not tested yet |
 | Widescreen mod (16:9), first level of the three cities | Works, off by default |
 | Camera distance, analog stick and fast loading mods: played in Liberty City, first level of the two other cities opened with all four mods on | Work, off by default. The stick was tested with a simulated controller |
 | Windows, Linux | Not tested yet |
