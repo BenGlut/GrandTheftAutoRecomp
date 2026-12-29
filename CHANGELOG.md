@@ -6,9 +6,10 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 
 ### Fixed
 
-- Cars, people and objects keep their size as they move. The game works out the four corners of each with fractions of a dot and then
-  cuts them off, so one side stepped a dot and the other did not: a car's width jumped by 1.1 console dot while it drove. The picture
-  now keeps the fractions (mod Steady car size, on by default; only the drawing changes: `mods/plugins/gta_steady_cars.c`).
+- Cars keep their size as they move. The game works out the four corners of each sprite with fractions of a dot and then cuts them
+  off, so one side stepped a dot and the other did not: a car's width jumped by 1.1 console dot while it drove (0.45 at most now, on
+  the same kind of drive). The picture now keeps the fractions (mod Steady car size, on by default; only the drawing changes:
+  `mods/plugins/gta_steady_cars.c`). People and objects go through the same routine; only a car was measured.
 
 ### Changed
 

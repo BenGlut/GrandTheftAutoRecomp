@@ -192,8 +192,9 @@ With a controller, the left stick works as a D-pad. For real analog control, tur
 
 ## Mods
 
-Six mods made for this game are in the launcher's **Mods** page. All are off by default: without them the
-game plays as on the console. Turn on the ones you want, then start the game. They work together.
+Seven mods made for this game are in the launcher's **Mods** page. All are off by default except **Steady car size**,
+which only changes the drawing: the game itself plays as on the console. Turn on the ones you want, then start the game.
+They work together.
 Five of them are marked experimental: later missions and cut-scenes are not tested with them yet.
 
 | | Mod | What it does | Included since |
@@ -204,6 +205,7 @@ Five of them are marked experimental: later missions and cut-scenes are not test
 | <img src="docs/readme/i-loading.svg" width="24" height="24" alt=""> | [Fast loading](#fast-loading) | Levels load in about 5 seconds instead of 17 | v0.3.0 |
 | <img src="docs/readme/hd.svg" width="24" height="24" alt=""> | [HD textures](#hd-textures) | Textures four times larger, made from your disc | v0.4.0, one switch since v0.5.0, DualPass HD since v0.7.0 |
 | | [50 pictures a second](#50-pictures-a-second) | Smoother movement in the city | v0.6.0 |
+| | [Steady car size](#steady-car-size) | Cars no longer grow and shrink as they move. On by default | v0.7.2 |
 
 ### Widescreen
 
@@ -248,6 +250,16 @@ drawn by the game itself. The game keeps its speed, and buttons are read as ofte
 - It works in the city, on foot and in vehicles. Menus, the map and the movies do not change.
 - It needs a faster computer: about half as much processor again as without it (measured on an Apple M1).
 - If the game slows down, turn **VSync** off in the launcher's video settings: a 60 Hz screen can hold the pictures back.
+
+### Steady car size
+
+The game works out the four corners of each car with fractions of a dot, then cuts the fractions off. One side of the
+car then steps a dot and the other does not, so its width jumps while you drive. This mod keeps the fractions for the
+drawing only; the game's own numbers do not change. It is **on by default**: turn it off to see the pictures as the
+console draws them.
+
+Measured on macOS, on one straight drive at 4x with the same kit: the largest jump in a car's width was 0.67 console dot
+with the mod off and 0.45 with it on. In 0.7.1, on another drive, it was 1.1. Only a car was measured.
 
 ### HD textures
 
