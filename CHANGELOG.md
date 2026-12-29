@@ -2,6 +2,18 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.7.2 - 2026-12-29
+
+### Fixed
+
+- Cars, people and objects keep their size as they move. The game works out the four corners of each with fractions of a dot and then
+  cuts them off, so one side stepped a dot and the other did not: a car's width jumped by 1.1 console dot while it drove. The picture
+  now keeps the fractions (mod Steady car size, on by default; only the drawing changes: `mods/plugins/gta_steady_cars.c`).
+
+### Changed
+
+- Newer framework, the same branch (see `framework_pins.txt`). The game is built again; the HD pack is kept.
+
 ## 0.7.1 - 2026-12-28
 
 ### Changed

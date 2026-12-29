@@ -2,9 +2,9 @@ Grand Theft Auto Recompiled: a self-compile kit for macOS (Apple Silicon), Windo
 
 **No game code, no disc.** The kit builds the game on your machine from your own PAL disc (SLES-00032, CUE/BIN).
 
-## New in 0.7.1
+## New in 0.7.2
 
-A framework update. No new setting and no new picture: the HD pack is that of 0.7.0.
+**Cars no longer change size as they drive.** The width of a car jumped from one moment to the next, with or without HD textures. A new switch in Mods, on by default, keeps it steady. The game is built again; the HD pack is that of 0.7.0.
 
 ## New in 0.7 (since 0.6)
 
@@ -13,7 +13,7 @@ A framework update. No new setting and no new picture: the HD pack is that of 0.
 
 ## Coming from an older version
 
-**From 0.6.1 or newer:** close the game and unzip 0.7.1 over your folder. Start `Grand_Theft_Auto`, click **Generate & rebuild** and wait: the whole game is compiled again (two to three minutes on a Mac mini). Saves, settings, mods and the HD pack stay.
+**From 0.6.1 or newer:** close the game and unzip 0.7.2 over your folder. Start `Grand_Theft_Auto`, click **Generate & rebuild** and wait: the whole game is compiled again (two to three minutes on a Mac mini). Saves, settings, mods and the HD pack stay.
 
 **From an older version:** install into a new folder, run the game once and quit. Then copy `card1.mcd` and `card2.mcd` from the old folder over the new ones. They are in `saves`, or in `build-release/saves` if you changed settings in the setup window.
 

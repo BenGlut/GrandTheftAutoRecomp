@@ -1,0 +1,23 @@
+format_version = 11
+id = "gta.steady-cars"
+version = "1.0.0"
+name = "Grand Theft Auto Steady Car Size"
+author = "GrandTheftAutoRecomp"
+description = "Cars, people and objects of Grand Theft Auto (Europe, SLES-00032) keep their size as they move: the picture keeps the fractions of a dot that the game computes and then cuts off."
+license = "PolyForm-Noncommercial-1.0.0"
+resolver = "declarative"
+
+[[target]]
+game_id = "SLES-00032"
+
+[[feature]]
+id = "steady-cars"
+name = "Steady car size"
+description = "Cars no longer grow and shrink as they drive. Only the drawing changes. Turn it off to see the pictures as the console draws them."
+group = "Visual"
+channel = "stable"
+default_enabled = true
+
+[[plugin]]
+feature = "steady-cars"
+id = "gta.steady-cars"
