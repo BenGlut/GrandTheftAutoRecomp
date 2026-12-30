@@ -123,6 +123,15 @@ tested = "First level of the three cities, on macOS"
 experimental = false
 offline_only = false
 
+[[mods]]
+id = "gta.steady-cars"
+name = "Steady car size"
+text = "Cars keep their size as they drive, with or without HD textures; on by default"
+since = "0.7.2"
+tested = "Liberty City and Vice City, on macOS"
+experimental = false
+offline_only = false
+
 [[controls]]
 pad = "D-pad left / right"
 action = "Turn left / right"
