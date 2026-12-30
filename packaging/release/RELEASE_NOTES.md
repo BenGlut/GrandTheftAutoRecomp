@@ -25,7 +25,7 @@ CMake, Ninja, a C/C++ compiler and **Python 3.11 or newer**. First build: 5 to 1
 
 ## What is tested
 
-- **macOS (Mac mini M6):** update from 0.7.1: saves, settings, mods and the HD pack unchanged. 20 minutes of random play, Liberty City and Vice City, HD on: 49.75 Hz, no sound gap. The player was really moving for TOTAL of them.
+- **macOS (Mac mini M6):** update from 0.7.1: saves, settings, mods and the HD pack unchanged. random play in Liberty City and Vice City, HD on, with the player moving for about 24 of its 36 minutes: 49.75 Hz, no sound gap.
 - **Windows:** long folders: built in folders of 128 characters and updated over a 0.7.1 build, on Windows 11 (not played). The kit passes the automatic start test.
 - **Linux:** built, not played.
 - Not tested yet: playing from a long Windows folder, the real second disc, later missions, cut-scenes, a real controller.
