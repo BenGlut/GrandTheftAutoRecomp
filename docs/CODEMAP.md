@@ -29,6 +29,9 @@ Version 0.7.2. psxrecomp 96d2f9806f; recomp-ui c40e9d59d1
 - `kit-smoke-windows.yml`: Smoke test of a Windows kit (published, or from a Setup kit run) on a clean Windows runner, without a disc.
 - `setup-kit.yml`: Self-compile kits (setup host, no game code) for Linux, Windows and macOS.
 
+## docs/validation
+- `2027-01-02-linux-start.md`: Linux build and start validation — 2027-01-02
+
 ## mods/plugins
 - `gta_analog.c`: Grand Theft Auto (Europe, SLES-00032): analog stick.
 - `gta_camera.c`: Grand Theft Auto (Europe, SLES-00032): camera distance.

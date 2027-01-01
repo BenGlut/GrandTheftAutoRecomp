@@ -81,7 +81,7 @@
 |:---:|:---:|:---:|
 | Apple Silicon (M1 or newer), macOS 13+ | Windows 10 / 11, 64-bit | x64 |
 | `…-macos-arm64.zip` | `…-windows-x64.zip` | `…-linux-x64.zip` |
-| **Tested** | Built on a Windows 11 PC, its first minutes played by a script | Built and checked automatically, not yet played |
+| **Tested** | Built on a Windows 11 PC, its first minutes played by a script | v0.7.2 built and reached the main menu on Ubuntu 24.04.5; gameplay not tested |
 
 All three are on the **[latest release page](https://github.com/BenGlut/GrandTheftAutoRecomp/releases/latest)**
 (about 50 to 55 MB). Unzip it into a folder of its own, for example `Documents/Grand Theft Auto`.
@@ -366,7 +366,7 @@ Tested on macOS 26 (Apple Silicon), OpenGL renderer:
 | Widescreen mod (16:9), first level of the three cities | Works, off by default |
 | Camera distance, analog stick and fast loading mods: played in Liberty City, first level of the two other cities opened with all four mods on | Work, off by default. The stick was tested with a simulated controller |
 | Windows: the 0.7.1 kit built on a Windows 11 PC (Core i5-6500, 15 minutes), then the logos, the opening films, the language choice, a new game in the city and walking in the street, driven by a script | Works. No mission, sound, save or HD textures tested there |
-| Linux | Not tested yet |
+| Linux: public v0.7.2 kit, Ubuntu 24.04.5 x86_64, European SLES-00032 disc | Built in 582 seconds and reached the GTA main menu; frame 6340 recorded. No interactive play, sound, speed, HD textures, saves or settings tested. [Validation](docs/validation/2027-01-02-linux-start.md) |
 | Downloads | Self-compile kits for macOS, Windows and Linux (no game code inside) |
 
 Next steps (more testing, other releases) are in the [roadmap](ROADMAP.md).
