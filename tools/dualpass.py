@@ -9,7 +9,7 @@ only reads its disc, and says what it found:
   def read(source, only, say): return arts, sheets                  # see Art and Tool
   if __name__ == '__main__': d.run(d.Tool('My Game', 'my_hdpack.py', 1, 'my-texture-replacements', read, __doc__))
 
-Pass 2 runs on Vulkan (or Metal). On Windows with an NVIDIA card it can also run on DirectML: dualpass_dml.py, by levraigreg's way; see directml().
+Pass 2 runs on Vulkan (or Metal). On Windows with an NVIDIA card it can also run on DirectML: dualpass_dml.py, by Gregware-p's way; see directml().
 
 Correct a fault HERE, never in a copy: every game takes this file and dualpass_dml.py from the framework."""
 import argparse, collections, functools, itertools, math, os, re, struct, zlib, hashlib, multiprocessing, platform, shutil, subprocess, sys, tempfile, threading, time, zipfile

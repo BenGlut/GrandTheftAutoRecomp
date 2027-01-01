@@ -2,7 +2,7 @@
 """dualpass_dml.py: a second way to run pass 2 of dualpass.py, for NVIDIA cards on Windows: the same model on DirectML instead of Vulkan.
 Contains no game data and no model: it reads the two model files that come with Real-ESRGAN, and nothing else is accepted (SHA-256).
 
-  DirectML way: levraigreg. The map from the ncnn files to an ONNX graph, the tiles, the transparency, the choice of the card through DXGI and the
+  DirectML way: Gregware-p. The map from the ncnn files to an ONNX graph, the tiles, the transparency, the choice of the card through DXGI and the
   settings of ONNX Runtime are from their code, tested by them on an RTX 5090 where the Vulkan program returns empty pictures or loses the card.
 
 dualpass.py calls find(). The work itself runs in a process of its own, one for a folder of pictures:

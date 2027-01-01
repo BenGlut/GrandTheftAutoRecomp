@@ -469,7 +469,7 @@ with [Micro Machines V3 Recompiled](https://github.com/BenGlut/MicroMachinesV3Re
 | `mods/preloaded/` | Mod packages shown in the launcher |
 | `mods/plugins/` | Code of this repository's own mods (widescreen, camera, analog stick, fast loading, 50 pictures a second, HD switch) |
 | `tools/gta_hdpack.py` | Makes the HD texture pack from the player's disc (the launcher runs it) |
-| `tools/dualpass.py`, `tools/dualpass_dml.py` | The two passes, shared by our games (DirectML on Windows: by levraigreg's way) |
+| `tools/dualpass.py`, `tools/dualpass_dml.py` | The two passes, shared by our games (DirectML on Windows: by Gregware-p's way) |
 | `packaging/` | Release recipe for psxrecomp's shared packager |
 | `NOTES.md` | Disc inventory and technical notes |
 | `ROADMAP.md` | What works, what is next |
